@@ -1,6 +1,6 @@
 """Versioned project model. Length cm internally, voltage V, energy eV, time s."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 import json
 import math
 from pathlib import Path
@@ -17,13 +17,16 @@ def finite(value, name):
 
 @dataclass(frozen=True)
 class Trap:
-    """Single SRH level. Energy measured above the intrinsic level; lifetimes s."""
+    """SRH level or normalized independent-level ensemble. Energies from Ei, in eV."""
 
     tau_n: float = 1e-6
     tau_p: float = 1e-6
     offset_ev: float = 0.0
     density: float = 0.0
     charge: str = "neutral"
+    distribution: str = "single"
+    width_ev: float = 0.0
+    bins: int = 9
 
     def __post_init__(self):
         for key in ("tau_n", "tau_p", "offset_ev", "density"):
@@ -36,6 +39,119 @@ class Trap:
             raise ValueError(
                 "Give a positive density for a donor or acceptor level; neutral lifetimes are effective"
             )
+        if self.distribution not in (
+            "single",
+            "uniform",
+            "gaussian",
+            "exponential",
+            "tail",
+            "tail_up",
+        ):
+            raise ValueError("Unsupported trap energy distribution")
+        finite(self.width_ev, "width_ev")
+        if self.width_ev < 0 or (self.distribution == "single") != (self.width_ev == 0):
+            raise ValueError(
+                "Distributed traps require positive width_ev, single levels require zero"
+            )
+        if type(self.bins) is not int or not 2 <= self.bins <= 128:
+            raise ValueError("Supply 2 to 128 quadrature bins")
+
+    def levels(self):
+        """Return (weight, equivalent discrete trap) for each energy quadrature node."""
+        if self.distribution == "single":
+            return ((1.0, self),)
+        import numpy as np
+
+        z, weights = np.polynomial.legendre.leggauss(self.bins)
+        if self.distribution == "gaussian":
+            z *= 4
+            weights *= np.exp(-0.5 * z**2)
+        elif self.distribution == "exponential":
+            # Integrate each half separately to resolve the cusp at the mode.
+            z = (z + 1) * 3
+            weights *= np.exp(-z)
+            z, weights = np.r_[-z, z], np.tile(weights, 2)
+        elif self.distribution in ("tail", "tail_up"):
+            z = (z + 1) * 3
+            weights *= np.exp(-z)
+            if self.distribution == "tail":
+                z = -z
+        return tuple(
+            (
+                float(w),
+                replace(
+                    self,
+                    offset_ev=self.offset_ev + self.width_ev * float(x),
+                    density=self.density * float(w),
+                    tau_n=self.tau_n / float(w),
+                    tau_p=self.tau_p / float(w),
+                    distribution="single",
+                    width_ev=0.0,
+                ),
+            )
+            for x, w in zip(z, weights / weights.sum())
+        )
+
+
+@dataclass(frozen=True)
+class Profile:
+    """Spatial property over a layer's normalized depth, evaluated at mesh sites."""
+
+    parameter: str
+    points: tuple
+    kind: str = "linear"
+    center: float = 0.5
+    sigma: float = 0.1
+
+    def __post_init__(self):
+        positive = {"eg", "eps", "nc", "nv", "mu_n", "mu_p", "trap_scale"}
+        if self.parameter not in positive | {
+            "chi",
+            "donors",
+            "acceptors",
+            "radiative",
+            "auger_n",
+            "auger_p",
+            "alpha",
+        }:
+            raise ValueError(f"Unsupported profile {self.parameter}")
+        if self.kind not in {"linear", "exponential", "gaussian"}:
+            raise ValueError("Use linear, exponential or gaussian grading")
+        object.__setattr__(self, "points", tuple(map(tuple, self.points)))
+        prev = -1
+        for x, value in self.points:
+            finite(x, "fraction")
+            finite(value, self.parameter)
+            if not prev < x <= 1:
+                raise ValueError("Profile fractions must increase")
+            if self.parameter != "chi" and value < 0:
+                raise ValueError(f"Negative {self.parameter}")
+            if (
+                self.parameter in positive or self.kind == "exponential"
+            ) and value <= 0:
+                raise ValueError(f"{self.parameter} profile requires positive values")
+            prev = x
+        if len(self.points) < 2 or self.points[0][0] != 0 or prev != 1:
+            raise ValueError("Profile must span depth fractions 0 to 1")
+        finite(self.center, "center")
+        finite(self.sigma, "sigma")
+        if self.kind == "gaussian" and (
+            len(self.points) != 2 or self.sigma <= 0 or not 0 <= self.center <= 1
+        ):
+            raise ValueError(
+                "Gaussian requires baseline and peak, positive sigma and center in [0,1]"
+            )
+
+    def at(self, fraction):
+        import numpy as np
+
+        x, values = np.asarray(self.points, dtype=float).T
+        if self.kind == "gaussian":
+            z = (np.asarray(fraction) - self.center) / self.sigma
+            return values[0] + (values[1] - values[0]) * np.exp(-0.5 * z**2)
+        if self.kind == "exponential":
+            return np.exp(np.interp(fraction, x, np.log(values)))
+        return np.interp(fraction, x, values)
 
 
 @dataclass(frozen=True)
@@ -76,6 +192,11 @@ class Layer:
     alpha: float = 1e4
     absorption_table: tuple = ()
     traps: tuple = field(default_factory=lambda: (Trap(),))
+    profiles: tuple[Profile, ...] = ()
+    vsat_n: float = 0.0  # cm/s, zero disables velocity saturation
+    vsat_p: float = 0.0
+    refractive_index: tuple = ()  # wavelength nm, n, k
+    pair_yield: float = 1.0
 
     def __post_init__(self):
         if not self.name.strip():
@@ -88,6 +209,8 @@ class Layer:
             "nv",
             "mu_n",
             "mu_p",
+            "vsat_n",
+            "vsat_p",
             "alpha",
             "radiative",
             "auger_n",
@@ -110,6 +233,34 @@ class Layer:
         check_pairs(self.absorption_table, "absorption table", increasing=True)
         if any(not isinstance(t, Trap) for t in self.traps):
             raise ValueError("Invalid trap")
+        if any(not isinstance(p, Profile) for p in self.profiles):
+            raise ValueError("Invalid spatial profile")
+        keys = {p.parameter for p in self.profiles}
+        if len(keys) != len(self.profiles):
+            raise ValueError("Duplicate spatial profile")
+        if keys & {"donors", "acceptors"} and (
+            self.doping or self.doping_end is not None
+        ):
+            raise ValueError(
+                "Set doping to 0 and omit doping_end when defining dopant profiles"
+            )
+        if self.absorption_table and "alpha" in keys:
+            raise ValueError("Choose an absorption table or a graded alpha")
+        if self.refractive_index and (self.absorption_table or "alpha" in keys):
+            raise ValueError("Use n,k or absorption profiles separately")
+        previous = 0
+        for wavelength, n, k in self.refractive_index:
+            finite(wavelength, "wavelength")
+            finite(n, "refractive index n")
+            finite(k, "extinction coefficient k")
+            if wavelength <= previous or n <= 0 or k < 0:
+                raise ValueError(
+                    "Use increasing positive wavelengths, n > 0 and k >= 0"
+                )
+            previous = wavelength
+        finite(self.pair_yield, "pair_yield")
+        if not 0 <= self.pair_yield <= 1:
+            raise ValueError("pair_yield must be in [0,1]")
 
 
 def check_pairs(pairs, label, increasing=False):
@@ -144,9 +295,18 @@ class Project:
     mesh_fractions: tuple = ()  # optional faces within each layer, from zero to one
     method: str = "newton"
     max_iterations: int = 100
-    tolerance: float = 2e-8
+    tolerance: float = 1e-9
     # When present, these replace the one-sided interface_s approximation.
     interface_traps: tuple[InterfaceTrap, ...] = ()
+    front_transmission: float = 1.0
+    front_reflection: float = 0.0
+    rear_reflection: float = 0.0
+    rear_illumination: bool = False
+    thermionic: tuple = ()  # directional electron and hole speeds, cm/s
+    sheet_charge: tuple = ()  # fixed signed charges per cm²
+    reference_temperature: float | None = None
+    angle_deg: float = 0.0
+    polarization: str = "unpolarized"
 
     def __post_init__(self):
         if not self.layers or not all(isinstance(l, Layer) for l in self.layers):
@@ -167,6 +327,53 @@ class Project:
             raise ValueError("Invalid project parameters")
         if self.interface_s and len(self.interface_s) != len(self.layers) - 1:
             raise ValueError("Supply one interface speed per internal boundary")
+        for key in ("front_transmission", "front_reflection", "rear_reflection"):
+            finite(getattr(self, key), key)
+            if not 0 <= getattr(self, key) <= 1:
+                raise ValueError(f"{key} must be in [0,1]")
+        if type(self.rear_illumination) is not bool:
+            raise ValueError("rear_illumination must be a boolean")
+        finite(self.angle_deg, "angle_deg")
+        if not 0 <= self.angle_deg < 90 or self.polarization not in (
+            "s",
+            "p",
+            "unpolarized",
+        ):
+            raise ValueError(
+                "Use incidence in [0,90) degrees and s, p or unpolarized light"
+            )
+        if any(layer.refractive_index for layer in self.layers):
+            if not all(layer.refractive_index for layer in self.layers):
+                raise ValueError(
+                    "Supply refractive_index for every layer in a coherent stack"
+                )
+            if self.front_reflection or self.rear_reflection:
+                raise ValueError(
+                    "Coherent optics determines Fresnel reflections automatically"
+                )
+        elif self.angle_deg or self.polarization != "unpolarized":
+            raise ValueError(
+                "Angle and polarization require tabulated refractive indices"
+            )
+        if self.reference_temperature is not None:
+            finite(self.reference_temperature, "reference_temperature")
+            if self.reference_temperature <= 0:
+                raise ValueError("Reference temperature must be positive")
+        for key in ("sheet_charge", "thermionic"):
+            values = getattr(self, key)
+            if values and len(values) != len(self.layers) - 1:
+                raise ValueError(f"Supply one {key} entry per internal boundary")
+        for value in self.sheet_charge:
+            finite(value, "sheet_charge")
+        if self.thermionic and self.interface_traps:
+            raise ValueError(
+                "Two-sided trap capture requires continuous interface quasi-Fermi levels"
+            )
+        for sn, sp in self.thermionic:
+            finite(sn, "thermionic electron speed")
+            finite(sp, "thermionic hole speed")
+            if min(sn, sp) <= 0:
+                raise ValueError("Positive thermionic speeds required")
         if self.interface_traps and (
             len(self.interface_traps) != len(self.layers) - 1
             or not all(isinstance(t, InterfaceTrap) for t in self.interface_traps)
@@ -254,18 +461,26 @@ class Project:
             layer = dict(item)
             if "traps" in layer:
                 layer["traps"] = tuple(Trap(**t) for t in layer["traps"])
+            if "profiles" in layer:
+                layer["profiles"] = tuple(Profile(**p) for p in layer["profiles"])
             if "absorption_table" in layer:
                 layer["absorption_table"] = tuple(map(tuple, layer["absorption_table"]))
+            if "refractive_index" in layer:
+                layer["refractive_index"] = tuple(map(tuple, layer["refractive_index"]))
             layers.append(Layer(**layer))
         if "spectrum" in raw:
             raw["spectrum"] = tuple(map(tuple, raw["spectrum"]))
         if "interface_traps" in raw:
-            raw["interface_traps"] = tuple(InterfaceTrap(**t) for t in raw["interface_traps"])
+            raw["interface_traps"] = tuple(
+                InterfaceTrap(**t) for t in raw["interface_traps"]
+            )
         if "generation_profile" in raw:
             raw["generation_profile"] = tuple(map(tuple, raw["generation_profile"]))
         if "mesh_fractions" in raw:
             raw["mesh_fractions"] = tuple(map(tuple, raw["mesh_fractions"]))
-        for key in ("interface_s", "left_contact", "right_contact"):
+        if "thermionic" in raw:
+            raw["thermionic"] = tuple(map(tuple, raw["thermionic"]))
+        for key in ("interface_s", "left_contact", "right_contact", "sheet_charge"):
             if key in raw:
                 raw[key] = tuple(raw[key])
         return cls(layers=tuple(layers), **raw)

@@ -84,5 +84,5 @@
   "mesh_fractions": [],
   "method": "newton",
   "max_iterations": 100,
-  "tolerance": 2e-08
+  "tolerance": 1e-09
 }

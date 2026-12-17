@@ -93,6 +93,9 @@ class LinearResponse:
             slopes = np.column_stack(
                 [-np.full(len(sites), trap.density), electrons, holes]
             )
+            # A local density multiplier scales both capture and charge,
+            # preserving the relaxation rate of each independent site.
+            slopes *= device.trap_scale[sites, None]
             values = (
                 (Q * device.width[sites, None, None])
                 * slopes[:, :, None]
@@ -138,7 +141,7 @@ class LinearResponse:
         return current + 1j * omega * self.device.flux_factor[-1] * (dy[-3] - dy[-6])
 
     def admittance(self, frequency):
-        """Terminal Y in S/cmÃ‚Â². C=Im(Y)/(2*pi*f), includes displacement current."""
+        """Terminal Y in S/cm². C=Im(Y)/(2*pi*f), includes displacement current."""
         if not np.isfinite(frequency) or frequency < 0:
             raise ValueError("Frequency must be finite and nonnegative")
         internal = (
@@ -177,6 +180,8 @@ def with_parameter(project, layer, parameter, value):
         "nv",
         "mu_n",
         "mu_p",
+        "vsat_n",
+        "vsat_p",
         "alpha",
         "radiative",
         "auger_n",
@@ -189,6 +194,8 @@ def with_parameter(project, layer, parameter, value):
     if parameter not in allowed or not 0 <= layer < len(project.layers):
         raise ValueError("Invalid layer or parameter")
     layers = list(project.layers)
+    if parameter in {p.parameter for p in layers[layer].profiles}:
+        raise ValueError("A spatial profile overrides this parameter")
     layers[layer] = replace(layers[layer], **{parameter: float(value)})
     return replace(project, layers=tuple(layers))
 

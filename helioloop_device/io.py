@@ -36,8 +36,13 @@ def read_layers(path):
         layers = []
         for row in reader:
             data = {k: v for k, v in row.items() if v is not None and v.strip()}
-            for key in data.keys() - {"name", "traps", "absorption_table"}:
+            for key in data.keys() - {"name", "traps", "absorption_table", "profiles", "refractive_index"}:
                 data[key] = float(data[key])
+            if "refractive_index" in data:
+                data["refractive_index"] = tuple(map(tuple, json.loads(data["refractive_index"])))
+            if "profiles" in data:
+                from .model import Profile
+                data["profiles"] = tuple(Profile(**p) for p in json.loads(data["profiles"]))
             if "traps" in data:
                 data["traps"] = tuple(Trap(**t) for t in json.loads(data["traps"]))
             if "absorption_table" in data:

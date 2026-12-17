@@ -1,6 +1,6 @@
 """Cell-centred finite volumes, thermal-voltage variables and sparse Newton solves."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import warnings
 import numpy as np
 from scipy.constants import elementary_charge as Q, epsilon_0, Boltzmann, h, c
@@ -40,7 +40,7 @@ class Device:
         self._identity = object()
         self.vt = Boltzmann * project.temperature / Q
         self.reference = project.layers[0].chi + project.layers[0].eg / 2
-        cells, owners, dop = [], [], []
+        cells, owners, dop, fractions = [], [], [], []
         for i, layer in enumerate(project.layers):
             t = np.linspace(-1, 1, project.cells_per_layer + 1)
             k = project.mesh_grading
@@ -49,11 +49,15 @@ class Device:
                 f = np.asarray(project.mesh_fractions[i])
             cells.extend(np.diff(f) * layer.width_um * 1e-4)
             owners.extend([i] * (len(f) - 1))
+            fractions.extend((f[1:] + f[:-1]) / 2)
             end = layer.doping if layer.doping_end is None else layer.doping_end
             dop.extend(layer.doping + (end - layer.doping) * (f[1:] + f[:-1]) / 2)
         self.width = np.r_[0.0, cells, 0.0]
         self.owner = np.r_[owners[0], owners, owners[-1]]
-        self.doping = np.r_[project.layers[0].doping, dop, end]
+        net = np.r_[project.layers[0].doping, dop, end]
+        self.donors, self.acceptors = np.maximum(net, 0), np.maximum(-net, 0)
+        self.trap_scale = np.ones_like(self.width)
+        fractions = np.r_[0.0, fractions, 1.0]
         self.x = np.cumsum(self.width) - self.width / 2
         self.dx = np.diff(self.x)
         self.count = len(self.x)
@@ -65,6 +69,9 @@ class Device:
             "nv",
             "mu_n",
             "mu_p",
+            "vsat_n",
+            "vsat_p",
+            "alpha",
             "radiative",
             "auger_n",
             "auger_p",
@@ -72,8 +79,20 @@ class Device:
             setattr(
                 self,
                 key,
-                np.array([getattr(l, key) for l in project.layers])[self.owner],
+                np.array([getattr(l, key) for l in project.layers], dtype=float)[
+                    self.owner
+                ],
             )
+        for i, layer in enumerate(project.layers):
+            for profile in layer.profiles:
+                mask = self.owner == i
+                getattr(self, profile.parameter)[mask] = profile.at(fractions[mask])
+        self.doping = self.donors - self.acceptors
+        thermal = np.sqrt(
+            project.temperature / (project.reference_temperature or project.temperature)
+        )
+        self.nc *= thermal**3
+        self.nv *= thermal**3
         # Relative permittivity is piecewise constant within each half-cell.
         dl, dr = self.width[:-1] / 2, self.width[1:] / 2
         resistance = dl / self.eps[:-1] + dr / self.eps[1:]
@@ -83,15 +102,44 @@ class Device:
         self.rn_r = dr / self.mu_n[1:]
         self.rp_l = dl / self.mu_p[:-1]
         self.rp_r = dr / self.mu_p[1:]
+        self.saturation = bool(self.vsat_n.any() or self.vsat_p.any())
+        if self.saturation:
+            # |mu E / vsat| on each half cell equals this factor times |Δu|.
+            def factor(r, vsat):
+                return np.divide(
+                    self.vt, r * vsat, out=np.zeros_like(r), where=r * vsat > 0
+                )
+
+            self.sat_nl = factor(self.rn_l, self.vsat_n[:-1])
+            self.sat_nr = factor(self.rn_r, self.vsat_n[1:])
+            self.sat_pl = factor(self.rp_l, self.vsat_p[:-1])
+            self.sat_pr = factor(self.rp_r, self.vsat_p[1:])
         self.ln0 = np.log(self.nc) + (self.chi - self.reference) / self.vt
         self.lp0 = np.log(self.nv) + (self.reference - self.chi - self.eg) / self.vt
         self.ni = np.exp((self.ln0 + self.lp0) / 2)
         self.neutral = (self.lp0 - self.ln0) / 2 + np.arcsinh(
             self.doping / (2 * self.ni)
         )
-        self.traps = [
-            (self.owner == i, t) for i, l in enumerate(project.layers) for t in l.traps
-        ]
+        self.traps = []
+        self.trap_groups = []
+        for i, layer in enumerate(project.layers):
+            mask = self.owner == i
+            for index, group in enumerate(layer.traps, 1):
+                for weight, t in group.levels():
+                    if thermal != 1:
+                        t = replace(t, tau_n=t.tau_n / thermal, tau_p=t.tau_p / thermal)
+                    if group.distribution != "single":
+                        # Emission statistics require the sampled levels inside the local gap.
+                        above_ev = (
+                            self.vt * np.log(self.nv[mask] / self.ni[mask])
+                            + t.offset_ev
+                        )
+                        if np.any((above_ev < 0) | (above_ev > self.eg[mask])):
+                            raise ValueError(
+                                f"Trap distribution outside the gap of {layer.name}"
+                            )
+                    self.traps.append((mask, t))
+                    self.trap_groups.append((index, weight))
         self.charged = [(mask, t) for mask, t in self.traps if t.density]
         if self.charged:
             for _ in range(160):
@@ -110,13 +158,35 @@ class Device:
             if work_function is not None:
                 self.neutral[side] = (self.reference - work_function) / self.vt
         self.sheet = np.zeros(self.count)
-        faces = np.flatnonzero(np.diff(self.owner))
+        self.faces = faces = np.flatnonzero(np.diff(self.owner))
+        self.fixed_charge = np.zeros(self.count)
+        if project.sheet_charge:
+            # Eliminate the dielectric interface potential exactly, including its sheet source.
+            w = self.dleft[faces]
+            ns = np.asarray(project.sheet_charge)
+            self.fixed_charge[faces] += (1 - w) * ns / self.width[faces]
+            self.fixed_charge[faces + 1] += w * ns / self.width[faces + 1]
+            self.face_shift = Q * ns * w * (1 - w) / self.flux_factor[faces]
+        if project.thermionic:
+            i, j = faces, faces + 1
+            sn, sp = thermal * np.asarray(project.thermionic).T
+            # Face densities per unit left activity, evaluated at the higher
+            # conduction edge and lower valence edge using common emission DOS.
+            cn = np.minimum(self.nc[i], self.nc[j]) / self.nc[i]
+            cp = np.minimum(self.nv[i], self.nv[j]) / self.nv[i]
+            bn = np.maximum(self.chi[i] - self.chi[j], 0)
+            bp = np.maximum(self.chi[j] + self.eg[j] - self.chi[i] - self.eg[i], 0)
+            self.transfer_n = (self.vt / (sn * cn)) * np.exp(bn / self.vt)
+            self.transfer_p = (self.vt / (sp * cp)) * np.exp(bp / self.vt)
         if project.interface_traps:
-            self.faces = faces
-            self.capture = np.array([
-                [t.sn_left, t.sn_right, t.sp_left, t.sp_right, t.above_ev]
-                for t in project.interface_traps
-            ]).T
+            self.capture = np.array(
+                [
+                    [t.sn_left, t.sn_right, t.sp_left, t.sp_right, t.above_ev]
+                    for t in project.interface_traps
+                ],
+                dtype=float,
+            ).T
+            self.capture[:4] *= thermal
             snl, snr, spl, spr, level = self.capture
             ev = -self.chi - self.eg
             et = np.maximum(ev[faces], ev[faces + 1]) + level
@@ -126,7 +196,9 @@ class Device:
                 for j, sn, sp in ((faces, snl, spl), (faces + 1, snr, spr))
             )
         elif project.interface_s:
-            self.sheet[faces + 1] = project.interface_s / self.width[faces + 1]
+            self.sheet[faces + 1] = (
+                np.asarray(project.interface_s) * thermal / self.width[faces + 1]
+            )
         self.generation, self.incident = self.optics(project.spectrum)
         if project.generation_profile:
             depth, generation = np.asarray(project.generation_profile).T
@@ -152,23 +224,11 @@ class Device:
             self._jac_indices.append((columns, rr[keep], cc[keep]))
 
     def optics(self, spectrum):
-        """Exact Beer–Lambert photon loss per control volume; tabulated alpha in cm^-1."""
-        gen = np.zeros(self.count)
-        power = 0.0
-        for wavelength, flux in spectrum:
-            power += HC / wavelength * flux
-            alpha = []
-            for layer in self.project.layers:
-                if layer.absorption_table:
-                    wl, a = np.asarray(layer.absorption_table).T
-                    coeff = np.interp(wavelength, wl, a, left=0.0, right=0.0)
-                else:
-                    coeff = layer.alpha if HC / (Q * wavelength) >= layer.eg else 0.0
-                alpha.append(coeff)
-            depth = np.asarray(alpha)[self.owner[1:-1]] * self.width[1:-1]
-            incoming = flux * np.exp(-np.r_[0.0, np.cumsum(depth[:-1])])
-            gen[1:-1] += incoming * (-np.expm1(-depth)) / self.width[1:-1]
-        return gen, power
+        """Pair generation per volume and incident irradiance, including optical passes."""
+        from .optics import trace
+
+        result = trace(self, spectrum)
+        return result.generation, result.incident
 
     def trap_charge(self, n, p, equilibrium=False):
         charge = np.zeros_like(n)
@@ -178,12 +238,13 @@ class Device:
             b = self.ni[mask] * np.exp(-t.offset_ev / self.vt)
             den = (n[mask] + a) / t.tau_n + (p[mask] + b) / t.tau_p
             occupied = (n[mask] / t.tau_n + b / t.tau_p) / den
-            charge[mask] += t.density * (float(t.charge == "donor") - occupied)
+            density = t.density * self.trap_scale[mask]
+            charge[mask] += density * (float(t.charge == "donor") - occupied)
             if equilibrium:
-                derivative[mask] -= t.density * occupied * (1 - occupied)
+                derivative[mask] -= density * occupied * (1 - occupied)
         return charge, derivative
 
-    def fields(self, y):
+    def fields(self, y, components=None):
         u, fn, fp = y.reshape(-1, 3).T
         n = np.exp(self.ln0 + u + fn)
         p = np.exp(self.lp0 - u - fp)
@@ -191,64 +252,88 @@ class Device:
         du = np.diff(u)
         a = du * self.dleft
         b = du * (1 - self.dleft)
+        if self.project.sheet_charge:
+            a[self.faces] += self.face_shift
+            b[self.faces] -= self.face_shift
         df, dh = np.diff(fn), np.diff(fp)
-        rn = (
-            self.rn_l * exprel(-a) / n[:-1] + self.rn_r * exprel(b) * np.exp(df) / n[1:]
-        )
-        rp = (
-            self.rp_l * exprel(a) / p[:-1]
-            + self.rp_r * exprel(-b) * np.exp(-dh) / p[1:]
-        )
+        rn_l = self.rn_l * exprel(-a) / n[:-1]
+        rn_r = self.rn_r * exprel(b) * np.exp(df) / n[1:]
+        rp_l = self.rp_l * exprel(a) / p[:-1]
+        rp_r = self.rp_r * exprel(-b) * np.exp(-dh) / p[1:]
+        if self.saturation:
+            # Analytic in complex perturbations for the sparse Jacobian.
+            rn_l *= np.sqrt(1 + (a * self.sat_nl) ** 2)
+            rn_r *= np.sqrt(1 + (b * self.sat_nr) ** 2)
+            rp_l *= np.sqrt(1 + (a * self.sat_pl) ** 2)
+            rp_r *= np.sqrt(1 + (b * self.sat_pr) ** 2)
+        rn, rp = rn_l + rn_r, rp_l + rp_r
+        if self.project.thermionic:
+            i = self.faces
+            rn[i] += self.transfer_n * np.exp(-a[i]) / n[i]
+            rp[i] += self.transfer_p * np.exp(a[i]) / p[i]
         jn = Q * self.vt * np.expm1(df) / rn
         jp = -Q * self.vt * np.expm1(-dh) / rp
         excess = self.ni**2 * np.expm1(fn - fp)
-        rate = (
-            self.radiative
-            + self.auger_n * n
-            + self.auger_p * p
-            + self.sheet / (n + p + 2 * self.ni)
-        )
-        for mask, trap in self.traps:
+        auger = self.auger_n * n + self.auger_p * p
+        interface = self.sheet / (n + p + 2 * self.ni)
+        srh = np.zeros_like(n)
+        for k, (mask, trap) in enumerate(self.traps):
             shift = np.exp(trap.offset_ev / self.vt)
-            rate[mask] += 1 / (
-                trap.tau_p * (n[mask] + self.ni[mask] * shift)
-                + trap.tau_n * (p[mask] + self.ni[mask] / shift)
-            )
-        rec = excess * rate
+            n1, p1 = self.ni[mask] * shift, self.ni[mask] / shift
+            den = trap.tau_p * (n[mask] + n1) + trap.tau_n * (p[mask] + p1)
+            srh[mask] += self.trap_scale[mask] / den
+            if components is not None:
+                index, weight = self.trap_groups[k]
+                key = f"trap_{index}_occupation"
+                if key not in components:
+                    components[key] = np.zeros_like(n)
+                components[key][mask] += (
+                    weight * (trap.tau_p * n[mask] + trap.tau_n * p1) / den
+                )
+        interface = excess * interface
         if self.project.interface_traps:
             # Interpolate the carrier activities at the common face using the
             # same half-cell drift resistances as the transport flux above.
             i = self.faces
             r = i + 1
-            wn = self.rn_l[i] * exprel(-a[i]) / n[i] / rn[i]
-            wp = self.rp_l[i] * exprel(a[i]) / p[i] / rp[i]
+            wn = rn_l[i] / rn[i]
+            wp = rp_l[i] / rp[i]
             fn_face = fn[i] + np.log1p(wn * np.expm1(df[i]))
             fp_face = fp[i] - np.log1p(wp * np.expm1(-dh[i]))
             snl, snr, spl, spr, _ = self.capture
-            electrons = (
-                snl * n[i] * np.exp(a[i] + fn_face - fn[i])
-                + snr * n[r] * np.exp(-b[i] + fn_face - fn[r])
-            )
-            holes = (
-                spl * p[i] * np.exp(-a[i] + fp[i] - fp_face)
-                + spr * p[r] * np.exp(b[i] + fp[r] - fp_face)
+            electrons = snl * n[i] * np.exp(a[i] + fn_face - fn[i]) + snr * n[
+                r
+            ] * np.exp(-b[i] + fn_face - fn[r])
+            holes = spl * p[i] * np.exp(-a[i] + fp[i] - fp_face) + spr * p[r] * np.exp(
+                b[i] + fp[r] - fp_face
             )
             # Shared trap occupancy. Use expm1 for exact equilibrium balance.
-            sheet = electrons * holes * -np.expm1(fp_face - fn_face) / (
-                electrons + holes + self.emission
+            sheet = (
+                electrons
+                * holes
+                * -np.expm1(fp_face - fn_face)
+                / (electrons + holes + self.emission)
             )
             # Split the sink by electron resistance. The face correction gives
             # holes their own split (1-wp, wp) without losing a pair or charge.
-            rec[i] += (1 - wn) * sheet / self.width[i]
-            rec[r] += wn * sheet / self.width[r]
+            interface[i] += (1 - wn) * sheet / self.width[i]
+            interface[r] += wn * sheet / self.width[r]
             jp[i] += Q * (wn - wp) * sheet
+        rec = excess * (self.radiative + auger + srh) + interface
+        if components is not None:
+            components.update(
+                srh_cm3_s=srh * excess,
+                radiative_cm3_s=self.radiative * excess,
+                auger_cm3_s=auger * excess,
+                interface_cm3_s=interface,
+            )
         return n, p, jn, jp, rec
 
     def residual(self, y, v, gen):
         u, fn, fp = y.reshape(-1, 3).T
         n, p, jn, jp, rec = self.fields(y)
         source = Q * self.width * (rec - gen)
-        charge = p - n + self.doping
+        charge = p - n + self.doping + self.fixed_charge
         if self.charged:
             charge += self.trap_charge(n, p)[0]
         out = np.empty((self.count, 3), dtype=y.dtype)
@@ -369,7 +454,9 @@ class Device:
             charge, dcharge = self.trap_charge(n, p, equilibrium=True)
             f = (
                 np.diff(self.flux_factor * np.diff(u))
-                + Q * self.width[1:-1] * (p - n + self.doping + charge)[1:-1]
+                + Q
+                * self.width[1:-1]
+                * (p - n + self.doping + charge + self.fixed_charge)[1:-1]
             )
             main = -(
                 self.flux_factor[1:]
@@ -429,7 +516,8 @@ class Device:
             raise ValueError("State belongs to another device")
         y = state.variables
         u, fn, fp = y.reshape(-1, 3).T
-        n, p, jn, jp, rec = self.fields(y)
+        detail = {}
+        n, p, jn, jp, rec = self.fields(y, detail)
         ec = self.reference - self.chi - self.vt * u
         return (
             dict(
@@ -443,6 +531,11 @@ class Device:
                 p_cm3=p,
                 generation_cm3_s=self.generation * state.light,
                 recombination_cm3_s=rec,
+                donors_cm3=self.donors.copy(),
+                acceptors_cm3=self.acceptors.copy(),
+                trap_charge_cm3=self.trap_charge(n, p)[0],
+                fixed_charge_cm3=self.fixed_charge.copy(),
+                **detail,
             ),
             dict(
                 x_um=(self.x[1:] + self.x[:-1]) * 5e3,

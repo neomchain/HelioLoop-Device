@@ -13,6 +13,7 @@ import numpy as np
 from helioloop_device.model import MATERIALS, Project, Trap
 from helioloop_device.engine import HC, Q
 
+
 def cases():
     for name, mat in MATERIALS.items():
         first = replace(mat, name="Emitter", width_um=0.4, doping=1e17, traps=(Trap(),))
@@ -179,7 +180,11 @@ action cf.points.per.decade 2
     }
     scripts["profile"] = (
         script
-        + ("calculate short_circuit_only\n" if photons else "calculate equilibrium_only\n")
+        + (
+            "calculate short_circuit_only\n"
+            if photons
+            else "calculate equilibrium_only\n"
+        )
         + "save results.eb case.eb\nsave results.genrec case.gr\n"
     )
     if reflected:
@@ -281,13 +286,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exe", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--template", required=True, type=Path,
-                        help="Local 'Silicon Bottom subcell.def' from the reference study")
+    parser.add_argument(
+        "--template",
+        required=True,
+        type=Path,
+        help="Local 'Silicon Bottom subcell.def' from the reference study",
+    )
     parser.add_argument("--case", action="append")
     parser.add_argument("--reflected", action="store_true")
     args = parser.parse_args()
     for name, model in cases():
         if not args.case or name in args.case:
             run_case(
-                args.exe.resolve(), name, model, args.output.resolve(), args.template, args.reflected
+                args.exe.resolve(),
+                name,
+                model,
+                args.output.resolve(),
+                args.template,
+                args.reflected,
             )

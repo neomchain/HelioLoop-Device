@@ -125,14 +125,27 @@ def test_scaps_electrical_subset(tmp_path):
     vectors = "".join(
         f"{key}: 0 0 0 0 0 0 0 0 0 0\n"
         for key in (
-            "composition grading", "eps", "Eg", "chi", "Nc", "Nv", "mu_n",
-            "mu_p", "Nd(uniform)", "Na(uniform)", "K_rad", "c_n_auger",
-            "c_p_auger", "v_th_n", "v_th_p",
+            "composition grading",
+            "eps",
+            "Eg",
+            "chi",
+            "Nc",
+            "Nv",
+            "mu_n",
+            "mu_p",
+            "Nd(uniform)",
+            "Na(uniform)",
+            "K_rad",
+            "c_n_auger",
+            "c_p_auger",
+            "v_th_n",
+            "v_th_p",
         )
     )
     template.write_text(
         "# Minimal electrical subset\nback contact\nSn: 0\nSp: 0\nflatband: 1\n"
-        "layer\nname: test\nd: 0\nTunneling in layer: 0\n" + vectors
+        "layer\nname: test\nd: 0\nTunneling in layer: 0\n"
+        + vectors
         + "srhrecombination\nprofile: homogenous\nenergy distribution: single\n"
         "leveltype: neutral\ntype: neutral (1 level(s))\n"
         "Nt(uniform): 0 0 0 0 0 0 0 0 0 0\nNleft: 0\nNright: 0\n"
