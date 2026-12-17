@@ -1,0 +1,13 @@
+*.spec
+*.egg-info/
+build/
+dist/
+*.zip
+*.tar.gz
+.pytest_cache/
+__pycache__/
+.ruff_cache/
+*.pyc
+.venv/
+*.sqlite*
+*.whl

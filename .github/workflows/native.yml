@@ -1,0 +1,85 @@
+name: Native verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['helioloop_device/**', 'launch.py', 'pyproject.toml', 'tests/**', 'validation/**', '.github/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-22.04, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      MPLBACKEND: TkAgg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build, install and exercise a wheel outside its source tree
+        shell: bash
+        run: |
+          python -m pip wheel . --no-deps -w wheelhouse
+          python -m pip install --find-links wheelhouse "helioloop-device[desktop,test]==0.2.0" pyinstaller
+          python -m pip check
+          python -m pip freeze > dependencies.txt
+          cd "$RUNNER_TEMP"
+          python -I -c "import helioloop_device as hd, platform; print(hd.__file__,platform.platform(), platform.machine()); assert platform.system()!='Darwin' or platform.machine()=='arm64'"
+          helioloop-sim example case.json
+          helioloop-sim run case.json measurement --points 21
+          python -I -c "import json; m=json.load(open('measurement/summary.json')); assert m['worst_current_spread_A_cm2']<1e-7 and 0.45<m['metrics']['Voc_V']<0.6"
+      - name: Numerical regression
+        run: python -m pytest -q --junitxml=results.xml
+      - name: Build standalone desktop
+        run: python -m PyInstaller --noconfirm --windowed --onedir --hidden-import PIL._tkinter_finder --collect-data helioloop_device --name HelioLoop-Device launch.py
+      - name: Package and launch an extracted Linux build
+        if: runner.os == 'Linux'
+        run: |
+          tar czf HelioLoop-Device-Linux-x64.tar.gz -C dist HelioLoop-Device
+          cd "$RUNNER_TEMP"
+          tar xzf "$GITHUB_WORKSPACE/HelioLoop-Device-Linux-x64.tar.gz"
+          xvfb-run -a HelioLoop-Device/HelioLoop-Device --smoke-test
+      - name: Package and launch an extracted Windows build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -c "import shutil; shutil.make_archive('HelioLoop-Device-Windows-x64','zip','dist','HelioLoop-Device')"
+          python -m zipfile -e HelioLoop-Device-Windows-x64.zip "$env:RUNNER_TEMP"
+          Set-Location $env:RUNNER_TEMP
+          $process = Start-Process -FilePath ./HelioLoop-Device/HelioLoop-Device.exe -ArgumentList --smoke-test -Wait -PassThru -WindowStyle Hidden
+          exit $process.ExitCode
+      - name: Package and launch an extracted Apple Silicon app
+        if: runner.os == 'macOS'
+        run: |
+          ditto -c -k --keepParent dist/HelioLoop-Device.app HelioLoop-Device-macOS-arm64.zip
+          cd "$RUNNER_TEMP"
+          ditto -x -k "$GITHUB_WORKSPACE/HelioLoop-Device-macOS-arm64.zip" .
+          file HelioLoop-Device.app/Contents/MacOS/HelioLoop-Device
+          HelioLoop-Device.app/Contents/MacOS/HelioLoop-Device --smoke-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Evidence-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            results.xml
+            dependencies.txt
+            ${{ runner.temp }}/measurement
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Desktop-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            HelioLoop-Device-*.zip
+            HelioLoop-Device-*.tar.gz
+            wheelhouse/*.whl
+          if-no-files-found: error
