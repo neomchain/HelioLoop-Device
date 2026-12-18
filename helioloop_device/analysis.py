@@ -113,12 +113,16 @@ class LinearResponse:
                 )
             )
         self.drive = np.zeros_like(y)
-        self.drive[-3:] = (
+        # Fix the small-signal gauge at the contact used to measure current.
+        # Shifting every (u,fn,fp) by (-1,1,1)/VT leaves densities, trapping
+        # and all face fluxes invariant. Driving the left by -1 V avoids a
+        # subtraction of large nearly equal right-contact current terms.
+        self.drive[:3] = (
             np.array(
                 [
-                    1.0,
-                    -float(device.project.right_contact[0] is None),
-                    -float(device.project.right_contact[1] is None),
+                    -1.0,
+                    float(device.project.left_contact[0] is None),
+                    float(device.project.left_contact[1] is None),
                 ]
             )
             / device.vt

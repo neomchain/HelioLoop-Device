@@ -135,6 +135,24 @@ def test_ensemble_scaling_dc_ac_and_recombination_budget():
     np.testing.assert_allclose(*curves, rtol=2e-8)
 
 
+def test_ac_gauge_equivalence_with_asymmetric_contacts():
+    # Two numerically distinct formulations must describe the same potential
+    # difference. Use the legacy right-side drive as the reference here.
+    p = replace(
+        silicon(),
+        cells_per_layer=12,
+        left_contact=(1e6, None),
+        right_contact=(None, 2e6),
+    )
+    d = Device(p)
+    ac = LinearResponse(d, d.solve(0.2, 0.3))
+    right = np.zeros_like(ac.drive)
+    right[-3:] = np.array([1.0, -1.0, 0.0]) / d.vt
+    for f in (0.0, 1e3, 1e6):
+        y = ac._response(2 * np.pi * f, right)
+        np.testing.assert_allclose(ac.admittance(f), y, rtol=1e-6, atol=1e-10)
+
+
 def test_fixed_sheet_charge_gauss_law_and_detailed_balance():
     ns = -2e11
     d = Device(

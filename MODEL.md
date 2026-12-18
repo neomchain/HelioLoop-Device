@@ -30,6 +30,8 @@ Uniform or contact- and interface-clustered meshes use layer-aligned faces. User
 
 AC analysis uses the converged DC Jacobian plus the free-carrier storage matrix multiplied by `iω`. For a charged level the perturbation of occupancy relaxes by `1/(1+iωNt/D)` relative to the quasistatic perturbation. The corresponding local changes enter the charge and distinct electron and hole capture currents. The terminal current includes displacement current. The solver applies the series resistance to the complex admittance. It reports parallel capacitance `Im(Y)/(2πf)` per area. EQE uses the DC Jacobian with the incremental optical generation vector at constant terminal voltage.
 
+The small-signal solve fixes the potential reference at the right contact where the terminal flux is measured. A left excitation of −1 V gives the same differential voltage as a right excitation of +1 V. The uniform shift in potential and both quasi-Fermi variables cancels in carrier densities and spatial derivatives. This choice avoids subtracting large nearly equal flux terms at the right contact. The asymmetric-contact test checks the two formulations at zero frequency, 1 kHz and 1 MHz.
+
 ## Extensions
 
 See [optical generation](OPTICS.md), [multijunction circuits](TANDEM.md), [ion continuity](TRANSIENT.md) and [measurement protocols](docs/Methods.md).

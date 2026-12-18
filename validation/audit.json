@@ -68,14 +68,14 @@
   "cases": {
     "silicon": {
       "errors": {
-        "native_Cf_nF_cm2": 31.815996537312795,
-        "native_Gf_S_cm2": 0.003296532956184319,
-        "reflected_Cf_nF_cm2": 0.11737348615977083,
-        "reflected_Gf_S_cm2": 6.752693389193128e-06,
-        "native_Cv_nF_cm2": 47.32730887427879,
-        "native_Gv_S_cm2": 0.01486197717643396,
-        "reflected_Cv_nF_cm2": 0.2216020181312146,
-        "reflected_Gv_S_cm2": 0.0009775359435660394,
+        "native_Cf_nF_cm2": 31.815996537311474,
+        "native_Gf_S_cm2": 0.0032965326374585595,
+        "reflected_Cf_nF_cm2": 0.11737348616015097,
+        "reflected_Gf_S_cm2": 6.7525506466722e-06,
+        "native_Cv_nF_cm2": 47.3273088742779,
+        "native_Gv_S_cm2": 0.014861977252647356,
+        "reflected_Cv_nF_cm2": 0.2216020181321099,
+        "reflected_Gv_S_cm2": 0.0009775358673526427,
         "EQE_max_abs_fraction": 0.0003433754528003874,
         "rms_current_over_peak": 0.0028649208508218665,
         "max_current_over_peak": 0.012044360903326655,
@@ -136,18 +136,18 @@
         "native_Gf_S_cm2",
         "reflected_Gv_S_cm2"
       ],
-      "elapsed_s": 3.1997
+      "elapsed_s": 1.1911
     },
     "silicon-dark": {
       "errors": {
-        "native_Cf_nF_cm2": 31.810435365859462,
-        "native_Gf_S_cm2": 1.9488519711585593e-05,
-        "reflected_Cf_nF_cm2": 0.12448177703763363,
-        "reflected_Gf_S_cm2": 1.3487108841440866e-07,
-        "native_Cv_nF_cm2": 47.31903222767432,
-        "native_Gv_S_cm2": 0.017581348620730748,
-        "reflected_Cv_nF_cm2": 0.24554431799467835,
-        "reflected_Gv_S_cm2": 0.0009205820042692513,
+        "native_Cf_nF_cm2": 31.810435365857447,
+        "native_Gf_S_cm2": 1.9488686915331037e-05,
+        "reflected_Cf_nF_cm2": 0.12448177703773666,
+        "reflected_Gf_S_cm2": 1.3470388466896446e-07,
+        "native_Cv_nF_cm2": 47.31903222767571,
+        "native_Gv_S_cm2": 0.017581348668352367,
+        "reflected_Cv_nF_cm2": 0.2455443179932857,
+        "reflected_Gv_S_cm2": 0.0009205819566476328,
         "EQE_max_abs_fraction": 0.0003433754528003874,
         "rms_current_over_peak": 0.0028654432724136186,
         "max_current_over_peak": 0.01204810613727156,
@@ -177,18 +177,18 @@
         "native_Gv_S_cm2",
         "reflected_Gv_S_cm2"
       ],
-      "elapsed_s": 2.1535
+      "elapsed_s": 0.7525
     },
     "silicon-half-flux": {
       "errors": {
-        "native_Cf_nF_cm2": 31.81321587354657,
-        "native_Gf_S_cm2": 0.00164809008792987,
-        "reflected_Cf_nF_cm2": 0.11741962618686586,
-        "reflected_Gf_S_cm2": 3.414985439427953e-06,
-        "native_Cv_nF_cm2": 47.323170288174325,
-        "native_Gv_S_cm2": 0.0162219535187963,
-        "reflected_Cv_nF_cm2": 0.2210204830556748,
-        "reflected_Gv_S_cm2": 0.0009489504312037017,
+        "native_Cf_nF_cm2": 31.813215873543648,
+        "native_Gf_S_cm2": 0.0016480900417267742,
+        "reflected_Cf_nF_cm2": 0.11741962618870261,
+        "reflected_Gf_S_cm2": 3.4150527134879736e-06,
+        "native_Cv_nF_cm2": 47.32317028817223,
+        "native_Gv_S_cm2": 0.0162219536082322,
+        "reflected_Cv_nF_cm2": 0.2210204830577709,
+        "reflected_Gv_S_cm2": 0.0009489503417677986,
         "EQE_max_abs_fraction": 0.0003433754528003874,
         "rms_current_over_peak": 0.002864841211013654,
         "max_current_over_peak": 0.012044275325978656,
@@ -249,18 +249,18 @@
         "native_Gf_S_cm2",
         "reflected_Gv_S_cm2"
       ],
-      "elapsed_s": 2.8663
+      "elapsed_s": 1.1288
     },
     "cdte": {
       "errors": {
-        "native_Cf_nF_cm2": 23.88071503709135,
-        "native_Gf_S_cm2": 0.0007921409393358516,
-        "reflected_Cf_nF_cm2": 0.06651070491585998,
-        "reflected_Gf_S_cm2": 4.774823873684151e-06,
-        "native_Cv_nF_cm2": 29.562608873817794,
-        "native_Gv_S_cm2": 0.0008198145238191877,
-        "reflected_Cv_nF_cm2": 0.09545988677470874,
-        "reflected_Gv_S_cm2": 1.2109841319187659e-05,
+        "native_Cf_nF_cm2": 23.88071503709141,
+        "native_Gf_S_cm2": 0.0007921409444354847,
+        "reflected_Cf_nF_cm2": 0.06651070491806266,
+        "reflected_Gf_S_cm2": 4.774827606356959e-06,
+        "native_Cv_nF_cm2": 29.562608873816544,
+        "native_Gv_S_cm2": 0.0008198145337018021,
+        "reflected_Cv_nF_cm2": 0.09545988677423267,
+        "reflected_Gv_S_cm2": 1.2109851201802134e-05,
         "EQE_max_abs_fraction": 0.00022266249626262669,
         "rms_current_over_peak": 0.00394610189168164,
         "max_current_over_peak": 0.022567433492525383,
@@ -320,18 +320,18 @@
         "native_Gv_S_cm2",
         "native_Gf_S_cm2"
       ],
-      "elapsed_s": 3.124
+      "elapsed_s": 1.2005
     },
     "cigs": {
       "errors": {
-        "native_Cf_nF_cm2": 32.005968970516726,
-        "native_Gf_S_cm2": 0.0012917765957449392,
-        "reflected_Cf_nF_cm2": 0.10023159890042166,
-        "reflected_Gf_S_cm2": 9.64590036711102e-06,
-        "native_Cv_nF_cm2": 44.02523329222397,
-        "native_Gv_S_cm2": 0.0012934826711679618,
-        "reflected_Cv_nF_cm2": 0.16818592873602967,
-        "reflected_Gv_S_cm2": 2.7018994067961807e-05,
+        "native_Cf_nF_cm2": 32.005968970515674,
+        "native_Gf_S_cm2": 0.0012917765865538481,
+        "reflected_Cf_nF_cm2": 0.10023159890048561,
+        "reflected_Gf_S_cm2": 9.645896556725961e-06,
+        "native_Cv_nF_cm2": 44.02523329222408,
+        "native_Gv_S_cm2": 0.001293482678437968,
+        "reflected_Cv_nF_cm2": 0.16818592873592308,
+        "reflected_Gv_S_cm2": 2.701900133796802e-05,
         "EQE_max_abs_fraction": 0.00016510707473565978,
         "rms_current_over_peak": 0.002368900764273909,
         "max_current_over_peak": 0.0100829961000712,
@@ -391,18 +391,18 @@
         "native_Gv_S_cm2",
         "native_Gf_S_cm2"
       ],
-      "elapsed_s": 1.9838
+      "elapsed_s": 1.1445
     },
     "perovskite": {
       "errors": {
-        "native_Cf_nF_cm2": 34.934622686952856,
-        "native_Gf_S_cm2": 0.0019573461752725183,
-        "reflected_Cf_nF_cm2": 0.05470128069187297,
-        "reflected_Gf_S_cm2": 6.799716272518335e-06,
-        "native_Cv_nF_cm2": 41.83288320011241,
-        "native_Gv_S_cm2": 0.0010734366256890282,
-        "reflected_Cv_nF_cm2": 0.09085470133754114,
-        "reflected_Gv_S_cm2": 9.455868640028406e-06,
+        "native_Cf_nF_cm2": 34.93462268695535,
+        "native_Gf_S_cm2": 0.0019573461748277074,
+        "reflected_Cf_nF_cm2": 0.05470128069063662,
+        "reflected_Gf_S_cm2": 6.79971582770748e-06,
+        "native_Cv_nF_cm2": 41.83288320011565,
+        "native_Gv_S_cm2": 0.0010734366257407412,
+        "reflected_Cv_nF_cm2": 0.09085470133676665,
+        "reflected_Gv_S_cm2": 9.45586869174138e-06,
         "EQE_max_abs_fraction": 0.000514743884631963,
         "rms_current_over_peak": 0.003845300281794254,
         "max_current_over_peak": 0.02265496044447033,
@@ -462,7 +462,7 @@
         "native_Gv_S_cm2",
         "native_Gf_S_cm2"
       ],
-      "elapsed_s": 3.0038
+      "elapsed_s": 1.2242
     },
     "cds-cdte": {
       "errors": {
@@ -496,7 +496,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 1.2888
+      "elapsed_s": 1.0634
     },
     "mesh": {
       "errors": {
@@ -535,7 +535,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 5.7915
+      "elapsed_s": 2.0144
     },
     "reverse": {
       "errors": {
@@ -550,7 +550,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 1.8925
+      "elapsed_s": 0.3802
     },
     "cold": {
       "errors": {
@@ -565,7 +565,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 0.8936
+      "elapsed_s": 0.2647
     },
     "hot": {
       "errors": {
@@ -580,7 +580,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 0.7208
+      "elapsed_s": 0.1953
     },
     "high_injection": {
       "errors": {
@@ -595,7 +595,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 1.271
+      "elapsed_s": 0.3761
     },
     "dense_traps": {
       "errors": {
@@ -610,7 +610,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 0.6513
+      "elapsed_s": 0.2027
     },
     "offset_0.5eV": {
       "errors": {
@@ -625,7 +625,7 @@
       },
       "gate_failures": [],
       "target_failures": [],
-      "elapsed_s": 0.9992
+      "elapsed_s": 0.1798
     }
   },
   "gate_failures": [],
