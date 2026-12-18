@@ -1,0 +1,286 @@
+{
+  "run": "50200151185",
+  "commit": "b91b39b470efa8626a38024f1ab3df03b57a078e",
+  "packages": {
+    "Windows-X64": {
+      "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50200151185/job/154819185103",
+      "runner": "windows-2022",
+      "archive": "HelioLoop-Device-Windows-x64.zip",
+      "sha256": "a9cd5643eb6ab7a4b4a8fe77fd6daa8c88a337413c81c2501ff628cf272e1f23",
+      "size_bytes": 75819379,
+      "tests": {
+        "tests": 100,
+        "skipped": 1,
+        "errors": 0,
+        "failures": 0
+      },
+      "expected_failure": "test_published_tandem_efficiency",
+      "max_jv_delta_A_cm2": 0.0,
+      "wheel_sources_and_spectra_match": true,
+      "smoke": {
+        "metrics": {
+          "Jsc_A_cm2": 0.03610768939363719,
+          "Voc_V": 0.5073725655349913,
+          "Vmp_V": 0.434,
+          "Jmp_delivered_A_cm2": 0.03357223384708005,
+          "Pmp_W_cm2": 0.014570349489632742,
+          "FF": 0.7953225396094928,
+          "PCE_percent": 14.898982670131552
+        },
+        "incident_W_cm2": 0.0977942575827165,
+        "profile_internal_V": 0.0,
+        "worst_current_spread_A_cm2": 3.5145910487477394e-11
+      },
+      "shared": {
+        "Pmp_W_cm2": 0.02356259401296869,
+        "top_V": 1.1672113132208808,
+        "bottom_V": 0.3957113132208806,
+        "top_J_A_cm2": -0.015199726389552522,
+        "bottom_J_A_cm2": -0.014710980502019771,
+        "common_J_A_cm2": 0.029910706891572294,
+        "contact_loss_W_cm2": 0.00044732519337677514,
+        "PCE_percent": 23.553863642133635,
+        "Jsc_spread_A_cm2": 0.0018696977640389363,
+        "subcells": [
+          {
+            "Jsc_A_cm2": 0.017611768603153062,
+            "Voc_V": 1.3025296274501452,
+            "Vmp_V": 1.1821666666666668,
+            "Jmp_delivered_A_cm2": 0.015199726389552522,
+            "Pmp_W_cm2": 0.017968609880182677,
+            "FF": 0.7832923741393183,
+            "PCE_percent": 17.96195218249633
+          },
+          {
+            "Jsc_A_cm2": 0.015742070839114126,
+            "Voc_V": 0.4891555179707141,
+            "Vmp_V": 0.4106666666666667,
+            "Jmp_delivered_A_cm2": 0.014710980502019771,
+            "Pmp_W_cm2": 0.006041309326162786,
+            "FF": 0.7845529389122777,
+            "PCE_percent": 11.912308753764732
+          }
+        ],
+        "incident_W_cm2": 0.10003706555734423,
+        "max_current_spread_A_cm2": 3.288615300217623e-11
+      },
+      "dependency_versions": [
+        "altgraph==0.17.5",
+        "argcomplete==3.9.1",
+        "click==8.5.1",
+        "colorama==0.4.6",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "filelock==4.5.3",
+        "fonttools==4.69.1",
+        "helioloop-device @ file:///D:/a/HelioLoop-Device/HelioLoop-Device/wheelhouse/helioloop_device-0.2.0-py3-none-any.whl#sha256=84cc9c12274cbf4bbedc635a14a10b7cef494e9121359d186815f1e85c34aa15",
+        "iniconfig==2.3.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pefile==2024.8.26",
+        "pillow==13.0.0",
+        "pipx==1.21.3",
+        "platformdirs==4.14.10",
+        "pluggy==1.7.0",
+        "Pygments==2.21.0",
+        "pyinstaller==6.22.3",
+        "pyinstaller-hooks-contrib==2026.11",
+        "pyparsing==3.3.4",
+        "pytest==9.2.0",
+        "python-dateutil==4.0.0",
+        "pywin32-ctypes==0.2.3",
+        "scipy==1.18.1",
+        "setuptools==84.2.1",
+        "tzdata==2026.6",
+        "userpath==1.9.2"
+      ]
+    },
+    "Linux-X64": {
+      "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50200151185/job/154819185599",
+      "runner": "ubuntu-22.04",
+      "archive": "HelioLoop-Device-Linux-x64.tar.gz",
+      "sha256": "b3c01fb4916f0413da9a719c92a653b6191bc1293b91773ef7ca3ee8835b1613",
+      "size_bytes": 95285485,
+      "tests": {
+        "tests": 100,
+        "skipped": 1,
+        "errors": 0,
+        "failures": 0
+      },
+      "expected_failure": "test_published_tandem_efficiency",
+      "max_jv_delta_A_cm2": 0.0,
+      "wheel_sources_and_spectra_match": true,
+      "smoke": {
+        "metrics": {
+          "Jsc_A_cm2": 0.03610768939363719,
+          "Voc_V": 0.5073725655349913,
+          "Vmp_V": 0.434,
+          "Jmp_delivered_A_cm2": 0.03357223384708005,
+          "Pmp_W_cm2": 0.014570349489632742,
+          "FF": 0.7953225396094928,
+          "PCE_percent": 14.898982670131552
+        },
+        "incident_W_cm2": 0.0977942575827165,
+        "profile_internal_V": 0.0,
+        "worst_current_spread_A_cm2": 3.5145893140242634e-11
+      },
+      "shared": {
+        "Pmp_W_cm2": 0.023562594012968688,
+        "top_V": 1.1672113132208806,
+        "bottom_V": 0.39571131322088055,
+        "top_J_A_cm2": -0.015199726389552526,
+        "bottom_J_A_cm2": -0.01471098050201977,
+        "common_J_A_cm2": 0.029910706891572297,
+        "contact_loss_W_cm2": 0.00044732519337677525,
+        "PCE_percent": 23.553863642133628,
+        "Jsc_spread_A_cm2": 0.0018696977640389363,
+        "subcells": [
+          {
+            "Jsc_A_cm2": 0.017611768603153062,
+            "Voc_V": 1.3025296274501452,
+            "Vmp_V": 1.1821666666666668,
+            "Jmp_delivered_A_cm2": 0.015199726389552526,
+            "Pmp_W_cm2": 0.01796860988018268,
+            "FF": 0.7832923741393185,
+            "PCE_percent": 17.961952182496333
+          },
+          {
+            "Jsc_A_cm2": 0.015742070839114126,
+            "Voc_V": 0.4891555179707141,
+            "Vmp_V": 0.4106666666666667,
+            "Jmp_delivered_A_cm2": 0.01471098050201977,
+            "Pmp_W_cm2": 0.006041309326162786,
+            "FF": 0.7845529389122777,
+            "PCE_percent": 11.912308753764732
+          }
+        ],
+        "incident_W_cm2": 0.10003706555734423,
+        "max_current_spread_A_cm2": 3.28861157056215e-11
+      },
+      "dependency_versions": [
+        "altgraph==0.17.5",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "helioloop-device @ file:///home/runner/work/HelioLoop-Device/HelioLoop-Device/wheelhouse/helioloop_device-0.2.0-py3-none-any.whl#sha256=bc0934ca138be015e5c1ddc97993ba13ccf50b681c962954887d3279b27801b8",
+        "iniconfig==2.3.1",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pluggy==1.7.0",
+        "Pygments==2.21.0",
+        "pyinstaller==6.22.3",
+        "pyinstaller-hooks-contrib==2026.11",
+        "pyparsing==3.3.4",
+        "pytest==9.2.0",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "setuptools==84.2.1",
+        "tzdata==2026.6"
+      ]
+    },
+    "macOS-ARM64": {
+      "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50200151185/job/154819185647",
+      "runner": "macos-15",
+      "archive": "HelioLoop-Device-macOS-arm64.zip",
+      "sha256": "354f1388359367b9c53948685e1ec8677af227af564f8a79d54616123e44034d",
+      "size_bytes": 49447522,
+      "tests": {
+        "tests": 100,
+        "skipped": 1,
+        "errors": 0,
+        "failures": 0
+      },
+      "expected_failure": "test_published_tandem_efficiency",
+      "max_jv_delta_A_cm2": 0.0,
+      "wheel_sources_and_spectra_match": true,
+      "smoke": {
+        "metrics": {
+          "Jsc_A_cm2": 0.036107689393637184,
+          "Voc_V": 0.5073725655349914,
+          "Vmp_V": 0.434,
+          "Jmp_delivered_A_cm2": 0.033572233847080045,
+          "Pmp_W_cm2": 0.014570349489632739,
+          "FF": 0.7953225396094926,
+          "PCE_percent": 14.898982670131549
+        },
+        "incident_W_cm2": 0.0977942575827165,
+        "profile_internal_V": 0.0,
+        "worst_current_spread_A_cm2": 3.514588620134873e-11
+      },
+      "shared": {
+        "Pmp_W_cm2": 0.023562594012968695,
+        "top_V": 1.1672113132208806,
+        "bottom_V": 0.3957113132208806,
+        "top_J_A_cm2": -0.015199726389552531,
+        "bottom_J_A_cm2": -0.01471098050201977,
+        "common_J_A_cm2": 0.0299107068915723,
+        "contact_loss_W_cm2": 0.00044732519337677536,
+        "PCE_percent": 23.55386364213364,
+        "Jsc_spread_A_cm2": 0.0018696977640389294,
+        "subcells": [
+          {
+            "Jsc_A_cm2": 0.017611768603153055,
+            "Voc_V": 1.3025296274501452,
+            "Vmp_V": 1.1821666666666668,
+            "Jmp_delivered_A_cm2": 0.015199726389552531,
+            "Pmp_W_cm2": 0.017968609880182687,
+            "FF": 0.7832923741393191,
+            "PCE_percent": 17.96195218249634
+          },
+          {
+            "Jsc_A_cm2": 0.015742070839114126,
+            "Voc_V": 0.4891555179707141,
+            "Vmp_V": 0.4106666666666667,
+            "Jmp_delivered_A_cm2": 0.01471098050201977,
+            "Pmp_W_cm2": 0.006041309326162786,
+            "FF": 0.7845529389122777,
+            "PCE_percent": 11.912308753764732
+          }
+        ],
+        "incident_W_cm2": 0.10003706555734423,
+        "max_current_spread_A_cm2": 3.28861534358571e-11
+      },
+      "dependency_versions": [
+        "altgraph==0.17.5",
+        "certifi==2026.11.20",
+        "contourpy==1.4.0",
+        "cycler==0.12.1",
+        "fonttools==4.69.1",
+        "helioloop-device @ file:///Users/runner/work/HelioLoop-Device/HelioLoop-Device/wheelhouse/helioloop_device-0.2.0-py3-none-any.whl#sha256=d3ac02e4165c90dd62191c88002a948ac102143c64cfb0be903a29383b88a108",
+        "iniconfig==2.3.1",
+        "kiwisolver==1.5.1",
+        "macholib==1.16.4",
+        "matplotlib==3.11.2",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "pluggy==1.7.0",
+        "Pygments==2.21.0",
+        "pyinstaller==6.22.3",
+        "pyinstaller-hooks-contrib==2026.11",
+        "pyparsing==3.3.4",
+        "pytest==9.2.0",
+        "python-dateutil==4.0.0",
+        "scipy==1.18.1",
+        "setuptools==84.2.1",
+        "tzdata==2026.6"
+      ]
+    }
+  },
+  "artifacts": {
+    "Desktop-macOS-ARM64": "sha256:7bc2459197530ac61e29255aa5cf56567908bf57dcbc279cd2cde8d5f0a9fbbb",
+    "Desktop-Linux-X64": "sha256:684e121bed3a4d036d1cdec18a27b463be5f5fe643ee8e6d027c3e3be4deb22f",
+    "Evidence-macOS-ARM64": "sha256:87fff93606608d4ea0f5ebf67f3304e9d67ea12b989c0ad4a9477542895d6622",
+    "Desktop-Windows-X64": "sha256:13eecea05c6d45a175e300fb512cd3f6ce75c3ecd9a34ae64a8f5e9808f4520a",
+    "Evidence-Linux-X64": "sha256:4f999e8eb8bb376eff6a1261cdde8fcc5bfb0b71dbe118e8890bd4e6c286f3bb",
+    "Evidence-Windows-X64": "sha256:f7ef605102072b419553e5ddc4c7b5a6bfa599903b893cfb211591a35e4804a2",
+    "Measurements-Windows-X64": "sha256:5f6dd65c571785166c0305f8e0e192210ca8a5ed41cd60bb971e8b749e9d6e07",
+    "Measurements-Linux-X64": "sha256:b7728b718c1c564fda0d506934edec1de25668f67834c65853e9b7a4405c13cc",
+    "Measurements-macOS-ARM64": "sha256:12d51c3b7f7c9f680c6956ab6588e4520f0c2f9bc6f255e8ead75eb9d391cea5"
+  }
+}
