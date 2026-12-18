@@ -1,6 +1,6 @@
 # Blocking ionic transport and voltage scans
 
-The transient solver couples one or more mobile species to the electronic [drift–diffusion model](MODEL.md) through Poisson's equation. Electrons and holes reach steady state at every step. This approximation targets slow ionic motion when electronic relaxation is much faster. An early coupled vacancy and carrier model is described by [Courtier et al. (2019)](https://doi.org/10.1007/s10825-019-01396-2). The code here uses a separate finite-volume discretization and a quasistatic electronic approximation.
+The transient solver couples one or more mobile species to the electronic [drift–diffusion model](MODEL.md) through Poisson's equation. In the default mode electrons and holes reach steady state at every step. Pass `electronic=True` for [coupled carrier storage and displacement](docs/Transport.md). This approximation targets slow ionic motion when electronic relaxation is much faster. An early coupled vacancy and carrier model is described by [Courtier et al. (2019)](https://doi.org/10.1007/s10825-019-01396-2). The following discussion describes the default quasistatic mode.
 
 ## Run the example
 
@@ -65,4 +65,4 @@ Reproduce with `python -m pytest -q tests/test_transient.py`. Six tests passed o
 
 ## Scope
 
-The reported current omits displacement current and electronic storage. Do not interpret it as the full high-frequency response, transient photocurrent or open-circuit photovoltage. The model assumes dilute ions, ideal blocking boundaries, constant temperature, no site saturation, no creation or loss of species, and no direct ion–trap reactions or degradation. Dense interface layers may violate the dilute assumption. Time convergence on analytical controls does not establish agreement with measured hysteresis. No independent full-trajectory benchmark is included.
+The default quasistatic current omits displacement current and electronic storage. Do not interpret it as the full high-frequency response, transient photocurrent or open-circuit photovoltage. The model assumes dilute ions, ideal blocking boundaries, constant temperature, no site saturation, no creation or loss of species, and no direct ion–trap reactions or degradation. Dense interface layers may violate the dilute assumption. Time convergence on analytical controls does not establish agreement with measured hysteresis. [Independent controls](docs/CrossReview.md) include a dilute drift transient. Full measured trajectories remain unverified.

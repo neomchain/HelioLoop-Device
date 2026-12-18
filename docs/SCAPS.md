@@ -13,6 +13,8 @@ We used only public model descriptions, input and output files and the normal ex
 
 Update a status alongside a model or evidence change. To promote an entry to V, add a documented reference, a prespecified error bound and a reproducible passing test. [Regression results](Verification.md) and the [strict failures](../validation/audit.json) take precedence over broader historical descriptions.
 
+The 0.3.0 evidence covers [control probes](Controls.md), [transport experiments](Transport.md), [charged defects](Defects.md), [grading](Grading.md) and [independent checks](CrossReview.md). The [advanced matrix](../PARITY.md) records additional research features and omissions.
+
 ## 1. Electrical transport
 
 The [original SCAPS model paper](https://doi.org/10.1016/S0040-6090(99)00825-1) describes the coupled electrostatics and carrier balances. [Verschraegen and Burgelman](https://doi.org/10.1016/j.tsf.2006.12.049) distinguish interface barrier tunneling from thermionic transfer. Relevant implementations are [engine.py](../helioloop_device/engine.py) and [model.py](../helioloop_device/model.py).
@@ -23,17 +25,17 @@ The [original SCAPS model paper](https://doi.org/10.1016/S0040-6090(99)00825-1) 
 | Electron and hole continuity | V | Both signed integrated carrier balances and terminal current conservation, including the six numerical stress cases. |
 | Drift–diffusion | V | Isothermal nondegenerate 1D model. Uniform slab and independent Sesame CdS/CdTe J–V regression. |
 | Heterojunctions and advanced boundary laws | P | Separate half-cell transport, band offsets, charge and sheet capture. No complete simultaneous treatment of transfer barriers and trap-assisted paths. |
-| Thermionic emission | P | Finite exchange speed and activation factors. [Linear resistance and barrier tests](../tests/test_physics.py) lack a measured heterobarrier sweep. |
-| Intraband tunneling | M | No nonlocal barrier action or transmission integral. |
-| Contact tunneling | M | No contact transmission model. |
-| Interface-state tunneling | M | SRH capture does not establish a tunneling probability. |
+| Thermionic emission | P | [Richardson masses or explicit velocities](Defects.md). Two-way detailed balance and temperature scaling verified on idealized structures. No measured heterobarrier sweep. |
+| Intraband tunneling | P | [WKB exchange](Transport.md) on a specified additional barrier with thermal averaging and optional DC field feedback. No general nonlocal band-edge search. |
+| Contact tunneling | P | Finite exchange at either contact with reciprocal WKB transport. No image-force lowering or calibrated metal model. |
+| Interface-state tunneling | P | Separate WKB paths can attenuate left and right electron or hole capture and emission. No self-consistent nonlocal capture spectrum. |
 | Field-dependent transport | P | Saturating drift speed checked in a slab. No field-enhanced trap emission or avalanche model. |
 | Ohmic contacts | V | Fixed carrier exchange, dark resistor conductance. |
 | Schottky contacts, work function and finite surface velocities | P | Prescribed metal work function and independent velocities. Sesame exercises one back barrier. Image-force lowering and a microscopic contact model remain open. |
 | Area-normalized series resistance and shunt conductance | V | DC and complex small-signal terminal relations, analytical resistor check. |
 | Temperature-dependent statistics, densities of states and thermal speeds | P | Boltzmann statistics. Optional reference-temperature scaling of densities and capture rates. Missing material-specific calibration and degenerate statistics. |
 | Semiconductor grading | P | Parameter-by-parameter coverage in section 4. |
-| Interface charge and transport | P | Fixed sheet density enters the electrostatics. Trapped sheet charge that evolves with occupancy remains open. |
+| Interface charge and transport | P | Fixed charge, charged two-sided capture, DC electrostatics and AC relaxation. Explicit thermionic transfer and two-sided sheet capture cannot be combined. |
 
 ## 2. Defects and recombination
 
@@ -44,16 +46,16 @@ The [original SCAPS model paper](https://doi.org/10.1016/S0040-6090(99)00825-1) 
 | Bulk neutral SRH centers | V | Effective lifetimes. Homojunction integrated recombination error below 0.55% on the illuminated controls. |
 | Donor and acceptor monovalent bulk defects | P | Occupancy charge and AC relaxation. Charge and DC derivative tests, no measured trap spectroscopy. |
 | Multiple independent bulk levels | U | Sum separate charge and capture contributions. |
-| Divalent, amphoteric and custom multivalent centers | M | Require linked transition rates and a normalized joint state distribution. |
+| Divalent, amphoteric and custom multivalent centers | P | [Coupled charge ladders](Defects.md) with stationary and small-signal populations. [Independent master-equation checks](CrossReview.md). No correlated two-electron jumps or distributed multivalent interface levels. |
 | Gaussian, uniform, exponential and one-sided band tails | P | Finite energy quadrature of independent bulk levels. No distributed interface levels or universal tail calibration. |
 | Spatial defect concentration | P | A common depth multiplier for a layer's trap population. Independent spatial laws for each center remain open. |
 | Capture cross-sections varying with energy | P | Individual discrete lifetimes can differ. No cross-section table integrated over an ensemble. |
-| Occupations and charge states | P | Bulk occupation profile per group and net charge. Higher charge manifolds absent. |
-| Optical excitation of traps and impurity photovoltaic response | M | No optically driven level transitions. |
-| Structural metastability and state transitions | M | Linear occupation relaxation supplies no structural transition kinetics. |
-| Bias, thermal and illumination preconditioning of metastable defects | M | Requires persistent configurational populations and rate data. |
-| Interface SRH and capture from both materials | P | Neutral sheet with four capture speeds or legacy single-sided speed. The Saygili comparison checks a local rate at given densities. |
-| Charged interface defects | M | Prescribed sheet charge cannot reproduce occupancy-dependent sheet charge. |
+| Occupations and charge states | P | Single-level and distributed bulk occupations, multivalent state probabilities, interface occupation and integrated charge. Limited to the specified transitions. |
+| Optical excitation of traps and impurity photovoltaic response | P | [DC subgap beam](Transport.md) with attenuation, two cross sections and occupation feedback. One charged level in one layer. No external impurity spectrum validation. |
+| Structural metastability and state transitions | P | [Two-configuration kinetics](Transport.md) with a shared site inventory and activated carrier-dependent rates. Conversion fraction is uniform in one layer. |
+| Bias, thermal and illumination preconditioning of metastable defects | P | Timed stages produce a frozen project for subsequent measurement. No validated material-specific rate network. |
+| Interface SRH and capture from both materials | P | Neutral or charged sheet with four capture speeds. Legacy single-sided speed also available. The Saygili comparison checks a local rate only. |
+| Charged interface defects | P | [One donor or acceptor level per boundary](Defects.md), including AC charge and carrier sinks. Analytic pole, DC derivative and terminal conservation tests. Multiple charge states per sheet remain open. |
 | Radiative and Auger recombination | V | Analytical excess-carrier rate law checked against a perturbed homogeneous slab. |
 | Recombination component profiles | P | Bulk SRH, radiative, Auger and sheet contributions are available. Independent spatial validation covers total recombination in the controls. |
 
@@ -67,10 +69,10 @@ Ghent's [generation note](https://scaps.elis.ugent.be/SCAPS%20Application%20Note
 | User and analytical illumination | P | Integrated bins, CSV irradiance, monochromatic and normalized Planck sources. No full catalog of source geometries. |
 | Front transmission and optical filters | P | Entry factor and preprocessing of incident spectral bins. Filter preprocessing changes the incident power denominator. |
 | Rear reflection and internal passes | V | Exact geometric sum for a planar attenuating stack with scalar boundary reflectances. Check against an analytical slab. |
-| Front and rear illumination | V | Reversed-stack symmetry for one incident beam at a time. |
+| Front and rear illumination | V | Reversed-stack symmetry and [independent two-sided Maxwell calculation](CrossReview.md). Beams add incoherently. |
 | Spectral cutoffs and attenuation | V | Explicit zeroing beyond endpoints and interpolation in a tabulated transmission test. |
-| Wavelength- and depth-dependent absorption | P | Wavelength table or graded step model. No general imported two-dimensional α(x,λ) field. |
-| Analytical absorption | P | Step edge and configurable power-law edge. Missing general combinations of extended subgap and multiple transitions. |
+| Wavelength- and depth-dependent absorption | P | [Piecewise-linear α(x,λ)](Transport.md) with integration over every cell. Both beam directions tested. No graded coherent optical constants. |
+| Analytical absorption | P | Step, power law, [Urbach tails and multiple transitions](Grading.md). No independent material calibration. |
 | External generation G(x) | V | Piecewise-linear volume integration with an analytical ramp and the Sesame example. |
 | Optical generation and absorption visualization | U | Experiment output includes depth G and resolved spectral balance. |
 | Photon and optical energy conservation | V | Exact single-pass monochromatic accounting and per-wavelength multipass tests. Full operating-device energy and thermal balance remain open. |
@@ -81,10 +83,10 @@ Ghent's [generation note](https://scaps.elis.ugent.be/SCAPS%20Application%20Note
 |---|---|---|
 | Material library | P | Editable illustrative inputs including silicon, CdTe, CIGS and perovskite. No comprehensive, calibrated property database. |
 | Donors and acceptors | U | Independent fully ionized concentration profiles. Net doping is their difference. |
-| Composition dependence | P | Linked tabulations of y(x) and a property versus y via [read_grd](../helioloop_device/interchange.py). No general alloy bowing or nonlinear composition model. |
+| Composition dependence | P | Tabulated y(x) and property versus y via [read_grd](../helioloop_device/interchange.py), plus [quadratic alloy bowing](Grading.md). No multicomponent phase model. |
 | Gap, affinity, mobility, permittivity, densities of states | U | Independent spatial profiles evaluated at mesh sites. |
 | Recombination coefficients and defect grading | P | Radiative and both Auger coefficients, common trap scaling. |
-| Linear, exponential, Gaussian and file-based grading | P | Single-layer profiles. Shared-layer coordinate systems and error-function laws remain open. |
+| Linear, exponential, Gaussian and file-based grading | P | Single-layer profiles include error and complementary error functions. No shared coordinates across several layers. |
 | Layer editing and reordering | P | Layer editor and ordered project tuple. Boundary-dependent data need review whenever geometry changes. |
 | Duplication and splitting | P | Desktop duplication and equal half-width splits. Splitting interpolates linear net doping. Spatial profiles require explicit subdivision. Check boundary data and any imported G(x) after a geometry change. |
 | Reusable material files | P | Save and import individual layer JSON files, project JSON and layer CSV. Full legacy materials-file support is absent. |
@@ -97,7 +99,7 @@ The [analysis routines](../helioloop_device/analysis.py), [measurement functions
 
 | Capability | Status | Evidence and boundary |
 |---|---|---|
-| Dark and illuminated J–V | P | All 240 samples rerun. Full-curve RMS limits passed. All six stricter peak-current targets missed. |
+| Dark and illuminated J–V | P | [All six controls](Verification.md) pass the 1% peak-current target using measured thermal statistics. SI still misses this target. Homojunctions only. |
 | Voc, Jsc, FF, PCE and MPP | V | Piecewise-linear interpolation and exact segment maxima. Five light controls and the independent heterojunction within the stated limits. [Three measured module traces](../validation/sandia/README.md) independently check Isc, Voc, FF, Imp, Vmp and Pmp. |
 | Band and quasi-Fermi energies | V | Short-circuit and equilibrium RMS thresholds in the audit. |
 | Electron and hole distributions | V | RMS log-density limits on the six controls. |
@@ -107,14 +109,14 @@ The [analysis routines](../helioloop_device/analysis.py), [measurement functions
 | Dark EQE | V | Maximum error below 0.000515 on step absorbers, 19 wavelengths per case. |
 | Bias-light and voltage-biased EQE | P | DC perturbation test at a single bias and wavelength. No broadband calibrated bias scan. |
 | Spectral responsivity | U | Converts differential EQE by qλ/(hc), with the same operating point. |
-| C–V and C–f | P | Reflected controls passed. Original orientation failed both targets. |
-| G–V and G–f | P | Reflected frequency scans passed. Several voltage and original-orientation controls failed. |
+| C–V and C–f | P | Reflected controls pass on the original mesh. Native orientation fails. [Contact-drive probes](Controls.md) isolate an inconsistency in the right hole response. |
+| G–V and G–f | P | Reflected controls pass on the original grid with the reference statistics. Fine-mesh G–f misses the regression limit in silicon. Native G–V misses all six strict targets. |
 | Complex admittance | V | Exact homogeneous slab conductance and capacitance at three frequencies. |
 | Admittance spectroscopy | P | Frequency-dependent complex response. Missing calibrated defect-spectrum inversion. |
 | Mott–Schottky and apparent doping | P | Analytical uniform depletion test. Requires a positive capacitance, suitable slope and specified constant dielectric. No multilayer dielectric inversion. |
 | Shockley–Queisser limit | P | Step absorber, ideal radiative diode, fixed emission geometry. Peak sanity checks only. |
 | Measurement comparison and overlays | P | J–V fit returns observed and predicted data. No universal instrument reader or full multiprotocol comparison. |
-| Series tandem operation | P | [Current-matched assembly](../TANDEM.md) reproduces four of five scalar and curve acceptance targets for published subcell data. Efficiency differs by 0.4062 percentage points. No microscopic recombination contact or independent experimental tandem validation. |
+| Series tandem operation | P | [Independent 2T, 3T and 4T checks](../TANDEM.md) passed. The published series efficiency misses by 0.4062 points. Independent tracking of the rounded piecewise-linear subcell curves still falls below the minimum required efficiency. |
 
 ## 6. Research automation and data interchange
 
@@ -122,14 +124,27 @@ The [analysis routines](../helioloop_device/analysis.py), [measurement functions
 |---|---|---|
 | Multiple parameter sweeps, nested and simultaneous | U | Cartesian and paired modes in [research.py](../helioloop_device/research.py). |
 | Automatic recording, measurement sessions and queue | P | SQLite requests, status, results and replayable project data. No distributed scheduler or complete legacy session migration. |
-| Experimental curve fitting | P | Bounded J–V fit tested on synthetic recovery. No cross-observable uncertainty model. |
-| Multivariable optimization | P | Numerical maximum-power optimization. Local search gives no global certificate. |
+| Experimental curve fitting | P | Synthetic J–V and [independent resistor recovery](CrossReview.md). No cross-observable uncertainty model. |
+| Multivariable optimization | P | [Independent maximum-power bound](CrossReview.md) on the test device. No general global optimality guarantee. |
 | Plotting and export | P | Matplotlib, CSV, project and measurement JSON. Arbitrary synchronized plot layouts remain open. |
 | SCAPS definitions | P | [Electrical importer](../helioloop_device/scaps_input.py) accepts a dark, uniform subset. Unsupported active tunneling, complex profiles, complete settings and unsupported sections raise errors. Some unused fields remain unchecked. |
 | Spectra, absorption, grading and generation imports | P | Restricted formats below. No implicit library search, multi-layer grading or general deck translation. |
 | Validation of imported parameters | P | Core model validation and [malformed table tests](../tests/test_interchange.py). Confirm source units before import. |
 | Headless execution, scripting and Python | U | Python API, CLI, data-only protocols and [agent adapter](../helioloop_device/agent.py). No interpreter for SCAPS scripts or custom DLLs. |
 | Desktop exposure | P | Shared numerical engine and experiment requests. Coverage of every Python call and every model combination has not been verified. |
+
+### Missing parts of partially implemented models
+
+| Subproblem | Status | Required evidence |
+|---|---|---|
+| General nonlocal tunneling through a resolved multilayer potential | M | Compare turning points, both directional fluxes and field derivatives with an independent nonlocal transport solver. |
+| Joint thermionic discontinuity and two-sided trapped sheet capture | M | One solution satisfying all four carrier fluxes, sheet charging and detailed balance at the same boundary. |
+| Distributed or multivalent charged sheets | M | Simultaneous occupation and charge for multiple coupled interface transitions. |
+| Spatially varying metastable conversion inside one layer | M | Resolve local structural populations over a full bias and temperature history. |
+| Full optical transitions for several charged centers at once | M | Independent carrier and photon budgets including competing absorbers. |
+| Full SCAPS project, script and result interchange | M | Reproduce legacy session settings, action sequences and file semantics across versions. Only the documented subset is supported. |
+
+The current evidence cannot certify those subproblems. Further validation needs prospective reference decks and criteria for each declared operating range. No populated status in this table grants device-level predictive accuracy.
 
 ### Optical and grading readers
 

@@ -12,6 +12,8 @@ Use the [new protocols](docs/Transport.md) for thin barriers, optical defect exc
 
 ## Standalone desktop
 
+Download the [0.3.0 research preview](https://github.com/neomchain/HelioLoop-Device/releases/tag/v0.3.0) and see [native test results](docs/Release.md) for platform and signing details.
+
 Extract the entire matching archive. The executable needs its companion files. The desktop uses Tk and Matplotlib and includes the interpreter, numerical libraries and spectrum data. Native packages are unsigned by a commercial publisher and the Mac bundle is not notarized. Check the supplied checksums. Use source installation if local policy prevents running the bundle.
 
 | Target | Launch after extraction |
@@ -128,7 +130,7 @@ For independent projects, the caller can dispatch one project per worker process
 | Governing equations and discretization | [DC and AC](MODEL.md), [defects, contacts and grading](PHYSICS.md) |
 | Optical source and film interference | [Optics and spectrum attribution](OPTICS.md) |
 | Two, three and four terminals, larger stacks | [Tandem circuits and independent comparison](TANDEM.md) |
-| Time evolution | [Blocking ionic species and quasi-static electronics](TRANSIENT.md) |
+| Time evolution | [Blocking ions](TRANSIENT.md) and [electronic storage with displacement current](docs/Transport.md) |
 | Reproducibility | [Audit](docs/Verification.md), [historical reference runs](VALIDATION.md), [measured module curves](validation/sandia/README.md) |
 
 Run `python -m pytest -q` from the source root. The published tandem efficiency test has a strict expected failure so the discrepancy remains visible. Run `python -m validation.audit --output audit.local.json` for current numerical bounds. Add `--strict` to check the stronger scientific targets, which currently fail. With a display, run `python launch.py --smoke-test` for desktop J–V, spectrum, workbench and tandem checks. Use the [workflow](.github/workflows/native.yml) to reproduce the native bundles.

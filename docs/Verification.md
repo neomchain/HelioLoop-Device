@@ -1,8 +1,43 @@
 # Independent numerical audit
 
+## 0.3.0 comparison
+
+**Full scientific parity is unresolved.** The original [criteria](../validation/criteria.json), exported arrays and device inputs are unchanged. The [temperature and contact probes](Controls.md) separate the thermal statistics from the AC boundary response. The [paired study](../validation/conventions.json) reports all comparisons, including failed checks. The [compatibility audit](../validation/legacy-audit.json) covers the six controls, Sesame, mesh and stress cases. All 14 regression cases passed on the original grids. Six controls still missed strict targets.
+
+The values below are the maximum absolute current difference divided by the peak absolute reference current across 40 biases, expressed in percent. Each mesh size is cells per layer. The additional target is 1%.
+
+| Device | SI 40 | Reference convention 40 | Reference 80 | Reference 160 |
+|---|---:|---:|---:|---:|
+| Silicon | 1.20444 | 0.24119 | 0.16761 | 0.14749 |
+| Silicon dark | 1.20481 | 0.24081 | 0.16722 | 0.14709 |
+| Silicon half flux | 1.20443 | 0.24120 | 0.16761 | 0.14749 |
+| CdTe | 2.25674 | 0.08370 | 0.03859 | 0.02694 |
+| CIGS | 1.00830 | 0.15356 | 0.06029 | 0.03495 |
+| Perovskite | 2.26550 | 0.01455 | 0.00528 | 0.00971 |
+
+The unmodified default uses SI kT/q. To reproduce the archived simulator's Boltzmann convention, set `statistics_convention="legacy-25.9mV"` on a project or when calling `read_scaps_electrical`. The convention was derived from energy and density profiles and checked at two additional temperatures. No terminal current enters that derivation. When changing temperature, set `reference_temperature` separately to request density-of-states and capture scaling.
+
+At 40 cells per layer, all reflected C and G checks now pass in compatibility mode. The stricter native C–V, C–f and G–V targets fail for every cell. Native G–f passes only for dark silicon. The diagnostic experiment that omits one boundary drive is isolated from the device solver. No orientation is silently substituted for the other. For dark silicon at 100 kHz the reference capacitances differ by almost 32 nF/cm², beyond the combined 0.60 nF/cm² tolerance for a reflection-invariant solution.
+
+Mesh refinement reveals a further limitation. The reflected G–f error in fully illuminated silicon reaches 25.11 and 30.64 µS/cm² at 80 and 160 cells per layer. Half flux reaches 15.33 µS/cm² at 160. These exceed the existing 15 µS/cm² regression limit. All results remain in the paired study. Convergence toward the same numerical limit in both solvers has not been established.
+
+The published series-tandem efficiency remains an expected failure. [Independent bounds and the source-table discrepancy](../TANDEM.md) explain why the existing data and piecewise-linear assumptions do not support an adjustment to the electrical model. See the [independent checks](CrossReview.md), [defect controls](Defects.md), [transport protocols](Transport.md), [grading controls](Grading.md) and [native packages](Release.md).
+
+Run from a checkout after installing the test dependencies. The last command intentionally returns nonzero while strict targets are missed.
+
+```sh
+python -m pytest -q
+python -m validation.conventions > paired.json
+python -m validation.review.run
+python -m validation.tandem.independent
+python -m validation.audit --statistics legacy-25.9mV --strict --output strict.json
+```
+
+## Earlier baseline with SI statistics
+
 **14 of 14 regression cases passed on Windows x64. All six SCAPS controls missed at least one stricter parity target.** A successful installation or a green regression test says nothing about agreement outside these experiments. See the [machine-readable run](../validation/audit.json), [acceptance limits](../validation/criteria.json), [test code](../tests/test_regression.py) and [historical comparisons](../VALIDATION.md).
 
-## Reproduce without an external simulator
+### Reproduce the SI comparison without an external simulator
 
 From a source checkout with the test dependencies installed, run
 
