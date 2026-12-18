@@ -1,4 +1,4 @@
-"""Blocking ionic species coupled to quasistatic electronic drift diffusion.
+"""Blocking ions and drift diffusion with optional electronic charge storage.
 
 Time is in seconds, internal voltage in V and length in cm internally.
 """
@@ -35,9 +35,22 @@ class Ion:
 class _Coupled:
     """Backward Euler on each species, with a sparse simultaneous Newton solve."""
 
-    def __init__(self, d, species):
+    def __init__(self, d, species, electronic=False):
         self.d = d
+        self.electronic = electronic
+        self.ny = 3 * d.count
+        if type(electronic) is not bool:
+            raise ValueError("electronic must be a boolean")
+        if electronic and (d.charged or d.multivalent or d.charged_interfaces):
+            raise ValueError(
+                "Electronic dynamics requires neutral recombination centres"
+            )
         self.species = tuple(s if isinstance(s, Ion) else Ion(**s) for s in species)
+        if not self.species and electronic:
+            self.sites = []
+            self.start = self.idx = np.array([], dtype=int)
+            self.coupling = coo_matrix((self.ny, 0)).tocsc()
+            return
         if not self.species or any(
             s.layer >= len(d.project.layers) for s in self.species
         ):
@@ -52,8 +65,8 @@ class _Coupled:
         self.idx = np.concatenate(self.sites)
         self.width = d.width[self.idx]
         charge = np.repeat([s.charge * s.density_cm3 for s in self.species], size)
+        self.ion_charge = Q * charge
         m = len(self.idx)
-        self.ny = 3 * d.count
         self.coupling = coo_matrix(
             (Q * charge * self.width, (3 * self.idx, np.arange(m))), shape=(self.ny, m)
         ).tocsc()
@@ -85,6 +98,8 @@ class _Coupled:
         self.total = np.add.reduceat(self.width, self.start)
 
     def check(self, c):
+        if not self.species:
+            return
         inventory = np.add.reduceat(c * self.width, self.start)
         if (
             not np.all(np.isfinite(c))
@@ -95,15 +110,51 @@ class _Coupled:
                 "Ionic step violated positivity or conservation. Reduce max_step_s."
             )
 
-    def equations(self, x, prev, dt, bias, generation, derivatives):
+    def total_current(self, state, previous, c, dt):
+        """Device current sign, including displacement and internal ionic flux."""
+        y = state.variables
+        d = self.d
+        current = d.currents(state)
+        current += d.flux_factor * np.diff(y[::3] - previous.variables[::3]) / dt
+        if self.species:
+            w = self.z * (self.gradient @ (self.potential @ y))
+            i = self.left
+            flux = self.k * (c[i] / exprel(w) - c[i + 1] / exprel(-w))
+            np.add.at(current, self.idx[i], -self.ion_charge[i] * flux)
+        return current
+
+    def equations(self, x, prev, dt, bias, generation, stored, derivatives):
         y, c = x[: self.ny], x[self.ny :]
+        transport = self.d.residual(y, bias, generation) + self.coupling @ (c - 1)
+        if derivatives:
+            jac_e = self.d.jacobian(y, bias, generation)
+        if self.electronic:
+            # Interior continuity only. The zero-volume contacts have no storage.
+            u, fn, fp = y.reshape(-1, 3).T
+            n = np.exp(self.d.ln0 + u + fn)
+            p = np.exp(self.d.lp0 - u - fp)
+            factor = Q * self.d.width / dt
+            transport[1::3] -= factor * (n - stored[0])
+            transport[2::3] += factor * (p - stored[1])
+            if derivatives:
+                i = np.arange(self.d.count) * 3
+                zn, zp = -factor * n, -factor * p
+                jac_e = jac_e + coo_matrix(
+                    (
+                        np.r_[zn, zn, zp, zp],
+                        (np.r_[i + 1, i + 1, i + 2, i + 2], np.r_[i, i + 1, i, i + 2]),
+                    ),
+                    shape=jac_e.shape,
+                )
+        if not self.species:
+            return (transport, jac_e) if derivatives else transport
         L = self.left
         w = self.z * (self.gradient @ (self.potential @ y))
         b = 1 / exprel(w)
         r = 1 / exprel(-w)
         flux = self.k * (b * c[L] - r * c[L + 1])
         residual = np.r_[
-            self.d.residual(y, bias, generation) + self.coupling @ (c - 1),
+            transport,
             self.width * (c - prev) - dt * (self.gradient.T @ flux),
         ]
         if not derivatives:
@@ -124,7 +175,7 @@ class _Coupled:
         divergence = -dt * self.gradient.T
         jac = bmat(
             [
-                [self.d.jacobian(y, bias, generation), self.coupling],
+                [jac_e, self.coupling],
                 [divergence @ f_y, self.mass + divergence @ f_c],
             ],
             format="csc",
@@ -133,9 +184,12 @@ class _Coupled:
 
     def step(self, state, prev, dt, bias, light):
         d = self.d
+        stored = d.fields(state.variables)[:2] if self.electronic else None
         # Electronic predictor at the previous ionic charge. Use the ordinary
         # light and bias continuation for large changes, especially from dark.
-        if state.light != light or abs(bias - state.internal_v) > 0.06:
+        if (not self.electronic and state.light != light) or abs(
+            bias - state.internal_v
+        ) > 0.06:
             original = d.fixed_charge
             charge = (self.coupling @ (prev - 1))[::3]
             d.fixed_charge = original + np.divide(
@@ -146,7 +200,7 @@ class _Coupled:
             finally:
                 d.fixed_charge = original
         x = np.r_[state.variables, prev]
-        args = (prev, dt, bias, d.generation * light)
+        args = (prev, dt, bias, d.generation * light, stored)
         tol = min(d.project.tolerance, 1e-9)
         for step in range(d.project.max_iterations):
             f, jac = self.equations(x, *args, True)
@@ -187,13 +241,23 @@ class _Coupled:
 
 
 def simulate(
-    project, times_s, biases, light, species, *, max_step_s=None, snapshots=None
+    project,
+    times_s,
+    biases,
+    light,
+    species=(),
+    *,
+    max_step_s=None,
+    snapshots=None,
+    electronic=False,
 ):
     """Return column arrays for a linearly interpolated voltage and light schedule.
 
     The first point starts with spatially uniform ions and an immobile
     compensating background. Repeat the initial voltage and light at a later
-    time for preconditioning. J_A_cm2 is the quasistatic conduction current.
+    time for preconditioning. By default J_A_cm2 is quasistatic conduction.
+    electronic=True advances both carrier densities and reports total current
+    at the right contact, using the last backward Euler substep at each sample.
     If supplied, append one depth-profile dictionary to snapshots per sample.
     """
     times = np.asarray(times_s, dtype=float)
@@ -217,7 +281,7 @@ def simulate(
     if project.method != "newton":
         raise ValueError("Choose Newton for ionic dynamics")
     d = Device(project)
-    model = _Coupled(d, species)
+    model = _Coupled(d, species, electronic)
     state = d.solve(biases[0], lights[0])
     c = np.ones(len(model.idx))
     rows = []
@@ -231,16 +295,29 @@ def simulate(
                 f = j / steps
                 bias = (1 - f) * biases[i - 1] + f * biases[i]
                 power = (1 - f) * lights[i - 1] + f * lights[i]
+                previous = state
                 state, c = model.step(state, c, interval / steps, bias, power)
-        v, current = d.terminal(state)
+        conduction = d.currents(state)
+        total = (
+            model.total_current(state, previous, c, interval / steps)
+            if electronic and i
+            else conduction
+        )
+        current = total[-1] if electronic else float(np.mean(total))
+        v = state.internal_v + project.series * current
         row = {
             "time_s": t,
             "internal_V": biases[i],
             "light": lights[i],
             "terminal_V": v,
             "J_A_cm2": current,
-            "current_spread_A_cm2": np.ptp(d.currents(state)),
+            "current_spread_A_cm2": np.ptp(total),
         }
+        if electronic:
+            row.update(
+                right_conduction_A_cm2=conduction[-1],
+                right_displacement_A_cm2=total[-1] - conduction[-1],
+            )
         if snapshots is not None:
             profile = d.profile(state)[0]
             profile["ion_charge_cm3"] = np.zeros(d.count)

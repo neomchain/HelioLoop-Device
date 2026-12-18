@@ -4,10 +4,12 @@ import warnings
 from dataclasses import dataclass, replace
 
 import numpy as np
-from scipy.constants import Boltzmann, c, epsilon_0, h
+from scipy.constants import Boltzmann, c, electron_mass, epsilon_0, h
 from scipy.constants import elementary_charge as Q
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import MatrixRankWarning, spsolve
+
+from .defects import Center, ChargedSheet
 
 EPS = epsilon_0 / 100  # F/cm
 HC = h * c * 1e9  # J nm
@@ -40,7 +42,16 @@ class Device:
     def __init__(self, project):
         self.project = project
         self._identity = object()
-        self.vt = Boltzmann * project.temperature / Q
+        self.vt = (
+            Boltzmann * project.temperature / Q
+            if project.statistics_convention == "si"
+            else 0.0259 * (project.temperature / 300.0)
+        )
+        if project.barriers:
+            from .tunneling import transport
+
+            project = transport(project, self.vt)
+        self.exchange = project
         self.reference = project.layers[0].chi + project.layers[0].eg / 2
         cells, owners, dop, fractions = [], [], [], []
         for i, layer in enumerate(project.layers):
@@ -123,9 +134,17 @@ class Device:
             self.doping / (2 * self.ni)
         )
         self.traps = []
+        # Nonthermal emission rates are populated only inside the DC optical
+        # defect experiment, after the unilluminated contact solve.
+        self._photo_rates = {}
         self.trap_groups = []
+        self.multivalent = []
         for i, layer in enumerate(project.layers):
             mask = self.owner == i
+            self.multivalent.extend(
+                Center(self, mask, index, trap, thermal)
+                for index, trap in enumerate(layer.multivalent, 1)
+            )
             for index, group in enumerate(layer.traps, 1):
                 for weight, t in group.levels():
                     if thermal != 1:
@@ -143,7 +162,7 @@ class Device:
                     self.traps.append((mask, t))
                     self.trap_groups.append((index, weight))
         self.charged = [(mask, t) for mask, t in self.traps if t.density]
-        if self.charged:
+        if self.charged or self.multivalent:
             for _ in range(160):
                 n, p = np.exp(self.ln0 + self.neutral), np.exp(self.lp0 - self.neutral)
                 trap_charge, derivative = self.trap_charge(n, p, equilibrium=True)
@@ -169,9 +188,22 @@ class Device:
             self.fixed_charge[faces] += (1 - w) * ns / self.width[faces]
             self.fixed_charge[faces + 1] += w * ns / self.width[faces + 1]
             self.face_shift = Q * ns * w * (1 - w) / self.flux_factor[faces]
-        if project.thermionic:
+        if project.thermionic or project.richardson_masses:
             i, j = faces, faces + 1
-            sn, sp = thermal * np.asarray(project.thermionic).T
+            if project.richardson_masses:
+                # Richardson number flux per cm² at the higher barrier.
+                flux = (
+                    4
+                    * np.pi
+                    * electron_mass
+                    * (Boltzmann * project.temperature) ** 2
+                    / (1e4 * h**3)
+                )
+                mn, mp = np.asarray(project.richardson_masses).T
+                sn = flux * mn / np.minimum(self.nc[i], self.nc[j])
+                sp = flux * mp / np.minimum(self.nv[i], self.nv[j])
+            else:
+                sn, sp = thermal * np.asarray(project.thermionic).T
             # Face densities per unit left activity, evaluated at the higher
             # conduction edge and lower valence edge using common emission DOS.
             cn = np.minimum(self.nc[i], self.nc[j]) / self.nc[i]
@@ -192,6 +224,10 @@ class Device:
             snl, snr, spl, spr, level = self.capture
             ev = -self.chi - self.eg
             et = np.maximum(ev[faces], ev[faces + 1]) + level
+            self.emission_p = sum(
+                sp * self.nv[j] * np.exp((ev[j] - et) / self.vt)
+                for j, sp in ((faces, spl), (faces + 1, spr))
+            )
             self.emission = sum(
                 sn * self.nc[j] * np.exp((et + self.chi[j]) / self.vt)
                 + sp * self.nv[j] * np.exp((ev[j] - et) / self.vt)
@@ -201,7 +237,18 @@ class Device:
             self.sheet[faces + 1] = (
                 np.asarray(project.interface_s) * thermal / self.width[faces + 1]
             )
+        self.charged_interfaces = [
+            ChargedSheet(self, k, Q)
+            for k, trap in enumerate(project.interface_traps)
+            if trap.density
+        ]
         self.generation, self.incident = self.optics(project.spectrum)
+        if project.opposite_spectrum:
+            from .optics import trace
+
+            extra = trace(self, opposite=True)
+            self.generation += extra.generation
+            self.incident += extra.incident
         if project.generation_profile:
             depth, generation = np.asarray(project.generation_profile).T
             faces = np.r_[0.0, np.cumsum(self.width[1:-1]) * 1e4]
@@ -238,12 +285,23 @@ class Device:
         for mask, t in self.charged:
             a = self.ni[mask] * np.exp(t.offset_ev / self.vt)
             b = self.ni[mask] * np.exp(-t.offset_ev / self.vt)
+            if id(t) in self._photo_rates:
+                en, ep = self._photo_rates[id(t)]
+                a = a + en * t.tau_n * t.density
+                b = b + ep * t.tau_p * t.density
             den = (n[mask] + a) / t.tau_n + (p[mask] + b) / t.tau_p
             occupied = (n[mask] / t.tau_n + b / t.tau_p) / den
             density = t.density * self.trap_scale[mask]
             charge[mask] += density * (float(t.charge == "donor") - occupied)
             if equilibrium:
                 derivative[mask] -= density * occupied * (1 - occupied)
+        for center in self.multivalent:
+            if equilibrium:
+                z, dz = center.equilibrium(n, p)
+                derivative[center.mask] += dz
+            else:
+                z, _ = center.evaluate(n, p)
+            charge[center.mask] += z
         return charge, derivative
 
     def fields(self, y, components=None):
@@ -269,7 +327,7 @@ class Device:
             rp_l *= np.sqrt(1 + (a * self.sat_pl) ** 2)
             rp_r *= np.sqrt(1 + (b * self.sat_pr) ** 2)
         rn, rp = rn_l + rn_r, rp_l + rp_r
-        if self.project.thermionic:
+        if self.exchange.thermionic or self.exchange.richardson_masses:
             i = self.faces
             rn[i] += self.transfer_n * np.exp(-a[i]) / n[i]
             rp[i] += self.transfer_p * np.exp(a[i]) / p[i]
@@ -279,11 +337,19 @@ class Device:
         auger = self.auger_n * n + self.auger_p * p
         interface = self.sheet / (n + p + 2 * self.ni)
         srh = np.zeros_like(n)
+        photo = np.zeros_like(n)
         for k, (mask, trap) in enumerate(self.traps):
             shift = np.exp(trap.offset_ev / self.vt)
             n1, p1 = self.ni[mask] * shift, self.ni[mask] / shift
+            if id(trap) in self._photo_rates:
+                en, ep = self._photo_rates[id(trap)]
+                dn, dp = en * trap.tau_n * trap.density, ep * trap.tau_p * trap.density
+                offset = dn * p1 + dp * n1 + dn * dp
+                n1, p1 = n1 + dn, p1 + dp
             den = trap.tau_p * (n[mask] + n1) + trap.tau_n * (p[mask] + p1)
             srh[mask] += self.trap_scale[mask] / den
+            if id(trap) in self._photo_rates:
+                photo[mask] += self.trap_scale[mask] * offset / den
             if components is not None:
                 index, weight = self.trap_groups[k]
                 key = f"trap_{index}_occupation"
@@ -292,6 +358,9 @@ class Device:
                 components[key][mask] += (
                     weight * (trap.tau_p * n[mask] + trap.tau_n * p1) / den
                 )
+        for center in self.multivalent:
+            _, coefficient = center.evaluate(n, p, components)
+            srh[center.mask] += coefficient
         interface = excess * interface
         if self.project.interface_traps:
             # Interpolate the carrier activities at the common face using the
@@ -316,12 +385,40 @@ class Device:
                 * -np.expm1(fp_face - fn_face)
                 / (electrons + holes + self.emission)
             )
+            if components is not None:
+                occupation = (electrons + self.emission_p) / (
+                    electrons + holes + self.emission
+                )
+                interface_charge = np.zeros_like(n)
+            for trap in self.charged_interfaces:
+                left, k = trap.i, trap.k
+                f, sheet[k], wn[k], wp[k], rn_face, rp_face = trap.solve(
+                    y.reshape(-1, 3)[left : left + 2]
+                )
+                jn[left] = Q * self.vt * np.expm1(df[left]) / rn_face
+                jp[left] = -Q * self.vt * np.expm1(-dh[left]) / rp_face
+                if components is not None:
+                    occupation[k] = f
+                    ns = trap.density * (trap.donor - f)
+                    interface_charge[left] += (1 - trap.w) * ns / self.width[left]
+                    interface_charge[left + 1] += trap.w * ns / self.width[left + 1]
+            if components is not None:
+                f_profile = np.zeros_like(n)
+                f_profile[r] = occupation
+                components.update(
+                    interface_occupation=f_profile,
+                    interface_charge_cm3=interface_charge,
+                )
             # Split the sink by electron resistance. The face correction gives
             # holes their own split (1-wp, wp) without losing a pair or charge.
             interface[i] += (1 - wn) * sheet / self.width[i]
             interface[r] += wn * sheet / self.width[r]
             jp[i] += Q * (wn - wp) * sheet
         rec = excess * (self.radiative + auger + srh) + interface
+        if self._photo_rates:
+            rec -= photo
+            if components is not None:
+                components["photoionization_cm3_s"] = photo
         if components is not None:
             components.update(
                 srh_cm3_s=srh * excess,
@@ -333,10 +430,13 @@ class Device:
 
     def residual(self, y, v, gen):
         u, fn, fp = y.reshape(-1, 3).T
-        n, p, jn, jp, rec = self.fields(y)
+        details = {} if self.charged_interfaces else None
+        n, p, jn, jp, rec = self.fields(y, details)
         source = Q * self.width * (rec - gen)
         charge = p - n + self.doping + self.fixed_charge
-        if self.charged:
+        if details is not None:
+            charge += details["interface_charge_cm3"]
+        if self.charged or self.multivalent:
             charge += self.trap_charge(n, p)[0]
         out = np.empty((self.count, 3), dtype=y.dtype)
         out[1:-1, 0] = (
@@ -348,8 +448,8 @@ class Device:
         bias = v / self.vt
         out[-1] = (u[-1] - self.neutral[-1] - bias, fn[-1] + bias, fp[-1] + bias)
         for side, speeds in (
-            (0, self.project.left_contact),
-            (-1, self.project.right_contact),
+            (0, self.exchange.left_contact),
+            (-1, self.exchange.right_contact),
         ):
             edge_sign = 1 if side == 0 else -1
             if speeds[0] is not None:
@@ -466,6 +566,15 @@ class Device:
                 + Q * self.width[1:-1] * (n + p - dcharge)[1:-1]
             )
             off = self.flux_factor[1:-1]
+            if self.charged_interfaces:
+                off = off.copy()
+                for trap in self.charged_interfaces:
+                    ns, slope = trap.equilibrium(u)
+                    j = trap.i - 1
+                    weights = np.array([1 - trap.w, trap.w])
+                    f[j : j + 2] += Q * ns * weights
+                    main[j : j + 2] += Q * slope * weights**2
+                    off[j] += Q * slope * np.prod(weights)
             du = spsolve(bands([off, main, off], [-1, 0, 1], format="csc"), -f)
             u[1:-1] += np.clip(du, -2.0, 2.0)
             if np.max(abs(du)) < 1e-10:

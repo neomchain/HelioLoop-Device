@@ -1,0 +1,36 @@
+{
+  "errors": {
+    "dilute": {
+      "dilute_transient_number_over_initial": 0.0024676218887929036,
+      "dilute_centroid_um": 0.00042111733361083203
+    },
+    "screening": {
+      "screened_number_over_initial": 0.0001471917200137618,
+      "screened_potential_V": 3.509891380789015e-06
+    },
+    "coherent": {
+      "optical_escape_fraction": 5.273559366969494e-16,
+      "optical_cell_loss_over_total_incident": 3.501131221719457e-16,
+      "optical_total_power_relative": 2.220446049250313e-16
+    },
+    "inverse": {
+      "fit_mobility_cm2_V_s": 6.404476948773663e-11,
+      "fit_rmse_A_cm2": 3.786898832097786e-15
+    },
+    "power": {
+      "optimum_series_ohm_cm2": 0.0,
+      "optimum_shunt_S_cm2": 0.0,
+      "optimum_power_W_cm2": 4.0473822210396193e-10
+    },
+    "four_state": {
+      "four_state_AC_row_relative": 3.0386047920660583e-15
+    }
+  },
+  "power_diagnostics": {
+    "uniform_grid_peak_W_cm2": 0.014226581622375153,
+    "uniform_grid_spacing_V": 1.8485534280248068e-05,
+    "sampled_curve_peak_W_cm2": 0.014226660646671005,
+    "reported_W_cm2": 0.014226660645886149,
+    "upper_W_cm2": 0.01422666105062437
+  }
+}

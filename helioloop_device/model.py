@@ -6,6 +6,8 @@ import math
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
+from .tunneling import Barrier
+
 
 def finite(value, name):
     if (
@@ -103,6 +105,8 @@ class Profile:
     kind: str = "linear"
     center: float = 0.5
     sigma: float = 0.1
+    composition: tuple = ()
+    bowing: float = 0.0
 
     def __post_init__(self):
         positive = {"eg", "eps", "nc", "nv", "mu_n", "mu_p", "trap_scale"}
@@ -116,8 +120,15 @@ class Profile:
             "alpha",
         }:
             raise ValueError(f"Unsupported profile {self.parameter}")
-        if self.kind not in {"linear", "exponential", "gaussian"}:
-            raise ValueError("Use linear, exponential or gaussian grading")
+        if self.kind not in {
+            "linear",
+            "exponential",
+            "gaussian",
+            "erf",
+            "erfc",
+            "alloy",
+        }:
+            raise ValueError(f"Unsupported grading law {self.kind}")
         object.__setattr__(self, "points", tuple(map(tuple, self.points)))
         prev = -1
         for x, value in self.points:
@@ -136,17 +147,57 @@ class Profile:
             raise ValueError("Profile must span depth fractions 0 to 1")
         finite(self.center, "center")
         finite(self.sigma, "sigma")
-        if self.kind == "gaussian" and (
+        if self.kind in {"gaussian", "erf", "erfc"} and (
             len(self.points) != 2 or self.sigma <= 0 or not 0 <= self.center <= 1
         ):
-            raise ValueError(
-                "Gaussian requires baseline and peak, positive sigma and center in [0,1]"
-            )
+            raise ValueError("Supply two values, positive sigma and center in [0,1]")
+        finite(self.bowing, "bowing")
+        object.__setattr__(self, "composition", tuple(map(tuple, self.composition)))
+        if self.kind != "alloy":
+            if self.composition or self.bowing:
+                raise ValueError("Composition and bowing require alloy grading")
+            return
+        if len(self.points) != 2:
+            raise ValueError("Specify the two end-member properties of the alloy")
+        if self.composition:
+            prev = -1
+            for x, y in self.composition:
+                finite(x, "fraction")
+                finite(y, "composition")
+                if not prev < x <= 1 or not 0 <= y <= 1:
+                    raise ValueError(
+                        "Use increasing depths and mole fractions in [0,1]"
+                    )
+                prev = x
+            if self.composition[0][0] != 0 or prev != 1:
+                raise ValueError("Composition must span depth fractions 0 to 1")
+        # Positive endpoints do not guarantee a positive bowed band gap.
+        a, b = (point[1] for point in self.points)
+        if self.bowing and abs(b - a) < abs(self.bowing):
+            y = 0.5 * (1 - (b - a) / self.bowing)
+            extreme = a * (1 - y) + b * y - self.bowing * y * (1 - y)
+            finite(extreme, self.parameter)
+            if (self.parameter != "chi" and extreme < 0) or (
+                self.parameter in positive and extreme <= 0
+            ):
+                raise ValueError(f"Invalid interior {self.parameter} in alloy")
 
     def at(self, fraction):
         import numpy as np
 
         x, values = np.asarray(self.points, dtype=float).T
+        if self.kind == "alloy":
+            depth, mole = np.asarray(self.composition or ((0, 0), (1, 1))).T
+            y = np.interp(fraction, depth, mole)
+            return (1 - y) * values[0] + y * values[1] - self.bowing * y * (1 - y)
+        if self.kind in {"erf", "erfc"}:
+            from scipy.special import erfc
+
+            z = (np.asarray(fraction) - self.center) / (math.sqrt(2) * self.sigma)
+            if self.kind == "erfc":
+                z = -z
+            # Evaluate both tails directly for high dynamic range dopant profiles.
+            return values[0] * (0.5 * erfc(z)) + values[1] * (0.5 * erfc(-z))
         if self.kind == "gaussian":
             z = (np.asarray(fraction) - self.center) / self.sigma
             return values[0] + (values[1] - values[0]) * np.exp(-0.5 * z**2)
@@ -156,22 +207,79 @@ class Profile:
 
 
 @dataclass(frozen=True)
+class Transition:
+    """Adding one electron. E relative to Ei, captures in cm³/s, g_next/g_prev."""
+
+    offset_ev: float
+    capture_n: float
+    capture_p: float
+    degeneracy: float = 1.0
+
+    def __post_init__(self):
+        for key, value in vars(self).items():
+            finite(value, key)
+        if min(self.capture_n, self.capture_p) < 0 or not (
+            self.capture_n or self.capture_p
+        ):
+            raise ValueError(
+                "A connected transition requires nonnegative captures and at least one carrier"
+            )
+        if self.degeneracy <= 0:
+            raise ValueError("Transition degeneracy ratio must be positive")
+
+
+@dataclass(frozen=True)
+class MultiTrap:
+    """Correlated defect, concentration cm⁻³ and charge of the empty center."""
+
+    density: float
+    initial_charge: int
+    transitions: tuple[Transition, ...]
+
+    def __post_init__(self):
+        finite(self.density, "density")
+        if self.density <= 0 or type(self.initial_charge) is not int:
+            raise ValueError("Use positive center density and integer initial_charge")
+        if not self.transitions:
+            raise ValueError("Supply at least one transition")
+        object.__setattr__(
+            self,
+            "transitions",
+            tuple(
+                Transition(**t) if isinstance(t, dict) else t for t in self.transitions
+            ),
+        )
+        if any(not isinstance(t, Transition) for t in self.transitions):
+            raise ValueError("Invalid charge-state transition")
+
+
+@dataclass(frozen=True)
 class InterfaceTrap:
-    """Neutral SRH sheet. Speeds in cm/s, level above the higher valence edge."""
+    """Shared SRH sheet. Speeds in cm/s, level above the higher valence edge."""
 
     sn_left: float
     sn_right: float
     sp_left: float
     sp_right: float
     above_ev: float
+    density: float = 0.0  # charged sites per cm²
+    charge: str = "neutral"
 
     def __post_init__(self):
         for name, value in vars(self).items():
+            if name == "charge":
+                continue
             finite(value, name)
             if value < 0:
                 raise ValueError("Negative interface trap parameter")
         if not (self.sn_left + self.sn_right and self.sp_left + self.sp_right):
             raise ValueError("Interface trap requires both carrier species")
+        if self.charge not in ("neutral", "donor", "acceptor") or (
+            (self.charge == "neutral") != (self.density == 0)
+        ):
+            raise ValueError(
+                "A charged sheet needs positive density, a neutral sheet uses only effective speeds"
+            )
 
 
 @dataclass(frozen=True)
@@ -198,10 +306,35 @@ class Layer:
     vsat_p: float = 0.0
     refractive_index: tuple = ()  # wavelength nm, n, k
     pair_yield: float = 1.0
+    absorption_grid: tuple = ()  # (fractional depth, ((nm, cm^-1), ...))
+    multivalent: tuple[MultiTrap, ...] = ()
 
     def __post_init__(self):
         if not self.name.strip():
             raise ValueError("Give the layer a name")
+        object.__setattr__(self, "absorption_grid", tuple(self.absorption_grid))
+        if self.absorption_grid:
+            if (
+                self.refractive_index
+                or self.absorption_table
+                or any(p.parameter == "alpha" for p in self.profiles)
+            ):
+                raise ValueError("Use one absorption law per layer")
+            grid = tuple(
+                (x, tuple(map(tuple, table))) for x, table in self.absorption_grid
+            )
+            if grid[0][0] != 0 or grid[-1][0] != 1:
+                raise ValueError("Span normalized depths 0 through 1")
+            last = -1
+            for x, table in grid:
+                finite(x, "depth")
+                if x <= last or len(table) < 2:
+                    raise ValueError(
+                        "Use increasing depths with at least two wavelengths each"
+                    )
+                check_pairs(table, "absorption grid", increasing=True)
+                last = x
+            object.__setattr__(self, "absorption_grid", grid)
         for key in (
             "width_um",
             "eg",
@@ -234,6 +367,8 @@ class Layer:
         check_pairs(self.absorption_table, "absorption table", increasing=True)
         if any(not isinstance(t, Trap) for t in self.traps):
             raise ValueError("Invalid trap")
+        if any(not isinstance(t, MultiTrap) for t in self.multivalent):
+            raise ValueError("Invalid multivalent center")
         if any(not isinstance(p, Profile) for p in self.profiles):
             raise ValueError("Invalid spatial profile")
         keys = {p.parameter for p in self.profiles}
@@ -308,8 +443,16 @@ class Project:
     reference_temperature: float | None = None
     angle_deg: float = 0.0
     polarization: str = "unpolarized"
+    statistics_convention: str = "si"
+    opposite_spectrum: tuple = ()
+    barriers: tuple[Barrier, ...] = ()
+    richardson_masses: tuple = ()  # effective electron and hole masses, units of m₀
 
     def __post_init__(self):
+        if self.statistics_convention not in ("si", "legacy-25.9mV"):
+            raise ValueError("Choose SI or legacy-25.9mV carrier statistics")
+        if not all(isinstance(b, Barrier) for b in self.barriers):
+            raise ValueError("Invalid tunneling barriers")
         if not self.layers or not all(isinstance(l, Layer) for l in self.layers):
             raise ValueError("At least one material layer is required")
         if (
@@ -360,16 +503,23 @@ class Project:
             finite(self.reference_temperature, "reference_temperature")
             if self.reference_temperature <= 0:
                 raise ValueError("Reference temperature must be positive")
-        for key in ("sheet_charge", "thermionic"):
+        for key in ("sheet_charge", "thermionic", "richardson_masses"):
             values = getattr(self, key)
             if values and len(values) != len(self.layers) - 1:
                 raise ValueError(f"Supply one {key} entry per internal boundary")
         for value in self.sheet_charge:
             finite(value, "sheet_charge")
-        if self.thermionic and self.interface_traps:
+        if self.thermionic and self.richardson_masses:
+            raise ValueError("Select either transfer speeds or Richardson masses")
+        if (self.thermionic or self.richardson_masses) and self.interface_traps:
             raise ValueError(
                 "Two-sided trap capture requires continuous interface quasi-Fermi levels"
             )
+        for mn, mp in self.richardson_masses:
+            finite(mn, "electron mass")
+            finite(mp, "hole mass")
+            if min(mn, mp) <= 0:
+                raise ValueError("Positive Richardson masses required")
         for sn, sp in self.thermionic:
             finite(sn, "thermionic electron speed")
             finite(sp, "thermionic hole speed")
@@ -385,6 +535,9 @@ class Project:
             if s < 0:
                 raise ValueError("Interface speed must be nonnegative")
         check_pairs(self.spectrum, "spectrum")
+        check_pairs(self.opposite_spectrum, "opposite spectrum")
+        if self.opposite_spectrum and (self.generation_profile or not self.spectrum):
+            raise ValueError("Supply both incident beams without external generation")
         if (
             self.method not in ("newton", "gummel")
             or type(self.max_iterations) is not int
@@ -462,6 +615,10 @@ class Project:
             layer = dict(item)
             if "traps" in layer:
                 layer["traps"] = tuple(Trap(**t) for t in layer["traps"])
+            if "multivalent" in layer:
+                layer["multivalent"] = tuple(
+                    MultiTrap(**t) for t in layer["multivalent"]
+                )
             if "profiles" in layer:
                 layer["profiles"] = tuple(Profile(**p) for p in layer["profiles"])
             if "absorption_table" in layer:
@@ -471,6 +628,10 @@ class Project:
             layers.append(Layer(**layer))
         if "spectrum" in raw:
             raw["spectrum"] = tuple(map(tuple, raw["spectrum"]))
+        if "opposite_spectrum" in raw:
+            raw["opposite_spectrum"] = tuple(map(tuple, raw["opposite_spectrum"]))
+        if "barriers" in raw:
+            raw["barriers"] = tuple(Barrier(**b) for b in raw["barriers"])
         if "interface_traps" in raw:
             raw["interface_traps"] = tuple(
                 InterfaceTrap(**t) for t in raw["interface_traps"]
@@ -481,6 +642,8 @@ class Project:
             raw["mesh_fractions"] = tuple(map(tuple, raw["mesh_fractions"]))
         if "thermionic" in raw:
             raw["thermionic"] = tuple(map(tuple, raw["thermionic"]))
+        if "richardson_masses" in raw:
+            raw["richardson_masses"] = tuple(map(tuple, raw["richardson_masses"]))
         for key in ("interface_s", "left_contact", "right_contact", "sheet_charge"):
             if key in raw:
                 raw[key] = tuple(raw[key])

@@ -56,18 +56,29 @@ def section_list(path, extra_sections=()):
     return sections
 
 
-def read_scaps_electrical(path, temperature=300.0):
+def read_scaps_electrical(path, temperature=300.0, *, statistics_convention="si"):
     """Read layer, contact, resistance and discrete trap inputs. Import optics separately."""
-    return electrical_project(section_list(path), Path(path).stem, temperature)
+    return electrical_project(
+        section_list(path),
+        Path(path).stem,
+        temperature,
+        statistics_convention=statistics_convention,
+    )
 
 
-def electrical_project(sections, name, temperature, bias_contact=1):
+def electrical_project(
+    sections, name, temperature, bias_contact=1, *, statistics_convention="si"
+):
     """Map uniform electrical fields. The caller supplies optics and the terminal convention."""
     layers = []
     traps = []
     contacts = {}
     settings = None
-    vt = Boltzmann * temperature / elementary_charge
+    vt = (
+        Boltzmann * temperature / elementary_charge
+        if statistics_convention == "si"
+        else 0.0259 * (temperature / 300.0)
+    )
     for section, b in sections:
         if section == "layer":
             comp = b.get("composition grading", "").split()
@@ -174,6 +185,7 @@ def electrical_project(sections, name, temperature, bias_contact=1):
         name,
         tuple(replace(l, traps=tuple(t)) for l, t in zip(layers, traps)),
         temperature=temperature,
+        statistics_convention=statistics_convention,
         spectrum=(),
         series=rs,
         shunt_conductance=gs,

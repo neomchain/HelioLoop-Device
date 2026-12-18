@@ -1,0 +1,632 @@
+{
+  "scaps_statistics": "legacy-25.9mV",
+  "host": "Windows AMD64",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "limits": {
+    "description": "Version 2. Version 1 set before independent rerun using historical regressions. After measuring G in v1, v2 adds regression bounds on reflected G before the next rerun. Strict parity targets unchanged.",
+    "scaps": {
+      "Jsc_A_cm2": 5e-05,
+      "Voc_V": 0.002,
+      "Vmp_V": 0.005,
+      "Jmp_delivered_A_cm2": 0.0002,
+      "Pmp_W_cm2": 0.0001,
+      "FF": 0.002,
+      "PCE_percent": 0.1,
+      "max_generating_current_A_cm2": 0.0015,
+      "rms_current_over_peak": 0.025,
+      "EQE_max_abs_fraction": 0.001,
+      "reflected_Cv_nF_cm2": 0.3,
+      "reflected_Cf_nF_cm2": 0.3,
+      "reflected_Gv_S_cm2": 0.0012,
+      "reflected_Gf_S_cm2": 1.5e-05,
+      "Ec_rms_eV": 0.001,
+      "Ev_rms_eV": 0.001,
+      "Efn_rms_eV": 0.005,
+      "Efp_rms_eV": 0.005,
+      "n_rms_log10": 0.08,
+      "p_rms_log10": 0.08,
+      "generation_relative_L1": 0.001,
+      "recombination_relative_L1": 0.01,
+      "max_current_spread_A_cm2": 1e-05,
+      "charge_imbalance_C_cm2": 1e-13,
+      "photon_balance_relative": 1e-11,
+      "energy_balance_relative": 1e-11
+    },
+    "scaps_targets": {
+      "max_current_over_peak": 0.01,
+      "native_Cv_nF_cm2": 0.3,
+      "native_Cf_nF_cm2": 0.3,
+      "native_Gv_S_cm2": 0.0001,
+      "native_Gf_S_cm2": 0.0001,
+      "reflected_Gv_S_cm2": 0.0001,
+      "reflected_Gf_S_cm2": 0.0001
+    },
+    "sesame": {
+      "rms_current_A_cm2": 0.0002,
+      "Jsc_A_cm2": 2e-05,
+      "Voc_V": 0.0002,
+      "Pmp_W_cm2": 2e-05,
+      "FF": 0.0005
+    },
+    "mesh": {
+      "Jsc_change_A_cm2": 1e-05,
+      "J04_change_A_cm2": 1e-05,
+      "J078_relative_change": 0.0005
+    },
+    "stress": {
+      "charge_imbalance_C_cm2": 1e-13,
+      "relative_current_spread_with_1A_floor": 1e-07,
+      "carrier_continuity_with_1A_floor": 1e-07
+    },
+    "fresh_native": {
+      "max_relative_with_1e-7_floor": 0.0005
+    }
+  },
+  "cases": {
+    "silicon": {
+      "errors": {
+        "native_Cf_nF_cm2": 31.831300547788207,
+        "native_Gf_S_cm2": 0.0032957112937309816,
+        "reflected_Cf_nF_cm2": 0.10206947573174219,
+        "reflected_Gf_S_cm2": 5.911751816163515e-06,
+        "native_Cv_nF_cm2": 47.3831287091866,
+        "native_Gv_S_cm2": 0.015807260579546234,
+        "reflected_Cv_nF_cm2": 0.16578218322340632,
+        "reflected_Gv_S_cm2": 3.514990815971057e-05,
+        "EQE_max_abs_fraction": 0.00035301030158596536,
+        "rms_current_over_peak": 0.00047226678794125233,
+        "max_current_over_peak": 0.0024119270751513694,
+        "max_current_spread_A_cm2": 2.692996972086803e-07,
+        "charge_imbalance_C_cm2": 1.412730278446737e-17,
+        "Jsc_A_cm2": 3.4016744688905587e-06,
+        "Voc_V": 3.9288839056017544e-05,
+        "Vmp_V": 0.0,
+        "Jmp_delivered_A_cm2": 5.311745366290421e-06,
+        "Pmp_W_cm2": 2.3371679611691037e-06,
+        "FF": 0.00026065657239071616,
+        "PCE_percent": 0.002389882615748462,
+        "max_generating_current_A_cm2": 2.8106964885631427e-05,
+        "photon_balance_relative": 0.0,
+        "energy_balance_relative": 1.1102230246251565e-16,
+        "Ec_rms_eV": 0.0003766231467887745,
+        "Efn_rms_eV": 0.000310512167311584,
+        "Efp_rms_eV": 0.00377500467332689,
+        "Ev_rms_eV": 0.0003766231467887562,
+        "n_rms_log10": 0.010046530847771414,
+        "p_rms_log10": 0.06507460017558067,
+        "generation_relative_L1": 0.0002901743571322742,
+        "recombination_relative_L1": 0.005803087835738852
+      },
+      "details": {
+        "input_sha256": {
+          "native.npz": "f4fa0c2985269931c521d8c4a3df824503b9927508c0851f5515f5b9863ff56e",
+          "reflected.npz": "e3378de2ebd2bec3ccc1624ee26d289004116068ed7a9fca0d350540a55a9926"
+        },
+        "JV_rms_A_cm2": 0.1572143158666627,
+        "JV_max_abs_A_cm2": 0.802913680831125,
+        "JV_worst_voltage_V": 0.78,
+        "python": {
+          "Jsc_A_cm2": 0.03643767492553111,
+          "Voc_V": 0.5094418111329359,
+          "Vmp_V": 0.44,
+          "Jmp_delivered_A_cm2": 0.03335669924536629,
+          "Pmp_W_cm2": 0.01467694766796117,
+          "FF": 0.790661337908962,
+          "PCE_percent": 15.007985162673883
+        },
+        "reference": {
+          "Jsc_A_cm2": 0.036441076600000004,
+          "Voc_V": 0.5094810999719919,
+          "Vmp_V": 0.44,
+          "Jmp_delivered_A_cm2": 0.0333513875,
+          "Pmp_W_cm2": 0.0146746105,
+          "FF": 0.7904006813365713,
+          "PCE_percent": 15.005595280058134
+        }
+      },
+      "gate_failures": [],
+      "target_failures": [
+        "native_Cv_nF_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "elapsed_s": 2.3605
+    },
+    "silicon-dark": {
+      "errors": {
+        "native_Cf_nF_cm2": 31.825741553832856,
+        "native_Gf_S_cm2": 1.951003063267821e-05,
+        "reflected_Cf_nF_cm2": 0.10917558906679403,
+        "reflected_Gf_S_cm2": 1.1336016732179256e-07,
+        "native_Cv_nF_cm2": 47.37484798395363,
+        "native_Gv_S_cm2": 0.018523281800104745,
+        "reflected_Cv_nF_cm2": 0.20231650280603475,
+        "reflected_Gv_S_cm2": 2.135117510474599e-05,
+        "EQE_max_abs_fraction": 0.00035301030158596536,
+        "rms_current_over_peak": 0.00047155510369667854,
+        "max_current_over_peak": 0.002408045240040199,
+        "max_current_spread_A_cm2": 3.730324110051697e-06,
+        "charge_imbalance_C_cm2": 1.3776662111490533e-15,
+        "Ec_rms_eV": 0.0005742211843382345,
+        "Efn_rms_eV": 0.0,
+        "Efp_rms_eV": 0.0,
+        "Ev_rms_eV": 0.0005742211843382074,
+        "n_rms_log10": 0.05291419807101001,
+        "p_rms_log10": 0.04713111566523505
+      },
+      "details": {
+        "input_sha256": {
+          "native.npz": "53f0c4f081432bbd4e1b916decdca22cf3743056027e8c2cd9f7770277f4ee05",
+          "reflected.npz": "897678325f81e2bc95f58df13d6621e30a965176ab0713a0ad5de6371583cd77"
+        },
+        "JV_rms_A_cm2": 0.15696848357276919,
+        "JV_max_abs_A_cm2": 0.8015759064859367,
+        "JV_worst_voltage_V": 0.78
+      },
+      "gate_failures": [],
+      "target_failures": [
+        "native_Cv_nF_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gv_S_cm2"
+      ],
+      "elapsed_s": 1.6721
+    },
+    "silicon-half-flux": {
+      "errors": {
+        "native_Cf_nF_cm2": 31.828520972827516,
+        "native_Gf_S_cm2": 0.0016476785224828051,
+        "reflected_Cf_nF_cm2": 0.10211452695251921,
+        "reflected_Gf_S_cm2": 2.984060560955377e-06,
+        "native_Cv_nF_cm2": 47.37898808369025,
+        "native_Gv_S_cm2": 0.017165561691799086,
+        "reflected_Cv_nF_cm2": 0.16520268753974676,
+        "reflected_Gv_S_cm2": 1.7870927485959687e-05,
+        "EQE_max_abs_fraction": 0.00035301030158596536,
+        "rms_current_over_peak": 0.0004722749384958503,
+        "max_current_over_peak": 0.0024119730022973767,
+        "max_current_spread_A_cm2": 4.5530763159717935e-08,
+        "charge_imbalance_C_cm2": 1.467902172425889e-17,
+        "Jsc_A_cm2": 1.7001183041966128e-06,
+        "Voc_V": 4.1043148438391075e-05,
+        "Vmp_V": 0.0,
+        "Jmp_delivered_A_cm2": 2.462562307448818e-06,
+        "Pmp_W_cm2": 1.0342761691279484e-06,
+        "FF": 0.00025460629578943905,
+        "PCE_percent": 0.002115208386859635,
+        "max_generating_current_A_cm2": 1.2291398895655434e-05,
+        "photon_balance_relative": 0.0,
+        "energy_balance_relative": 1.1102230246251565e-16,
+        "Ec_rms_eV": 0.0003766404502304491,
+        "Efn_rms_eV": 0.00031042159547948285,
+        "Efp_rms_eV": 0.003774616633715765,
+        "Ev_rms_eV": 0.0003766404502304322,
+        "n_rms_log10": 0.01007832086343576,
+        "p_rms_log10": 0.06504979112588667,
+        "generation_relative_L1": 0.0002901742392335104,
+        "recombination_relative_L1": 0.0058042985826522175
+      },
+      "details": {
+        "input_sha256": {
+          "native.npz": "1ddfd0420460a8005d30c64852ef36a6e37ce0d351d710a41d2b1322a7264ccd",
+          "reflected.npz": "74333a52fdaeec015aad4f0a3a8fed2d433f22a19d519e4fe3650ac73ef7e47b"
+        },
+        "JV_rms_A_cm2": 0.15721225206837017,
+        "JV_max_abs_A_cm2": 0.8029045725504034,
+        "JV_worst_voltage_V": 0.78,
+        "python": {
+          "Jsc_A_cm2": 0.018218550281695806,
+          "Voc_V": 0.4916110252226495,
+          "Vmp_V": 0.42,
+          "Jmp_delivered_A_cm2": 0.01678521316230745,
+          "Pmp_W_cm2": 0.007049789528169128,
+          "FF": 0.7871195904701174,
+          "PCE_percent": 14.417594043712155
+        },
+        "reference": {
+          "Jsc_A_cm2": 0.018220250400000002,
+          "Voc_V": 0.4916520683710879,
+          "Vmp_V": 0.42,
+          "Jmp_delivered_A_cm2": 0.0167827506,
+          "Pmp_W_cm2": 0.007048755252,
+          "FF": 0.7868649841743279,
+          "PCE_percent": 14.415478835325295
+        }
+      },
+      "gate_failures": [],
+      "target_failures": [
+        "native_Cv_nF_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "elapsed_s": 2.8714
+    },
+    "cdte": {
+      "errors": {
+        "native_Cf_nF_cm2": 23.88684759435379,
+        "native_Gf_S_cm2": 0.0007924094793639304,
+        "reflected_Cf_nF_cm2": 0.0603781629528477,
+        "reflected_Gf_S_cm2": 4.974382890838105e-06,
+        "native_Cv_nF_cm2": 29.573871707536632,
+        "native_Gv_S_cm2": 0.0008202206614987132,
+        "reflected_Cv_nF_cm2": 0.09001215120271056,
+        "reflected_Gv_S_cm2": 1.2515978998713204e-05,
+        "EQE_max_abs_fraction": 0.0002170778226961434,
+        "rms_current_over_peak": 0.0001402931600065341,
+        "max_current_over_peak": 0.0008370321067201355,
+        "max_current_spread_A_cm2": 1.1630529872519446e-10,
+        "charge_imbalance_C_cm2": 5.3021822022487e-20,
+        "Jsc_A_cm2": 1.3186247171833448e-05,
+        "Voc_V": 3.177580274493774e-05,
+        "Vmp_V": 0.0,
+        "Jmp_delivered_A_cm2": 4.087627050175513e-07,
+        "Pmp_W_cm2": 3.458761979012459e-07,
+        "FF": 0.00046233063083545023,
+        "PCE_percent": 0.0003536774105690199,
+        "max_generating_current_A_cm2": 1.3397341605474872e-05,
+        "photon_balance_relative": 0.0,
+        "energy_balance_relative": 1.1102230246251565e-16,
+        "Ec_rms_eV": 0.0005439909515257998,
+        "Efn_rms_eV": 0.0005014309698556402,
+        "Efp_rms_eV": 0.0005700195411883833,
+        "Ev_rms_eV": 0.0005439909515258182,
+        "n_rms_log10": 0.00884723757320818,
+        "p_rms_log10": 0.014081055926998503,
+        "generation_relative_L1": 0.000468549856130635,
+        "recombination_relative_L1": 0.003643529378780817
+      },
+      "details": {
+        "input_sha256": {
+          "native.npz": "42e65d73aa10ec99fc12b6e57e8c81bf9e899aa3d5f86cdc39f7bf6abdd8810e",
+          "reflected.npz": "8e661a1c3eb51df6090ad2e30c35a48b133c5f873eb53acb8d307921d179473a"
+        },
+        "JV_rms_A_cm2": 0.0008842388716979756,
+        "JV_max_abs_A_cm2": 0.005275640847969498,
+        "JV_worst_voltage_V": 1.1,
+        "python": {
+          "Jsc_A_cm2": 0.023544282247171835,
+          "Voc_V": 0.9456463953346912,
+          "Vmp_V": 0.846154,
+          "Jmp_delivered_A_cm2": 0.022318082337294983,
+          "Pmp_W_cm2": 0.0188845346420315,
+          "FF": 0.8481878761643769,
+          "PCE_percent": 19.310473957081324
+        },
+        "reference": {
+          "Jsc_A_cm2": 0.023531096,
+          "Voc_V": 0.9456781711374361,
+          "Vmp_V": 0.846154,
+          "Jmp_delivered_A_cm2": 0.0223184911,
+          "Pmp_W_cm2": 0.0188848805182294,
+          "FF": 0.8486502067952123,
+          "PCE_percent": 19.310827634491893
+        }
+      },
+      "gate_failures": [],
+      "target_failures": [
+        "native_Cv_nF_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "elapsed_s": 3.2472
+    },
+    "cigs": {
+      "errors": {
+        "native_Cf_nF_cm2": 32.01741360343909,
+        "native_Gf_S_cm2": 0.001292431573965375,
+        "reflected_Cf_nF_cm2": 0.08878697891024956,
+        "reflected_Gf_S_cm2": 1.0024965124099425e-05,
+        "native_Cv_nF_cm2": 44.056734630059196,
+        "native_Gv_S_cm2": 0.0012958578119744261,
+        "reflected_Cv_nF_cm2": 0.1366845909008063,
+        "reflected_Gv_S_cm2": 2.939413487442616e-05,
+        "EQE_max_abs_fraction": 0.0001547522916470756,
+        "rms_current_over_peak": 0.0002737533827538965,
+        "max_current_over_peak": 0.0015356227842340518,
+        "max_current_spread_A_cm2": 3.865204684094792e-11,
+        "charge_imbalance_C_cm2": 2.058540776717323e-20,
+        "Jsc_A_cm2": 1.0237222193440476e-05,
+        "Voc_V": 2.0106871619796074e-05,
+        "Vmp_V": 0.0,
+        "Jmp_delivered_A_cm2": 4.092360620783914e-06,
+        "Pmp_W_cm2": 2.455416372471389e-06,
+        "FF": 0.00048639811339734607,
+        "PCE_percent": 0.002510798111428514,
+        "max_generating_current_A_cm2": 1.5297512017026053e-05,
+        "photon_balance_relative": 0.0,
+        "energy_balance_relative": 1.1102230246251565e-16,
+        "Ec_rms_eV": 0.0003674109691611805,
+        "Efn_rms_eV": 0.00030923075496323436,
+        "Efp_rms_eV": 0.0003301212336237184,
+        "Ev_rms_eV": 0.0003674109691611874,
+        "n_rms_log10": 0.006128562864170046,
+        "p_rms_log10": 0.009345016912918929,
+        "generation_relative_L1": 0.00046863226567697784,
+        "recombination_relative_L1": 0.004261150291270212
+      },
+      "details": {
+        "input_sha256": {
+          "native.npz": "9a0cca57f5e778dfd20440606b8e85958c4affe4039e20a5b2b9b8fdd8510594",
+          "reflected.npz": "cd35e281e55685def10a61566b8663f22403652a773526bed2b6bccc90a9285d"
+        },
+        "JV_rms_A_cm2": 0.0072801907813745854,
+        "JV_max_abs_A_cm2": 0.040838314854724445,
+        "JV_worst_voltage_V": 0.9,
+        "python": {
+          "Jsc_A_cm2": 0.023494771722193438,
+          "Voc_V": 0.6774420897846827,
+          "Vmp_V": 0.6,
+          "Jmp_delivered_A_cm2": 0.021684711439379216,
+          "Pmp_W_cm2": 0.013010826863627529,
+          "FF": 0.8174505529182662,
+          "PCE_percent": 13.30428512392222
+        },
+        "reference": {
+          "Jsc_A_cm2": 0.023484534499999998,
+          "Voc_V": 0.6774621966563025,
+          "Vmp_V": 0.6,
+          "Jmp_delivered_A_cm2": 0.0216888038,
+          "Pmp_W_cm2": 0.01301328228,
+          "FF": 0.8179369510316635,
+          "PCE_percent": 13.306795922033649
+        }
+      },
+      "gate_failures": [],
+      "target_failures": [
+        "native_Cv_nF_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "elapsed_s": 3.7662
+    },
+    "perovskite": {
+      "errors": {
+        "native_Cf_nF_cm2": 34.940045556221776,
+        "native_Gf_S_cm2": 0.0019577892421060927,
+        "reflected_Cf_nF_cm2": 0.0492788215788309,
+        "reflected_Gf_S_cm2": 7.242783106092745e-06,
+        "native_Cv_nF_cm2": 41.842574593575,
+        "native_Gv_S_cm2": 0.0010736572201685613,
+        "reflected_Cv_nF_cm2": 0.08603696716360076,
+        "reflected_Gv_S_cm2": 9.676463119561492e-06,
+        "EQE_max_abs_fraction": 0.0005068727726963429,
+        "rms_current_over_peak": 0.00011023009335685519,
+        "max_current_over_peak": 0.00014549879073748152,
+        "max_current_spread_A_cm2": 1.0966201557938149e-10,
+        "charge_imbalance_C_cm2": 8.718194748939693e-20,
+        "Jsc_A_cm2": 2.6911748641875177e-05,
+        "Voc_V": 6.050853497807651e-06,
+        "Vmp_V": 0.0,
+        "Jmp_delivered_A_cm2": 7.791158372912055e-06,
+        "Pmp_W_cm2": 8.49036808992995e-06,
+        "FF": 0.0008614661372388088,
+        "PCE_percent": 0.00868186772904167,
+        "max_generating_current_A_cm2": 2.6911748641875177e-05,
+        "photon_balance_relative": 4.440892098500626e-16,
+        "energy_balance_relative": 2.220446049250313e-16,
+        "Ec_rms_eV": 0.00035077575120216,
+        "Efn_rms_eV": 0.0009249733745826632,
+        "Efp_rms_eV": 0.0002435683070773566,
+        "Ev_rms_eV": 0.000350775751202147,
+        "n_rms_log10": 0.011504156399626033,
+        "p_rms_log10": 0.00804062818411463,
+        "generation_relative_L1": 0.0005290076781389774,
+        "recombination_relative_L1": 0.002477076894030628
+      },
+      "details": {
+        "input_sha256": {
+          "native.npz": "fa088f4315be26fce5e2089b8ddba5b6d4bf3893bd78596cba1b14698cb1a56c",
+          "reflected.npz": "fe649ce68c5d5b2d1ae38ca409bbeef743c4bb73e0f390ddef8b5376e02d509b"
+        },
+        "JV_rms_A_cm2": 2.038837951954149e-05,
+        "JV_max_abs_A_cm2": 2.6911748641875177e-05,
+        "JV_worst_voltage_V": 0.0,
+        "python": {
+          "Jsc_A_cm2": 0.017518285348641874,
+          "Voc_V": 1.1778162079982417,
+          "Vmp_V": 1.089744,
+          "Jmp_delivered_A_cm2": 0.015620904858372912,
+          "Pmp_W_cm2": 0.017022787343982732,
+          "FF": 0.8250144425377317,
+          "PCE_percent": 17.406735083176525
+        },
+        "reference": {
+          "Jsc_A_cm2": 0.0174913736,
+          "Voc_V": 1.177810157144744,
+          "Vmp_V": 1.089744,
+          "Jmp_delivered_A_cm2": 0.0156131137,
+          "Pmp_W_cm2": 0.017014296975892802,
+          "FF": 0.8258759086749705,
+          "PCE_percent": 17.398053215447483
+        }
+      },
+      "gate_failures": [],
+      "target_failures": [
+        "native_Cv_nF_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "elapsed_s": 2.7455
+    },
+    "cds-cdte": {
+      "errors": {
+        "Jsc_A_cm2": 9.317063405003476e-06,
+        "Voc_V": 8.10188955724378e-05,
+        "Vmp_V": 0.0,
+        "Jmp_delivered_A_cm2": 1.0582986084126111e-05,
+        "Pmp_W_cm2": 7.937239563094584e-06,
+        "FF": 3.8327568843810056e-05,
+        "rms_current_A_cm2": 0.00015007281051233003
+      },
+      "details": {
+        "python": {
+          "Jsc_A_cm2": 0.014858950278701512,
+          "Voc_V": 0.8843408085939444,
+          "Vmp_V": 0.75,
+          "Jmp_delivered_A_cm2": 0.01379003689579244,
+          "Pmp_W_cm2": 0.01034252767184433,
+          "FF": 0.7870800340669785,
+          "PCE_percent": null
+        },
+        "reference": {
+          "Jsc_A_cm2": 0.014868267342106516,
+          "Voc_V": 0.8844218274895168,
+          "Vmp_V": 0.75,
+          "Jmp_delivered_A_cm2": 0.013800619881876567,
+          "Pmp_W_cm2": 0.010350464911407425,
+          "FF": 0.7871183616358223,
+          "PCE_percent": null
+        }
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 1.2197
+    },
+    "mesh": {
+      "errors": {
+        "Jsc_change_A_cm2": 5.027905666511734e-06,
+        "J04_change_A_cm2": 2.0191988525306015e-06,
+        "J078_relative_change": 0.00019942045961694282
+      },
+      "details": {
+        "voltages_V": [
+          0.0,
+          0.4,
+          0.78
+        ],
+        "current_by_cells_per_layer_A_cm2": {
+          "20": [
+            -0.03651723525596592,
+            -0.035306491174627336,
+            329.65902441948464
+          ],
+          "40": [
+            -0.036438170883191526,
+            -0.03526591490943392,
+            328.883533361055
+          ],
+          "80": [
+            -0.03641830579130982,
+            -0.03525658324056455,
+            328.64390713806756
+          ],
+          "160": [
+            -0.03641327788564331,
+            -0.03525456404171202,
+            328.57838188613164
+          ]
+        }
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 3.4558
+    },
+    "reverse": {
+      "errors": {
+        "charge_imbalance_C_cm2": 9.162738437475432e-22,
+        "relative_current_spread_with_1A_floor": 7.061597140367581e-11,
+        "carrier_continuity_with_1A_floor": 5.0515952532137476e-11
+      },
+      "details": {
+        "voltage_V": -1.0,
+        "current_A_cm2": -0.03752121756185782,
+        "iterations": 120
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 0.719
+    },
+    "cold": {
+      "errors": {
+        "charge_imbalance_C_cm2": 4.845706599984307e-22,
+        "relative_current_spread_with_1A_floor": 9.344088003349071e-12,
+        "carrier_continuity_with_1A_floor": 6.683091580139688e-12
+      },
+      "details": {
+        "voltage_V": 0.3,
+        "current_A_cm2": -0.03601254947414119,
+        "iterations": 84
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 0.4841
+    },
+    "hot": {
+      "errors": {
+        "charge_imbalance_C_cm2": 4.356805951896878e-22,
+        "relative_current_spread_with_1A_floor": 1.6385268142293796e-11,
+        "carrier_continuity_with_1A_floor": 1.9634779913069167e-12
+      },
+      "details": {
+        "voltage_V": 0.3,
+        "current_A_cm2": -0.03102703330647094,
+        "iterations": 60
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 0.3677
+    },
+    "high_injection": {
+      "errors": {
+        "charge_imbalance_C_cm2": 5.605182625812454e-22,
+        "relative_current_spread_with_1A_floor": 1.8770156186280975e-13,
+        "carrier_continuity_with_1A_floor": 1.3297510541803031e-13
+      },
+      "details": {
+        "voltage_V": 0.78,
+        "current_A_cm2": 328.88353336105484,
+        "iterations": 119
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 0.6763
+    },
+    "dense_traps": {
+      "errors": {
+        "charge_imbalance_C_cm2": 1.526975410772889e-21,
+        "relative_current_spread_with_1A_floor": 2.220446049250313e-15,
+        "carrier_continuity_with_1A_floor": 6.088879400678593e-16
+      },
+      "details": {
+        "voltage_V": 0.1,
+        "current_A_cm2": 0.15114864503570835,
+        "iterations": 59
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 0.3756
+    },
+    "offset_0.5eV": {
+      "errors": {
+        "charge_imbalance_C_cm2": 5.162380863324478e-22,
+        "relative_current_spread_with_1A_floor": 1.870800007963691e-10,
+        "carrier_continuity_with_1A_floor": 3.0340174816956278e-12
+      },
+      "details": {
+        "voltage_V": 0.1,
+        "current_A_cm2": -0.030485551136641316,
+        "iterations": 56
+      },
+      "gate_failures": [],
+      "target_failures": [],
+      "elapsed_s": 0.3351
+    }
+  },
+  "gate_failures": [],
+  "target_failures": [
+    "silicon",
+    "silicon-dark",
+    "silicon-half-flux",
+    "cdte",
+    "cigs",
+    "perovskite"
+  ]
+}

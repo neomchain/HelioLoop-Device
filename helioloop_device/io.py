@@ -42,8 +42,18 @@ def read_layers(path):
                 "absorption_table",
                 "profiles",
                 "refractive_index",
+                "absorption_grid",
+                "multivalent",
             }:
                 data[key] = float(data[key])
+            if "absorption_grid" in data:
+                data["absorption_grid"] = json.loads(data["absorption_grid"])
+            if "multivalent" in data:
+                from .model import MultiTrap
+
+                data["multivalent"] = tuple(
+                    MultiTrap(**obj) for obj in json.loads(data["multivalent"])
+                )
             if "refractive_index" in data:
                 data["refractive_index"] = tuple(
                     map(tuple, json.loads(data["refractive_index"]))

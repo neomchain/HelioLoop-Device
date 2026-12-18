@@ -61,7 +61,7 @@ def metrics(curve, incident):
 
 
 class LinearResponse:
-    """Linearize free carriers and single-level charged-trap occupancy at DC."""
+    """Linearize free carriers and bulk and interface charge-state kinetics at DC."""
 
     def __init__(self, device, state):
         if state.owner is not device._identity:
@@ -70,6 +70,10 @@ class LinearResponse:
         y = state.variables
         self.jac = device.jacobian(y, state.internal_v, device.generation * state.light)
         n, p, *_ = device.fields(y)
+        self.multivalent_modes = [
+            center.linearize(n, p, Q * device.width)
+            for center in getattr(device, "multivalent", ())
+        ]
         i = np.arange(1, device.count - 1) * 3
         zn = -Q * device.width[1:-1] * n[1:-1]
         zp = -Q * device.width[1:-1] * p[1:-1]
@@ -80,7 +84,7 @@ class LinearResponse:
             ),
             shape=self.jac.shape,
         ).tocsc()
-        self.trap_modes = []
+        self.trap_modes = [sheet.linearize(y, Q) for sheet in device.charged_interfaces]
         for mask, trap in device.charged:
             sites = np.flatnonzero(mask & (device.width > 0))
             n1 = device.ni[sites] * np.exp(trap.offset_ev / device.vt)
@@ -141,6 +145,20 @@ class LinearResponse:
                 lag = -1j * omega / (rate + 1j * omega)
                 correction = (values * lag[:, None, None]).ravel()
                 a = a + coo_matrix((correction, (rr, cc)), shape=a.shape).tocsc()
+            for mode in self.multivalent_modes:
+                a = a + mode.correction(omega, a.shape)
+        if rhs is self.drive and self.device.charged_interfaces:
+            # Ground each terminal in its own local gauge. A uniform potential
+            # shift (-1,1,1)/VT leaves densities, occupation and currents
+            # invariant. Only the two rows of blocks across the cut see the
+            # gauge jump. Avoid losing a tiny majority-carrier voltage drop
+            # in the applied bias on either side.
+            cut = 3 * (self.device.charged_interfaces[0].i + 1)
+            lside, rside = slice(cut - 3, cut), slice(cut, cut + 3)
+            shift = np.array([-1.0, 1.0, 1.0]) / self.device.vt
+            rhs = np.zeros(a.shape[0], dtype=a.dtype)
+            rhs[lside] = a[lside, rside] @ shift
+            rhs[rside] = -(a[rside, lside] @ shift)
         scale = 1 / np.asarray(abs(a).sum(axis=1)).ravel()
         dy = spsolve(diags(scale) @ a, rhs * scale)
         current = self.terminal_gradient @ dy[-6:]
@@ -204,6 +222,7 @@ def with_parameter(project, layer, parameter, value):
         raise ValueError("A spatial profile overrides this parameter")
     if parameter == "alpha" and (
         layers[layer].absorption_table
+        or layers[layer].absorption_grid
         or layers[layer].refractive_index
         or project.generation_profile
     ):

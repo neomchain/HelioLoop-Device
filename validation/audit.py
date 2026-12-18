@@ -69,9 +69,16 @@ def ac_errors(d, short, raw, mirror):
     return out
 
 
-def scaps(name):
+def scaps(name, statistics="si", cells=None):
     folder = HERE / "data" / name
-    d = Device(Project.load(folder / "project.json"))
+    p = Project.load(folder / "project.json")
+    d = Device(
+        replace(
+            p,
+            statistics_convention=statistics,
+            cells_per_layer=p.cells_per_layer if cells is None else cells,
+        )
+    )
     with (
         np.load(folder / "native.npz") as raw,
         np.load(folder / "reflected.npz") as mirror,
@@ -227,17 +234,18 @@ def limits_for(group, name):
     return bounds
 
 
-def jobs():
+def jobs(statistics="si"):
     for name in CASES:
-        yield "scaps", name, scaps, (name,)
+        yield "scaps", name, scaps, (name, statistics)
     yield "sesame", "cds-cdte", sesame, ()
     yield "mesh", "mesh", mesh, ()
     for name, p, v in stress_cases():
         yield "stress", name, stress, (p, v)
 
 
-def run():
+def run(statistics="si"):
     report = {
+        "scaps_statistics": statistics,
         "host": f"{platform.system()} {platform.machine()}",
         "versions": {
             "python": platform.python_version(),
@@ -249,7 +257,7 @@ def run():
         "gate_failures": [],
         "target_failures": [],
     }
-    for group, name, function, args in jobs():
+    for group, name, function, args in jobs(statistics):
         start = time.perf_counter()
         targets = LIMITS["scaps_targets"] if group == "scaps" else {}
         try:
@@ -282,11 +290,12 @@ def run():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--statistics", choices=("si", "legacy-25.9mV"), default="si")
     parser.add_argument(
         "--strict", action="store_true", help="Require the additional parity targets"
     )
     args = parser.parse_args()
-    result = run()
+    result = run(args.statistics)
     text = json.dumps(result, indent=2, allow_nan=False) + "\n"
     if args.output:
         args.output.write_text(text, encoding="utf8")

@@ -45,6 +45,47 @@ def templates():
             light=0.0,
         ),
         "Optical balance": dict(kind="optics", spectrum="AM1.5G"),
+        "Optical defect excitation": dict(
+            kind="photoionization",
+            layer=0,
+            level=dict(charge="donor", density=1e14, tau_n=1.0e-5, tau_p=1.0e-5),
+            beam=[[1500, 1e16, 1e-15, 1e-15]],
+            bias_V=0.0,
+        ),
+        "Barrier transmission": dict(
+            kind="barrier",
+            path=dict(
+                channel="intraband",
+                carrier="n",
+                profile=[[0, 0.22], [2.0, 0.0]],
+                mass_ratio=0.25,
+            ),
+            energies_eV=np.linspace(0, 0.35, 71).tolist(),
+        ),
+        "Defect conditioning": dict(
+            kind="condition",
+            layer=0,
+            donor=dict(
+                density=1.0e14,
+                offset_ev=0.08,
+                charge="donor",
+                tau_n=1.0e-5,
+                tau_p=1.0e-5,
+            ),
+            acceptor=dict(
+                density=1.0e14,
+                offset_ev=-0.08,
+                charge="acceptor",
+                tau_n=1.0e-5,
+                tau_p=1.0e-5,
+            ),
+            forward=[dict(attempt_s=2.0e8, activation_eV=0.35, electrons=1)],
+            reverse=[dict(attempt_s=1.0e6, activation_eV=0.4)],
+            stages=[
+                dict(seconds=1.0, steps=4, bias_V=0.25, light=1.0),
+                dict(seconds=4.0, steps=4, bias_V=0.0, light=0.0, temperature_K=330.0),
+            ],
+        ),
         "Blackbody illumination": dict(
             kind="optics",
             blackbody=dict(
@@ -83,6 +124,14 @@ def templates():
             wavelengths=list(range(350, 1251, 20)),
         ),
         "Ion scan · demo": dict(kind="transient", demo=True),
+        "Electronic transient": dict(
+            kind="transient",
+            electronic=True,
+            times_s=[0, 1e-8, 2e-8, 5e-8],
+            biases=[0.0, 0.01, 0.02, 0.02],
+            light=1.0,
+            max_step_s=5.0e-9,
+        ),
         "Mesh convergence": dict(
             kind="refine", voltage=0.0, light=1.0, rtol=0.001, levels=4
         ),
@@ -191,13 +240,58 @@ def experiment(project, request):
         summary["excluded_slopes"] = int(np.isnan(n).sum())
     elif kind == "limit":
         table = radiative_limit(
-            spectrum=project.spectrum, temperature=project.temperature, **args
+            spectrum=project.spectrum + project.opposite_spectrum,
+            temperature=project.temperature,
+            **args,
         )
         peak = int(np.argmax(table["PCE_percent"]))
         tables["radiative"] = table
         summary = dict(
             peak_efficiency_percent=table["PCE_percent"][peak],
             gap_eV=table["gap_eV"][peak],
+        )
+    elif kind == "photoionization":
+        from .photoionization import photoionization
+
+        summary, tables = photoionization(project, **args)
+    elif kind == "field_emission":
+        from .tunneling import field_emission
+
+        device, state, details = field_emission(project, **args)
+        v, current = device.terminal(state)
+        tables["nodes"], tables["faces"] = device.profile(state)
+        tables["exchange"] = dict(
+            path=np.arange(len(project.barriers)),
+            field_V_cm=details.pop("field_V_cm"),
+            transmission=details.pop("transmission"),
+        )
+        summary = dict(terminal_V=v, J_A_cm2=current, **details)
+    elif kind == "barrier":
+        from .tunneling import Barrier
+
+        path = Barrier(**args.pop("path"))
+        energies = args.pop("energies_eV")
+        if args or len(energies) < 2:
+            raise ValueError("Specify path and at least two normal energies")
+        vt = Device(project).vt
+        below, above = path.components(vt)
+        summary = dict(
+            sub_barrier=below,
+            over_barrier=above,
+            transmission=below + above,
+            thermal_voltage_V=vt,
+        )
+        tables["transmission"] = dict(
+            energy_eV=energies, probability=[path.transmission(e) for e in energies]
+        )
+    elif kind == "condition":
+        from .metastable import condition
+
+        frozen, history = condition(project, **args)
+        tables["kinetics"] = history
+        summary = dict(
+            final_acceptor_fraction=history["acceptor_fraction"][-1],
+            conditioned_project=frozen.to_dict(),
         )
     elif kind == "optics":
         if args or project.generation_profile or not project.spectrum:
@@ -215,13 +309,28 @@ def experiment(project, request):
             parasitic=b.parasitic.sum(axis=0),
             **{f"layer_{i + 1}": a for i, a in enumerate(b.absorptance)},
         )
-        tables["generation"] = dict(depth_um=d.x * 1e4, generation_cm3_s=b.generation)
+        tables["generation"] = dict(depth_um=d.x * 1e4, generation_cm3_s=d.generation)
         tables["illumination"] = dict(
             wavelength_nm=b.wavelength_nm, photons_cm2_s=b.photon_flux
         )
         summary = dict(
-            incident_W_cm2=b.incident, worst_balance_error=max(abs(b.residual))
+            incident_W_cm2=d.incident, worst_balance_error=max(abs(b.residual))
         )
+        if project.opposite_spectrum:
+            other = trace(d, opposite=True)
+            tables["opposite_balance"] = dict(
+                wavelength_nm=other.wavelength_nm,
+                absorbed=other.absorptance.sum(axis=0),
+                transmitted=other.transmittance,
+                reflected=other.reflectance,
+                filtered=other.filter_loss,
+                parasitic=other.parasitic.sum(axis=0),
+                photons_cm2_s=other.photon_flux,
+                **{f"layer_{i + 1}": a for i, a in enumerate(other.absorptance)},
+            )
+            summary["worst_balance_error"] = max(
+                summary["worst_balance_error"], max(abs(other.residual))
+            )
     elif kind == "sobol":
         from .variance import sobol
 
@@ -308,6 +417,10 @@ def export_experiment(folder, project, request, result):
     folder = Path(folder)
     folder.mkdir(exist_ok=False, parents=True)
     project.save(folder / "project.json")
+    if "conditioned_project" in result["summary"]:
+        Project.from_dict(result["summary"]["conditioned_project"]).save(
+            folder / "conditioned.json"
+        )
     for name, data in (("request", request), ("summary", result["summary"])):
         (folder / (name + ".json")).write_text(
             json.dumps(data, allow_nan=False, indent=2) + "\n", encoding="utf-8"

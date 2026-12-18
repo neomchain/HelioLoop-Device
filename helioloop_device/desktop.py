@@ -654,6 +654,7 @@ class Studio:
                 project = replace(
                     self.project,
                     generation_profile=read_generation(path),
+                    opposite_spectrum=(),
                     profile_incident_power=None,
                 )
             self.project = project
@@ -683,6 +684,7 @@ class Studio:
         self.project = replace(
             self.project,
             spectrum=spectrum,
+            opposite_spectrum=(),
             generation_profile=(),
             profile_incident_power=None,
         )

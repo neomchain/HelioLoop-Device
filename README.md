@@ -1,8 +1,14 @@
-# HelioLoop Device 0.2.0
+# HelioLoop Device 0.3.0
 
 HelioLoop Device is a Python application for solving one-dimensional photovoltaic devices and comparing simulations with measurements. The desktop application, command line, batch protocols and agent API share the same NumPy/SciPy engine. They run offline. No SCAPS installation, HelioLoop campaign checkout, API key or proprietary runtime is required.
 
 **Research preview.** The core has quantitative reference tests. The six SCAPS cases still miss stricter agreement targets and a published tandem peak-efficiency comparison exceeds tolerance. Read the [verification report](docs/Verification.md) before interpreting a prediction. [Feature matrix](docs/SCAPS.md) · [Advanced models and limitations](PARITY.md) · [Performance](docs/Performance.md) · [API compatibility](docs/Agent.md)
+
+## Changes in 0.3.0
+
+The [six controls](docs/Controls.md) meet the 1% peak-current criterion when using the independently measured SCAPS thermal convention. SI constants remain the default. The strict native AC targets remain unresolved. [Independent tandem checks](TANDEM.md) include a bound on what can be inferred from the published subcell curves.
+
+Use the [new protocols](docs/Transport.md) for thin barriers, optical defect excitation, structural conditioning and electronic transients. See [coupled defects](docs/Defects.md), [optics and grading](docs/Grading.md) and [independent checks](docs/CrossReview.md) for scope and evidence.
 
 ## Standalone desktop
 
@@ -31,8 +37,8 @@ source .venv/bin/activate
 From the folder containing the wheel, choose one installation.
 
 ```sh
-python -m pip install helioloop_device-0.2.0-py3-none-any.whl
-python -m pip install "helioloop_device-0.2.0-py3-none-any.whl[desktop]"
+python -m pip install helioloop_device-0.3.0-py3-none-any.whl
+python -m pip install "helioloop_device-0.3.0-py3-none-any.whl[desktop]"
 ```
 
 For development from the source directory, run `python -m pip install -e ".[desktop,test]"`. Launch with `helioloop-device` or `python -m helioloop_device desktop`.

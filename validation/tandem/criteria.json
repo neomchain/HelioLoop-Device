@@ -1,0 +1,24 @@
+{
+  "scope": "New independent checks of nonlinear circuit assembly. Stage 6/7 limits are frozen separately in check.py.",
+  "mixed_diode": {
+    "voltage_intervals": 2048,
+    "series_curve_max_V": 5e-6,
+    "stationarity_max_V": 1e-9,
+    "power_absolute_W_cm2": 2e-7,
+    "power_closure_absolute_W_cm2": 1e-12,
+    "shared_current_absolute_A_cm2": 2e-5
+  },
+  "device": {
+    "voltage_points": 121,
+    "independent_MPP_absolute_W_cm2": 5e-5,
+    "series_current_absolute_A_cm2": 5e-5,
+    "short_circuit_spread_A_cm2": 1e-7
+  },
+  "reconstruction": {
+    "direct_interpolation_max_V": 1e-12,
+    "current_roundoff_mA_cm2": 1e-5,
+    "voltage_roundoff_V": 1e-5,
+    "stage7_current_roundoff_mA_cm2": 0.0005,
+    "stage7_voltage_roundoff_V": 0.0005
+  }
+}

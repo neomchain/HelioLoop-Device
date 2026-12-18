@@ -71,3 +71,29 @@ for n, steps in [(20,31), (40,61), (80,61), (40,121), (80,121)]:
 | Voltage RMSE at 10–90% of Jsc (V) | 0 | 0.015975 | 0.025 | Pass |
 
 Across all 30 supplied currents, the voltage RMSE is 0.138939 V. The worst deviation occurs at 21.4 mA/cm². Direct interpolation gives 0.904712 V and 0.486520 V, summing to 1.391232 V against the archived 0.898 V. At the archived peak sample of 20.3 mA/cm², the same calculation gives 1.584554 V against 1.611 V. This check rules out a current-knot omission by the series routine. The exact interpolation or additional processing behind stage 7 is unresolved. The original parameters, input samples, and limits remain unchanged.
+
+### Diagnosing the efficiency failure
+
+Run `python -m validation.tandem.diagnose` for [the reconstruction](validation/tandem/diagnose.py). The published peak sample, 1.611 V × 20.3 mA/cm², gives 32.7033% at 100 mW/cm². The 0.406191 percentage point discrepancy exceeds the allowed error by **0.156191 percentage points**. The strict expected failure in `tests/test_tandem_reference.py` tracks this same discrepancy.
+
+Three checks localize the problem to reconstructing stage 7 from the supplied stage 6 curves.
+
+1. Direct summation of inversely interpolated subcell voltages agrees with the assembled curve at every archived query to within 1.6 × 10⁻¹³ V. A separate maximization of each linear branch gives 21.287720 and 11.028846 mW/cm². A series circuit with a common current cannot exceed their sum, even at zero contact resistance. Moving each knot up and right by the stage 6 uncertainty allowances gives an optimistic independent-tracking ceiling of **32.316996%**, below the required **32.45%**. This bound relies on piecewise-linear branches. A trial with shape-preserving cubic interpolation (PCHIP) gives 32.337827%.
+2. For any monotone branch interpolating the samples, the actual voltage lies between the voltages of the two samples bracketing the queried current. The sum of the two brackets excludes 13 of the 30 archived voltages with assumed stage 7 rounding of ±0.0005 V and ±0.0005 mA/cm². At 21.4 mA/cm² the allowed sum is [1.37642, 1.41650] V. Even widening the current uncertainty to ±0.05 mA/cm² leaves a lower bound of 1.25638 V against 0.898 V. The stage 6 allowances throughout are ±0.00001 V and ±0.00001 mA/cm² per coordinate.
+3. Monotonicity alone leaves an upper bound of 33.1030% on peak efficiency. Additional shape assumptions matter. A concave inverse voltage lies below adjacent extended secants. When its third derivative is also nonpositive, a quadratic through the bracketing knots and the next higher current bounds it from above by the interpolation remainder formula. An ideal illuminated diode with constant series resistance has both signs. Applying the sign assumptions only up to the first inconsistent sampled divided difference in each branch gives conditional ceilings of 32.4882% and 32.4052% respectively. The code includes rounding allowances and bounds power over each current interval [a,b] by b × max(V(a),0). These last two bounds depend on unobserved behavior between samples.
+
+These data rule out exact reconstruction by monotone current matching through the published points under the stated rounding assumptions. They do not uniquely identify how stage 7 was generated. Reproduction needs the original interpolation procedure and confirmation of which subcell inputs it used. No downstream transport calibration can affect a test with fixed subcell curves.
+
+## Independent nonlinear circuit tests
+
+Run `python -m validation.tandem.independent` or `python -m pytest -q tests/test_tandem_independent.py`. The [criteria](validation/tandem/criteria.json) are separate from the original published comparison. The [numerical report](validation/tandem/results.json) includes both. Voltages use positive delivered current I in the following equations. The two-terminal series and three-terminal common contact resistances are each 0.5 Ω cm². The four-terminal calculation tracks each cell independently.
+
+| Circuit | Exact diode pair | Sampled diode pair | Direct device pair | Sampled device pair |
+|---|---:|---:|---:|---:|
+| 2T | 22.466123 | 22.466120 | 23.846783 | 23.835638 |
+| 3T | 21.851942 | 21.851938 | 23.601551 | 23.598195 |
+| 4T | 22.674997 | 22.674992 | 24.039108 | 24.031112 |
+
+All entries are maximum powers in mW/cm². For the diode pair, each branch obeys V(I) = a ln(1 + (Iph − I)/I₀) − Rₛ I. The direct solver finds stationary power using analytic derivatives. With Dᵢ = Vᵢ + Iᵢ dVᵢ/dIᵢ the 2T equations impose common I and ΣDᵢ = 2RI. The 3T equations impose Dᵢ = 2RΣIᵢ and 4T imposes Dᵢ = 0. Maximum power error on 2,048 voltage intervals was 4.97 nW/cm² against a 200 nW/cm² limit.
+
+The device test reconstructs the filtered spectrum using Beer–Lambert transmission for the example step absorbers. It solves the same circuit equations directly at candidate biases using the differential conductance from the drift–diffusion model. At `points=121` the largest power error was 11.15 µW/cm² and the series MPP current error was 15.87 µA/cm², each below its respective 50 µW/cm² or 50 µA/cm² limit. These tests check electrical assembly and sampling. The direct and sampled device calculations share the semiconductor engine, so their agreement cannot establish experimental accuracy or SCAPS parity.

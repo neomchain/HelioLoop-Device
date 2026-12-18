@@ -1,0 +1,16 @@
+{
+  "description": "Independent 0.3 checks, specified before the first execution. Maximum absolute error unless marked relative.",
+  "dilute_transient_number_over_initial": 0.005,
+  "dilute_centroid_um": 0.001,
+  "screened_number_over_initial": 0.005,
+  "screened_potential_V": 0.00005,
+  "optical_escape_fraction": 2e-11,
+  "optical_cell_loss_over_total_incident": 2e-11,
+  "optical_total_power_relative": 1e-12,
+  "fit_mobility_cm2_V_s": 0.0001,
+  "fit_rmse_A_cm2": 1e-9,
+  "optimum_series_ohm_cm2": 1e-5,
+  "optimum_shunt_S_cm2": 1e-8,
+  "optimum_power_W_cm2": 1e-8,
+  "four_state_AC_row_relative": 1e-9
+}

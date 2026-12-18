@@ -1,0 +1,134 @@
+{
+  "published": {
+    "scope": "Series assembly of stage-6 simulation curves only",
+    "measured": {
+      "Voc_V": 1.7725592489013122,
+      "Jsc_mA_cm2": 21.568834989793103,
+      "FF_percent": 84.46792569558376,
+      "PCE_percent": 32.293809406824124,
+      "V_RMSE_10_90_V": 0.015975216929119407
+    },
+    "absolute_errors": {
+      "Voc_V": 0.00044075109868768614,
+      "Jsc_mA_cm2": 0.0018349897931031478,
+      "FF_percent": 1.0520743044162373,
+      "PCE_percent": 0.4061905931758787,
+      "V_RMSE_10_90_V": 0.015975216929119407
+    },
+    "limits": {
+      "Voc_V": 0.015,
+      "Jsc_mA_cm2": 0.55,
+      "FF_percent": 1.5,
+      "PCE_percent": 0.25,
+      "V_RMSE_10_90_V": 0.025
+    },
+    "pass_by_quantity": {
+      "Voc_V": true,
+      "Jsc_mA_cm2": true,
+      "FF_percent": true,
+      "PCE_percent": false,
+      "V_RMSE_10_90_V": true
+    },
+    "full_curve_points": 30,
+    "full_curve_rmse_V": 0.13893913673973937,
+    "full_curve_max_error_V": 0.49323168288798136,
+    "interpolator_crosscheck_max_V": 1.5894230376289897e-13,
+    "stage7_sampled_peak": {
+      "J_mA_cm2": 20.3,
+      "V": 1.611,
+      "PCE_percent": 32.7033
+    },
+    "stage7_slope_interval_at_peak": [
+      -0.053333333333333253,
+      -0.18738049713193144
+    ],
+    "stage7_monotone_conflicts_at_printed_grid_mA_cm2": [
+      11.0,
+      15.0,
+      17.0,
+      18.0,
+      19.5,
+      20.0,
+      20.823,
+      21.0,
+      21.2,
+      21.4,
+      21.5,
+      21.55,
+      21.567
+    ],
+    "largest_voltage_residual": {
+      "J_mA_cm2": 21.4,
+      "published_V": 0.898,
+      "direct_V": 1.3912316828879816,
+      "monotone_interval_V": [
+        1.37642,
+        1.4165
+      ],
+      "even_allowing_0.05_mA_cm2_min_V": 1.25638
+    },
+    "linear_at_stage7_peak_V": 1.584554055674157,
+    "linear_independent_peaks_mW_cm2": [
+      21.287719999399997,
+      11.028846479000002
+    ],
+    "linear_independent_PCE_ceiling_with_roundoff_percent": 32.3169959508,
+    "shape_preserving_PCHIP_PCE_percent": 32.337827037749385,
+    "required_minimum_PCE_percent": 32.45,
+    "PCE_upper_bounds_percent": {
+      "monotone": 33.102975969999996,
+      "locally_concave": 32.48820726094758,
+      "locally_concave_and_nonpositive_third_derivative": 32.405238840305564
+    }
+  },
+  "controls": {
+    "mixed_diode": {
+      "direct_W_cm2": {
+        "2T": 0.022466123016825032,
+        "3T": 0.021851941582173986,
+        "4T": 0.022674996791791236
+      },
+      "sampled_W_cm2": {
+        "2T": 0.02246611975964281,
+        "3T": 0.021851938434263016,
+        "4T": 0.02267499182185079
+      },
+      "errors": {
+        "series_curve_max_V": 3.391737544156115e-07,
+        "stationarity_max_V": 4.440892098500626e-16,
+        "power_absolute_W_cm2": 4.969940445298526e-09,
+        "power_closure_absolute_W_cm2": 0.0,
+        "shared_current_absolute_A_cm2": 3.4501332306369203e-06
+      },
+      "pass_by_quantity": {
+        "series_curve_max_V": true,
+        "stationarity_max_V": true,
+        "power_absolute_W_cm2": true,
+        "power_closure_absolute_W_cm2": true,
+        "shared_current_absolute_A_cm2": true
+      }
+    },
+    "device": {
+      "direct_W_cm2": {
+        "2T": 0.02384678341613444,
+        "3T": 0.023601551240148337,
+        "4T": 0.024039107594654503
+      },
+      "sampled_W_cm2": {
+        "2T": 0.023835638276844266,
+        "3T": 0.023598195394046607,
+        "4T": 0.024031111901101614
+      },
+      "errors": {
+        "independent_MPP_absolute_W_cm2": 1.1145139290173744e-05,
+        "series_current_absolute_A_cm2": 1.5871846695152125e-05,
+        "short_circuit_spread_A_cm2": 4.649058915617843e-16
+      },
+      "pass_by_quantity": {
+        "independent_MPP_absolute_W_cm2": true,
+        "series_current_absolute_A_cm2": true,
+        "short_circuit_spread_A_cm2": true
+      }
+    }
+  }
+}

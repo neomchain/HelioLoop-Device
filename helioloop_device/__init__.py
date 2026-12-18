@@ -1,5 +1,18 @@
-from .model import Layer, Project, Trap, Profile, InterfaceTrap, MATERIALS, silicon
+from .model import (
+    Layer,
+    Project,
+    Trap,
+    Profile,
+    InterfaceTrap,
+    MATERIALS,
+    silicon,
+    MultiTrap,
+    Transition,
+)
 from .agent import simulate
+from .tunneling import Barrier, field_emission
+from .metastable import condition, Channel
+from .photoionization import photoionization
 from .engine import Device, ConvergenceError
 from .measurements import (
     admittance_scan,
@@ -25,9 +38,16 @@ from .analysis import (
 )
 
 __all__ = [
+    "Barrier",
+    "field_emission",
+    "Channel",
+    "condition",
+    "photoionization",
     "Layer",
     "Project",
     "Trap",
+    "MultiTrap",
+    "Transition",
     "InterfaceTrap",
     "simulate",
     "simulate_transient",

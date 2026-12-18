@@ -61,19 +61,46 @@ def blackbody_spectrum(temperature_K, incident_W_cm2, wavelengths_nm):
     return _pairs(wl, incident_W_cm2 * energy / energy.sum() * wl / HC)
 
 
-def absorption_table(wavelengths_nm, gap_eV, coefficient_cm, exponent=0.5):
-    """Power-law edge in cm^-1. The prefactor multiplies (E/Eg - 1)^exponent."""
+def absorption_table(
+    wavelengths_nm, gap_eV, coefficient_cm, exponent=0.5, *, urbach_eV=0.0
+):
+    """Power-law edge in cm^-1 with an optional tangent exponential tail."""
     if (
-        not np.all(np.isfinite([gap_eV, coefficient_cm, exponent]))
+        not np.all(np.isfinite([gap_eV, coefficient_cm, exponent, urbach_eV]))
         or gap_eV <= 0
         or coefficient_cm < 0
         or exponent <= 0
+        or urbach_eV < 0
     ):
-        raise ValueError("Use positive gap and exponent, nonnegative prefactor")
+        raise ValueError(
+            "Use positive gap and exponent, nonnegative prefactor and tail energy"
+        )
     wl = _grid(wavelengths_nm)
-    return _pairs(
-        wl, coefficient_cm * np.maximum(HC / (Q * wl * gap_eV) - 1, 0) ** exponent
-    )
+    alpha = coefficient_cm * np.maximum(HC / (Q * wl * gap_eV) - 1, 0) ** exponent
+    if urbach_eV:
+        # Match d ln(alpha)/dE = exponent/(E-Eg) = 1/Eu and alpha at the join.
+        excess = HC / (Q * wl) - gap_eV
+        join = exponent * urbach_eV
+        below = excess < join
+        at_join = coefficient_cm * (join / gap_eV) ** exponent
+        alpha[below] = at_join * np.exp((excess[below] - join) / urbach_eV)
+    if not np.isfinite(alpha).all():
+        raise ArithmeticError("Nonfinite absorption coefficient")
+    return _pairs(wl, alpha)
+
+
+def transition_table(wavelengths_nm, transitions):
+    """Sum independent absorption edges given as absorption_table keyword maps."""
+    wl = _grid(wavelengths_nm)
+    alpha = np.zeros_like(wl)
+    terms = tuple(transitions)
+    if not terms:
+        raise ValueError("Supply at least one optical transition")
+    for term in terms:
+        alpha += np.asarray(absorption_table(wl, **term))[:, 1]
+    if not np.isfinite(alpha).all():
+        raise ArithmeticError("Nonfinite total absorption")
+    return _pairs(wl, alpha)
 
 
 def _bins(spectrum):
@@ -234,17 +261,37 @@ def _incoherent(depth, entry, near, far):
     return -np.expm1(-depth) * incoming, reflection, transmission
 
 
-def trace(device, spectrum=None):
+def graded_alpha(grid, widths, wl):
+    """Cell means of piecewise linear alpha(x, wavelength), in physical order."""
+    edges = np.r_[0.0, np.cumsum(widths)]
+    edges /= edges[-1]
+    fractions = np.asarray([x for x, _ in grid])
+    spectra = np.array(
+        [np.interp(wl, *np.asarray(table).T, left=0.0, right=0.0) for _, table in grid]
+    )
+    knots = np.union1d(edges, fractions)
+    ix = np.clip(np.searchsorted(fractions, knots) - 1, 0, len(grid) - 2)
+    t = ((knots - fractions[ix]) / (fractions[ix + 1] - fractions[ix]))[:, None]
+    alpha = spectra[ix] * (1 - t) + spectra[ix + 1] * t
+    area = np.diff(knots)[:, None] * (alpha[:-1] + alpha[1:]) / 2
+    return (
+        np.add.reduceat(area, np.searchsorted(knots, edges[:-1]), axis=0)
+        / np.diff(edges)[:, None]
+    )
+
+
+def trace(device, spectrum=None, *, opposite=False):
     """Coherent thin films or incoherent round trips in electrical layer order.
 
     Returns the optical source even if the DC solver uses a measured generation profile.
     Reflectance and transmittance refer to escape on the source and opposite sides.
     """
     project = device.project
-    wl, photons = _bins(project.spectrum if spectrum is None else spectrum)
+    source = project.opposite_spectrum if opposite else project.spectrum
+    wl, photons = _bins(source if spectrum is None else spectrum)
     width = device.width[1:-1]
     owner = device.owner[1:-1]
-    direction = -1 if project.rear_illumination else 1
+    direction = -1 if project.rear_illumination != opposite else 1
     near, far = (project.front_reflection, project.rear_reflection)[::direction]
     entry = project.front_transmission
     # Cells in traversal order. The reversed pass restores electrical order below.
@@ -295,6 +342,12 @@ def trace(device, spectrum=None):
             depth = np.where(above_gap, base[:, None], 0.0)
             for mask, (wavelengths, alpha) in tables:
                 depth[mask] = np.interp(wl[s], wavelengths, alpha, left=0.0, right=0.0)
+            for mask, layer in zip(masks, project.layers):
+                if layer.absorption_grid:
+                    local = width[traversal][mask][traversal]
+                    depth[mask] = graded_alpha(layer.absorption_grid, local, wl[s])[
+                        traversal
+                    ]
             depth *= width[traversal, None]
             absorbed, budget.reflectance[s], budget.transmittance[s] = _incoherent(
                 depth, entry, near, far

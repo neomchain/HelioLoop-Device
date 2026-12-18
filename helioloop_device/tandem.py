@@ -226,7 +226,10 @@ def simulate_tandem(
         raise ValueError(
             "A nonnegative interconnect resistance applies only to series or shared contacts"
         )
-    if any(p.generation_profile or p.rear_illumination for p in projects):
+    if any(
+        p.generation_profile or p.rear_illumination or p.opposite_spectrum
+        for p in projects
+    ):
         raise ValueError(
             "Tandems require front illumination and spectral optical generation"
         )
