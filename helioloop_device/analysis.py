@@ -2,10 +2,12 @@
 
 from dataclasses import replace
 from pathlib import Path
+
 import numpy as np
 from scipy.optimize import minimize_scalar
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import spsolve
+
 from .engine import Device, Q
 
 
@@ -47,15 +49,15 @@ def metrics(curve, incident):
     candidates = np.r_[knots, np.clip(peaks, knots[:-1], knots[1:])]
     power = -candidates * np.interp(candidates, v, j)
     best = int(np.argmax(power))
-    return dict(
-        Jsc_A_cm2=float(jsc),
-        Voc_V=float(voc),
-        Vmp_V=float(candidates[best]),
-        Jmp_delivered_A_cm2=float(-np.interp(candidates[best], v, j)),
-        Pmp_W_cm2=float(power[best]),
-        FF=float(power[best] / (voc * jsc)),
-        PCE_percent=float(100 * power[best] / incident) if incident > 0 else None,
-    )
+    return {
+        "Jsc_A_cm2": float(jsc),
+        "Voc_V": float(voc),
+        "Vmp_V": float(candidates[best]),
+        "Jmp_delivered_A_cm2": float(-np.interp(candidates[best], v, j)),
+        "Pmp_W_cm2": float(power[best]),
+        "FF": float(power[best] / (voc * jsc)),
+        "PCE_percent": float(100 * power[best] / incident) if incident > 0 else None,
+    }
 
 
 class LinearResponse:

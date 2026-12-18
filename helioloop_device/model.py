@@ -1,8 +1,9 @@
 """Versioned project model. Length cm internally, voltage V, energy eV, time s."""
 
-from dataclasses import asdict, dataclass, field, replace
+import itertools
 import json
 import math
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 
@@ -401,7 +402,7 @@ class Project:
                     raise ValueError(
                         "Mesh fractions must span 0 through 1 with at least two cells"
                     )
-                for a, b in zip(faces, faces[1:]):
+                for a, b in itertools.pairwise(faces):
                     finite(b, "mesh fraction")
                     if b <= a:
                         raise ValueError("Mesh fractions must increase")

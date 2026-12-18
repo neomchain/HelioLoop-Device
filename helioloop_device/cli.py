@@ -11,6 +11,22 @@ def main():
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("desktop")
+    templates = sub.add_parser(
+        "templates", help="Write editable measurement and study protocols"
+    )
+    templates.add_argument("folder", type=Path)
+    ex = sub.add_parser("measure", help="Execute a JSON protocol and export its tables")
+    ex.add_argument("project", type=Path)
+    ex.add_argument("request", type=Path)
+    ex.add_argument("output", type=Path)
+    enq = sub.add_parser(
+        "enqueue", help="Save a project and measurement in a SQLite queue"
+    )
+    enq.add_argument("database", type=Path)
+    enq.add_argument("project", type=Path)
+    enq.add_argument("request", type=Path)
+    for command in ("work", "records"):
+        sub.add_parser(command).add_argument("database", type=Path)
     sub.add_parser("example").add_argument("path", type=Path)
     converter = sub.add_parser(
         "import-def", help="Import a uniform SCAPS electrical stack as a dark project"
@@ -27,6 +43,56 @@ def main():
     run.add_argument("--light", type=float, default=1.0)
     run.add_argument("--profile-bias", type=float, default=0.0)
     args = ap.parse_args()
+    if args.cmd == "templates":
+        from .experiment import templates
+        from .tandem import perovskite_silicon
+        from .transient import example
+
+        args.folder.mkdir(exist_ok=False, parents=True)
+        for name, spec in templates().items():
+            slug = name.lower().replace(" · ", "-").replace(" ", "-").replace("–", "-")
+            (args.folder / (slug + ".json")).write_text(
+                json.dumps(spec, indent=2) + "\n", encoding="utf-8"
+            )
+        for i, cell in enumerate(perovskite_silicon()):
+            cell.save(args.folder / f"cell-{i + 1}.json")
+        p, kwargs = example()
+        p.save(args.folder / "ion-device.json")
+        (args.folder / "ion-protocol.json").write_text(
+            json.dumps(
+                dict(kind="transient", **kwargs), indent=2, default=lambda x: x.tolist()
+            ),
+            encoding="utf-8",
+        )
+        return
+    if args.cmd in ("enqueue", "records", "work", "measure"):
+        from .research import Queue
+        from .experiment import experiment, export_experiment
+
+        if args.cmd in ("enqueue", "measure"):
+            project = Project.load(args.project)
+            spec = json.loads(args.request.read_text(encoding="utf-8-sig"))
+            if args.cmd == "enqueue":
+                print(Queue(args.database).submit(project, spec))
+            else:
+                result = experiment(project, spec)
+                export_experiment(args.output, project, spec, result)
+                print(json.dumps(result["summary"], indent=2))
+        else:
+            if not args.database.exists():
+                ap.error("Unknown queue file")
+            queue = Queue(args.database)
+            if args.cmd == "work":
+                failed = False
+                while job := queue.run_next():
+                    print(*job, flush=True)
+                    failed |= job[1] == "failed"
+                if failed:
+                    raise SystemExit(1)
+            else:
+                for record in queue.records():
+                    print(json.dumps(record, allow_nan=False))
+        return
     if args.cmd == "desktop":
         from .desktop import main as desktop
 

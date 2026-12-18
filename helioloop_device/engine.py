@@ -1,11 +1,13 @@
 """Cell-centred finite volumes, thermal-voltage variables and sparse Newton solves."""
 
-from dataclasses import dataclass, replace
 import warnings
+from dataclasses import dataclass, replace
+
 import numpy as np
-from scipy.constants import elementary_charge as Q, epsilon_0, Boltzmann, h, c
+from scipy.constants import Boltzmann, c, epsilon_0, h
+from scipy.constants import elementary_charge as Q
 from scipy.sparse import coo_matrix, diags
-from scipy.sparse.linalg import spsolve, MatrixRankWarning
+from scipy.sparse.linalg import MatrixRankWarning, spsolve
 
 EPS = epsilon_0 / 100  # F/cm
 HC = h * c * 1e9  # J nm
@@ -537,10 +539,12 @@ class Device:
                 fixed_charge_cm3=self.fixed_charge.copy(),
                 **detail,
             ),
-            dict(
-                x_um=(self.x[1:] + self.x[:-1]) * 5e3,
-                field_V_cm=-self.vt * np.diff(u) / self.dx,
-                Jn_A_cm2=jn,
-                Jp_A_cm2=jp,
-            ),
+            {
+                # The field is the average between adjacent nodes. Currents
+                # live at the common volume face, including both contacts.
+                "x_um": np.cumsum(self.width[:-1]) * 1e4,
+                "field_V_cm": -self.vt * np.diff(u) / self.dx,
+                "Jn_A_cm2": jn,
+                "Jp_A_cm2": jp,
+            },
         )

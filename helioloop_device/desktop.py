@@ -1,10 +1,11 @@
 """Tk desktop front end. Numerical work runs in a single background worker."""
 
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
+from pathlib import Path
 import json
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+from tkinter import ttk, filedialog, messagebox, simpledialog
 import numpy as np
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 from matplotlib.figure import Figure
@@ -24,7 +25,7 @@ from . import (
 from .io import read_layers, read_generation, read_irradiance
 from .scaps_input import read_scaps_electrical
 
-BLUE, GREEN, INK = "#206a9c", "#167958", "#173246"
+BLUE, GREEN, INK = "#195e9b", "#087467", "#14344a"
 MODES = (
     "J–V curve",
     "Energy bands",
@@ -35,6 +36,14 @@ MODES = (
     "EQE",
     "C–V",
     "C–f",
+    "G–V",
+    "G–f",
+    "Spectral responsivity",
+    "Potential",
+    "Recombination channels",
+    "Defect occupation",
+    "Dopants",
+    "Optical absorption",
     "Parameter sweep",
     "Sensitivity",
     "Optimize power",
@@ -67,6 +76,14 @@ UNITS = {
     "right_work_function": "eV, optional",
     "generation_profile": "µm, cm⁻³ s⁻¹",
     "profile_incident_power": "W/cm²",
+    "thermionic": "Sn, Sp in cm/s",
+    "sheet_charge": "e/cm²",
+    "vsat_n": "cm/s",
+    "vsat_p": "cm/s",
+    "reference_temperature": "K, optional",
+    "refractive_index": "nm, n, k",
+    "profiles": "normalized depth",
+    "interface_traps": "cm/s, eV",
 }
 
 
@@ -79,15 +96,23 @@ class Editor(tk.Toplevel):
         body = ttk.Frame(self, padding=14)
         body.pack(fill="both", expand=True)
         entries = {}
+        book = ttk.Notebook(body)
+        book.pack(fill="both", expand=True)
         for j, (key, value) in enumerate(values.items()):
-            col, row = divmod(j, 10)
-            panel = ttk.Frame(body, padding=(4, 2))
+            if j % 14 == 0:
+                tab = ttk.Frame(book, padding=6)
+                book.add(
+                    tab,
+                    text=("Parameters" if not j else f"Additional settings {j // 14}"),
+                )
+            col, row = divmod(j % 14, 7)
+            panel = ttk.Frame(tab, padding=(4, 2))
             panel.grid(row=row, column=col, sticky="ew")
             unit = UNITS.get(key)
             ttk.Label(
                 panel, text=key.replace("_", " ") + (f"  ·  {unit}" if unit else "")
             ).pack(anchor="w")
-            entry = ttk.Entry(panel, width=36)
+            entry = ttk.Entry(panel, width=40)
             entry.insert(
                 0,
                 value
@@ -108,8 +133,12 @@ class Editor(tk.Toplevel):
             except Exception as e:
                 messagebox.showerror("Invalid settings", str(e), parent=self)
 
-        ttk.Button(body, text="Apply", command=submit).grid(
-            row=11, column=0, pady=(12, 0), sticky="w"
+        ttk.Label(
+            body,
+            text="Use JSON for arrays, true or false for switches and null for optional fields.",
+        ).pack(anchor="w", pady=6)
+        ttk.Button(body, text="Apply", command=submit, style="Run.TButton").pack(
+            anchor="e"
         )
         self.bind("<Escape>", lambda _: self.destroy())
 
@@ -134,10 +163,27 @@ def calculate(project, mode, low, high, count, voltage, light, frequency, scan):
                 details += f"     PCE  {m['PCE_percent']:.3f}%"
         except ValueError as exc:
             details = str(exc)
-    elif mode in MODES[1:6]:
+    elif mode in MODES[1:6] or mode in (
+        "Potential",
+        "Recombination channels",
+        "Defect occupation",
+        "Dopants",
+    ):
         s = d.solve(voltage, light)
         nodes, edges = d.profile(s)
         profiles = {
+            "Potential": (nodes, ("potential_V",), "Electrostatic potential (V)"),
+            "Recombination channels": (
+                nodes,
+                ("srh_cm3_s", "radiative_cm3_s", "auger_cm3_s", "interface_cm3_s"),
+                "Rate (cm⁻³ s⁻¹)",
+            ),
+            "Dopants": (nodes, ("donors_cm3", "acceptors_cm3"), "Density (cm⁻³)"),
+            "Defect occupation": (
+                nodes,
+                tuple(k for k in nodes if k.endswith("_occupation")),
+                "Occupied fraction",
+            ),
             "Energy bands": (
                 nodes,
                 ("Ec_eV", "Ev_eV", "Efn_eV", "Efp_eV"),
@@ -153,30 +199,54 @@ def calculate(project, mode, low, high, count, voltage, light, frequency, scan):
             ),
         }
         table, keys, unit = profiles[mode]
+        if not keys:
+            raise ValueError("No bulk defect levels in this project")
         data = {"Position (µm)": table["x_um"], **{key: table[key] for key in keys}}
         return data, unit, f"Internal bias  {s.internal_v:g} V"
-    elif mode == "EQE":
+    elif mode == "Optical absorption":
+        from .optics import trace
+
+        if project.generation_profile or not project.spectrum:
+            raise ValueError("Choose a spectral source before tracing absorption")
+        b = trace(d)
+        return (
+            {
+                "Wavelength (nm)": b.wavelength_nm,
+                **{
+                    f"{i + 1} · {l.name}": b.absorptance[i]
+                    for i, l in enumerate(project.layers)
+                },
+            },
+            "Absorbed fraction",
+            f"Maximum balance error  {max(abs(b.residual)):.3g}",
+        )
+    elif mode in ("EQE", "Spectral responsivity"):
         wavelengths = np.linspace(350, 1250, count)
         data = {
             "Wavelength (nm)": wavelengths,
             "EQE": LinearResponse(d, d.solve(voltage, light)).eqe(wavelengths),
         }
-    elif mode == "C–V":
+        if mode == "Spectral responsivity":
+            from .engine import Q, HC
+
+            data["Responsivity (A/W)"] = data.pop("EQE") * wavelengths * Q / HC
+    elif mode in ("C–V", "G–V"):
         curve, states = sweep(d, bias, light)
-        cap = [
-            LinearResponse(d, s).admittance(frequency).imag / (2 * np.pi * frequency)
-            for s in states
-        ]
-        data = {"Terminal voltage (V)": curve[:, 0], "Capacitance (F/cm²)": cap}
-    elif mode == "C–f":
+        y = np.array([LinearResponse(d, s).admittance(frequency) for s in states])
+        data = {"Terminal voltage (V)": curve[:, 0]}
+        if mode == "C–V":
+            data["Capacitance (F/cm²)"] = y.imag / (2 * np.pi * frequency)
+        else:
+            data["Conductance (S/cm²)"] = y.real
+    elif mode in ("C–f", "G–f"):
         freq = np.geomspace(10, 1e7, count)
         ac = LinearResponse(d, d.solve(voltage, light))
-        data = {
-            "Frequency (Hz)": freq,
-            "Capacitance (F/cm²)": [
-                ac.admittance(f).imag / (2 * np.pi * f) for f in freq
-            ],
-        }
+        y = np.array([ac.admittance(f) for f in freq])
+        data = {"Frequency (Hz)": freq}
+        if mode == "C–f":
+            data["Capacitance (F/cm²)"] = y.imag / (2 * np.pi * freq)
+        else:
+            data["Conductance (S/cm²)"] = y.real
     else:
         layer, key, lo, hi, n = scan
         if mode == "Parameter sweep":
@@ -203,10 +273,30 @@ class Studio:
         self.pool = ThreadPoolExecutor(max_workers=1)
         self.future, self.data = None, None
         root.title("HelioLoop Device Simulator")
-        root.geometry("1160x760")
+        root.geometry(
+            f"{min(root.winfo_screenwidth() - 30, 1210)}x{min(root.winfo_screenheight() - 76, 795)}"
+        )
         theme = ttk.Style(root)
         theme.theme_use("clam")
-        theme.configure(".", font=("TkDefaultFont", 10))
+        theme.configure(
+            ".", font=("TkDefaultFont", 10), background="#f4f7f8", foreground=INK
+        )
+        theme.configure(
+            "TButton", padding=(6, 4), background="#ffffff", bordercolor="#cedbe0"
+        )
+        theme.map("TButton", background=[("active", "#e5f0f4")])
+        theme.configure(
+            "Treeview", background="white", fieldbackground="white", rowheight=22
+        )
+        theme.configure("Treeview.Heading", background="#e1ecef", foreground=INK)
+        theme.map(
+            "Treeview",
+            background=[("selected", BLUE)],
+            foreground=[("selected", "white")],
+        )
+        theme.configure(
+            "Section.TLabel", font=("TkDefaultFont", 11, "bold"), foreground=GREEN
+        )
         theme.configure(
             "Title.TLabel", font=("TkDefaultFont", 17, "bold"), foreground=INK
         )
@@ -218,9 +308,7 @@ class Studio:
         shell.pack(fill="both", expand=True)
         head = ttk.Frame(shell)
         head.pack(fill="x", pady=(0, 12))
-        ttk.Label(
-            head, text="HelioLoop  /  Device Simulator", style="Title.TLabel"
-        ).pack(side="left")
+        ttk.Label(head, text="HelioLoop Device", style="Title.TLabel").pack(side="left")
         for label, cmd in (
             ("Save project", self.save),
             ("Open project", self.open),
@@ -234,10 +322,29 @@ class Studio:
             ("Layer stack CSV", "layers"),
             ("Irradiance spectrum CSV", "spectrum"),
             ("SCAPS generation profile", "generation"),
+            ("SCAPS spectrum (.spe)", "spe"),
+            ("SCAPS absorption (.abs) for selected layer", "abs"),
+            ("Grading (.grd) for selected layer", "grd"),
+            ("Composition and property (.grd) for selected layer", "composition"),
+            ("Material (.json) as a new layer", "material"),
         ):
             menu.add_command(label=title, command=lambda k=kind: self.import_input(k))
         inputs.configure(menu=menu)
         inputs.pack(side="right")
+        source = ttk.Menubutton(head, text="Illumination ▾")
+        choices = tk.Menu(source, tearoff=False)
+        for name in ("AM1.5G", "AM1.5D", "AM0", "650 nm", "Dark"):
+            choices.add_command(label=name, command=lambda n=name: self.illuminate(n))
+        source.configure(menu=choices)
+        source.pack(side="right", padx=3)
+        from .workbench import Workbench
+
+        ttk.Button(
+            head,
+            text="Research workbench",
+            style="Run.TButton",
+            command=lambda: Workbench(self),
+        ).pack(side="right", padx=5)
         panes = ttk.Panedwindow(shell, orient="horizontal")
         panes.pack(fill="both", expand=True)
         left, right = (
@@ -246,16 +353,18 @@ class Studio:
         )
         panes.add(left, weight=0)
         panes.add(right, weight=1)
-        ttk.Label(left, text="Device structure", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(left, text="Device structure", style="Section.TLabel").pack(
+            anchor="w"
+        )
         self.stack = tk.Canvas(
-            left, height=54, background="#f0f4f5", highlightthickness=0
+            left, height=48, background="#f4f7f8", highlightthickness=0
         )
         self.stack.pack(fill="x", pady=8)
         self.layers = ttk.Treeview(
             left,
             columns=("d", "dop"),
             show="tree headings",
-            height=5,
+            height=4,
             selectmode="browse",
         )
         for key, name, w in (
@@ -272,19 +381,27 @@ class Studio:
         for label, cmd in (
             ("Add", self.add),
             ("Edit", self.edit_layer),
-            ("Remove", self.remove),
+            ("Delete", self.remove),
             ("↑", lambda: self.move(-1)),
             ("↓", lambda: self.move(1)),
         ):
-            ttk.Button(tools, text=label, width=6, command=cmd).pack(
-                side="left", padx=1
+            ttk.Button(tools, text=label, width=5, command=cmd).pack(
+                side="left", padx=1, expand=True, fill="x"
+            )
+        extra = ttk.Frame(left)
+        extra.pack(fill="x", pady=(0, 3))
+        for title, fn in (
+            ("Duplicate", lambda: self.copy_layer(False)),
+            ("Split", lambda: self.copy_layer(True)),
+            ("Save material", self.save_material),
+        ):
+            ttk.Button(extra, text=title, command=fn).pack(
+                side="left", expand=True, fill="x"
             )
         ttk.Button(
             left, text="Device, contacts and illumination…", command=self.settings
         ).pack(fill="x", pady=(2, 12))
-        ttk.Label(left, text="Measurement", font=("TkDefaultFont", 12, "bold")).pack(
-            anchor="w"
-        )
+        ttk.Label(left, text="Measurement", style="Section.TLabel").pack(anchor="w")
         self.mode = tk.StringVar(value=MODES[0])
         ttk.Combobox(left, textvariable=self.mode, values=MODES, state="readonly").pack(
             fill="x", pady=5
@@ -299,10 +416,10 @@ class Studio:
                 ("Points", 41),
                 ("Profile bias (V)", 0),
                 ("Illumination scale", 1),
-                ("C–V frequency (Hz)", 1e5),
+                ("AC frequency (Hz)", 1e5),
             )
         ):
-            ttk.Label(form, text=key).grid(row=i, column=0, sticky="w", pady=2)
+            ttk.Label(form, text=key).grid(row=i, column=0, sticky="w", pady=1)
             entry = ttk.Entry(form, width=12)
             entry.insert(0, str(v))
             entry.grid(row=i, column=1, sticky="ew", padx=6)
@@ -327,6 +444,10 @@ class Studio:
         self.run_button.pack(fill="x")
         self.title = tk.StringVar()
         ttk.Label(right, textvariable=self.title, style="Title.TLabel").pack(anchor="w")
+        self.subtitle = tk.StringVar()
+        ttk.Label(right, textvariable=self.subtitle, foreground=GREEN).pack(
+            anchor="w", pady=(2, 8)
+        )
         self.figure = Figure(figsize=(6, 4), dpi=100, layout="constrained")
         self.ax = self.figure.add_subplot()
         self.canvas = FigureCanvasTkAgg(self.figure, master=right)
@@ -345,6 +466,15 @@ class Studio:
 
     def refresh(self):
         self.title.set(self.project.name)
+        p = self.project
+        source = (
+            "Imported G(x)"
+            if p.generation_profile
+            else (f"{len(p.spectrum)} spectral bins" if p.spectrum else "Dark")
+        )
+        self.subtitle.set(
+            f"{sum(l.width_um for l in p.layers):.4g} µm   /   {p.temperature:g} K   /   {source}   /   {p.method.title()} solver"
+        )
         self.layers.delete(*self.layers.get_children())
         self.stack.delete("all")
         colors = ("#196f64", "#367faa", "#826795", "#a16a38")
@@ -355,7 +485,13 @@ class Studio:
                 "end",
                 iid=str(i),
                 text=l.name,
-                values=(f"{l.width_um:g}", f"{l.doping:.2g}"),
+                values=(
+                    f"{l.width_um:g}",
+                    "graded"
+                    if l.doping_end is not None
+                    or any(q.parameter in ("donors", "acceptors") for q in l.profiles)
+                    else f"{l.doping:.2g}",
+                ),
             )
             end = x + 280 / len(self.project.layers)
             self.stack.create_rectangle(
@@ -368,15 +504,34 @@ class Studio:
         self.layers.selection_set("0")
         self.data = None
         self.ax.clear()
-        boundaries = np.r_[0.0, np.cumsum([l.width_um for l in self.project.layers])]
-        conduction = np.array([-l.chi for l in self.project.layers])
-        valence = conduction - [l.eg for l in self.project.layers]
-        self.ax.stairs(
-            conduction, boundaries, color=BLUE, baseline=None, label="Conduction band"
-        )
-        self.ax.stairs(
-            valence, boundaries, color=GREEN, baseline=None, label="Valence band"
-        )
+        offset = 0
+        for i, l in enumerate(self.project.layers):
+            f = np.linspace(0, 1, 151)
+            x = f * l.width_um + offset
+            params = {a.parameter: a for a in l.profiles}
+
+            def value(key):
+                return (
+                    params[key].at(f)
+                    if key in params
+                    else np.full_like(f, getattr(l, key))
+                )
+
+            conduction = -value("chi")
+            valence = conduction - value("eg")
+            self.ax.axvspan(offset, x[-1], color=colors[i % 4], alpha=0.065)
+            self.ax.plot(
+                x,
+                conduction,
+                lw=2.2,
+                color=BLUE,
+                label="Conduction band" if not i else None,
+            )
+            self.ax.plot(
+                x, valence, lw=2.2, color=GREEN, label="Valence band" if not i else None
+            )
+            offset = x[-1]
+        self.ax.set_xlim(0, offset)
         self.ax.set(
             xlabel="Position (µm)",
             ylabel="Energy relative to vacuum (eV)",
@@ -406,19 +561,67 @@ class Studio:
     def import_input(self, kind):
         from dataclasses import replace
 
-        ext = {"generation": "*.gen", "scaps": "*.def"}.get(kind, "*.csv")
+        ext = {
+            "generation": "*.gen",
+            "scaps": "*.def",
+            "spe": "*.spe",
+            "abs": "*.abs",
+            "grd": "*.grd",
+            "composition": "*.grd",
+            "material": "*.json",
+        }.get(kind, "*.csv")
         path = filedialog.askopenfilename(filetypes=[("Input data", ext)])
         if not path:
             return
         try:
-            if kind == "layers":
+            from .interchange import read_spe, read_abs, read_grd
+
+            if kind == "material":
+                self.insert_material(json.loads(Path(path).read_text("utf-8-sig")))
+                return
+            if kind in ("abs", "grd", "composition"):
+                layers = list(self.project.layers)
+                i = self.selected()
+                layer = layers[i]
+                if kind == "abs":
+                    layers[i] = replace(layer, absorption_table=read_abs(path))
+                else:
+                    prop = simpledialog.askstring(
+                        "Property",
+                        "Layer field (e.g. donors, acceptors, chi, eg, mu_n, eps)",
+                        parent=self.root,
+                    )
+                    if not prop:
+                        return
+                    composition = None
+                    if kind == "composition":
+                        composition = filedialog.askopenfilename(
+                            title="Composition versus depth",
+                            filetypes=[("Composition", "*.grd")],
+                        )
+                        if not composition:
+                            return
+                    profile = read_grd(
+                        path, prop, layer.width_um, composition=composition
+                    )
+                    profiles = tuple(
+                        p for p in layer.profiles if p.parameter != prop
+                    ) + (profile,)
+                    options = (
+                        dict(doping=0.0, doping_end=None)
+                        if prop in ("donors", "acceptors")
+                        else {}
+                    )
+                    layers[i] = replace(layer, profiles=profiles, **options)
+                project = replace(self.project, layers=tuple(layers))
+            elif kind == "layers":
                 project = read_layers(path)
             elif kind == "scaps":
                 project = read_scaps_electrical(path)
-            elif kind == "spectrum":
+            elif kind in ("spectrum", "spe"):
                 project = replace(
                     self.project,
-                    spectrum=read_irradiance(path),
+                    spectrum=read_spe(path) if kind == "spe" else read_irradiance(path),
                     generation_profile=(),
                     profile_incident_power=None,
                 )
@@ -443,6 +646,72 @@ class Studio:
         )
         if p:
             self.project.save(p)
+
+    def illuminate(self, name):
+        from .optics import standard_spectrum
+
+        spectrum = (
+            ()
+            if name == "Dark"
+            else (silicon().spectrum if name == "650 nm" else standard_spectrum(name))
+        )
+        self.project = replace(
+            self.project,
+            spectrum=spectrum,
+            generation_profile=(),
+            profile_incident_power=None,
+        )
+        self.refresh()
+        self.msg.set(f"Source set to {name}. Run a measurement to update the results.")
+
+    def save_material(self):
+        path = filedialog.asksaveasfilename(defaultextension=".json")
+        if path:
+            Path(path).write_text(
+                json.dumps(asdict(self.project.layers[self.selected()]), indent=2),
+                encoding="utf-8",
+            )
+
+    def insert_material(self, layer):
+        raw = self.project.to_dict()
+        self.update(
+            dict(
+                raw,
+                layers=[*raw["layers"], layer],
+                mesh_fractions=[],
+                interface_s=[*raw["interface_s"], 0.0] if raw["interface_s"] else [],
+                sheet_charge=[*raw["sheet_charge"], 0.0] if raw["sheet_charge"] else [],
+            )
+        )
+
+    def copy_layer(self, split):
+        try:
+            raw = self.project.to_dict()
+            layers = list(raw["layers"])
+            i = self.selected()
+            first = layers[i]
+            second = dict(first, name=first["name"] + " (2)")
+            if split:
+                if first["profiles"]:
+                    raise ValueError(
+                        "Split graded profiles explicitly to preserve the original coordinates."
+                    )
+                first["width_um"] /= 2
+                second["width_um"] /= 2
+                if first["doping_end"] is not None:
+                    second["doping"] = first["doping_end"] = (
+                        first["doping"] + first["doping_end"]
+                    ) / 2
+            layers.insert(i + 1, second)
+            for key in ("sheet_charge", "interface_s"):
+                if raw[key]:
+                    values = list(raw[key])
+                    values.insert(i, 0.0)
+                    raw[key] = values
+            self.update(dict(raw, layers=layers, mesh_fractions=[]))
+            self.layers.selection_set(str(i + 1))
+        except Exception as exc:
+            messagebox.showerror("Layer stack", str(exc))
 
     def selected(self):
         return int(self.layers.selection()[0])
@@ -474,17 +743,8 @@ class Studio:
         for name, layer in MATERIALS.items():
 
             def select(l=layer):
-                raw = self.project.to_dict()
                 try:
-                    speeds = [*raw["interface_s"], 0.0] if raw["interface_s"] else []
-                    self.update(
-                        dict(
-                            raw,
-                            layers=[*raw["layers"], asdict(l)],
-                            interface_s=speeds,
-                            mesh_fractions=[],
-                        )
-                    )
+                    self.insert_material(asdict(l))
                 except ValueError as exc:
                     messagebox.showerror("Layer stack", str(exc), parent=popup)
                     return
@@ -585,7 +845,7 @@ class Studio:
                 self.ax.legend()
             if mode == "Carriers":
                 self.ax.set_yscale("log")
-            if mode == "C–f":
+            if mode in ("C–f", "G–f"):
                 self.ax.set_xscale("log")
             self.ax.grid(alpha=0.22)
             self.canvas.draw_idle()

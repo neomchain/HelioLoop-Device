@@ -10,7 +10,9 @@ def simulate(project, internal_voltages, illumination_scale=1.0, light_ramp=()):
     initial = None
     for light in light_ramp:
         initial = device.solve(0.0, light, initial)
-    curve, states = sweep(device, internal_voltages, light=illumination_scale, initial=initial)
+    curve, states = sweep(
+        device, internal_voltages, light=illumination_scale, initial=initial
+    )
     result = {
         "terminal_voltage_V": curve[:, 0].tolist(),
         "current_density_A_cm2": curve[:, 1].tolist(),
@@ -24,4 +26,3 @@ def simulate(project, internal_voltages, illumination_scale=1.0, light_ramp=()):
     except ValueError as error:
         result["operating_points_unavailable"] = str(error)
     return result
-

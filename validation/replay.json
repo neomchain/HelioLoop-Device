@@ -1,0 +1,80 @@
+{
+  "criterion": {
+    "max_relative_with_1e-7_floor": 0.0005
+  },
+  "native": {
+    "deck_sha256": "52858461bcea49f9489ee43c42655d5e488530109ffd499322634329d7d7d67f",
+    "exit_code": 6,
+    "tables": {
+      "cv": {
+        "shape": [
+          7,
+          3
+        ],
+        "export_sha256": "87cc8342ebc354827c64fb8b6a6d98b74a71f13d8d2af2761ffb5475ebc5d5a1",
+        "max_relative_with_1e_7_floor": 0.0,
+        "passed": true
+      },
+      "cf": {
+        "shape": [
+          7,
+          3
+        ],
+        "export_sha256": "0545bed3c38f642fedf51d2a1563b97308dae38c7d1e930bb7c4ba6dee8f231a",
+        "max_relative_with_1e_7_floor": 0.0,
+        "passed": true
+      },
+      "iv": {
+        "shape": [
+          40,
+          2
+        ],
+        "export_sha256": "1c53b71d93c2860714ae2bede109ff8361ae0cbf4c41eed531771a6aa09f14ff",
+        "max_relative_with_1e_7_floor": 0.0,
+        "passed": true
+      },
+      "profile": {
+        "shape": [
+          261,
+          12
+        ],
+        "export_sha256": "e859dcbf5950ffdb30650419b00f71ae8ef97645b6bfa4ef098bdf85a4421b89",
+        "max_relative_with_1e_7_floor": 0.0,
+        "passed": true
+      }
+    }
+  },
+  "reflected": {
+    "deck_sha256": "8ce913b41fa11f649f4f8c5c33d43ee29684ebf2fb7e5f25f1ae56212be6a7db",
+    "exit_code": 6,
+    "tables": {
+      "cv": {
+        "shape": [
+          7,
+          3
+        ],
+        "export_sha256": "c6ab1ed742cf65644a157820151aa7f6c8c01ecca5e06a43d0920f689e641ee6",
+        "max_relative_with_1e_7_floor": 0.0,
+        "passed": true
+      },
+      "cf": {
+        "shape": [
+          7,
+          3
+        ],
+        "export_sha256": "216e9bb5cedc20adf1798f4b804247cbfcdcfb6a5c0b4df25fae7f20453b45ef",
+        "max_relative_with_1e_7_floor": 0.0,
+        "passed": true
+      },
+      "qe": {
+        "shape": [
+          19,
+          2
+        ],
+        "export_sha256": "584cb2659ed336e91d6f48b84364d59534ed04a260d3694dc880e78678b0bf4a",
+        "max_relative_with_1e_7_floor": 0.0,
+        "passed": true
+      }
+    }
+  }
+}

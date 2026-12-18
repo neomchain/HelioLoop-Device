@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.npz binary
+*.png binary
+*.pdf binary
+validation/tandem/JV* -text
+validation/sandia/*.csv -text
+helioloop_device/data/astmg173.csv -text
+validation/data/** -text

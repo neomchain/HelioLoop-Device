@@ -1,0 +1,287 @@
+"""Data-only measurement protocols shared by the GUI and CLI."""
+
+from dataclasses import replace
+import json
+from pathlib import Path
+import numpy as np
+from . import (
+    Project,
+    Device,
+    admittance_scan,
+    spectral_response,
+    radiative_limit,
+    simulate_tandem,
+    perovskite_silicon,
+    save_table,
+    standard_spectrum,
+    trace,
+    study,
+    refine,
+    mott_schottky,
+)
+from .optics import blackbody_spectrum, filter_spectrum
+
+
+def templates():
+    """Examples that can be edited before a run. Tandem and ion demos own their inputs."""
+    v = np.linspace(-0.05, 0.62, 25).round(6).tolist()
+    bounds = {"series": [0.0, 2.0], "shunt_conductance": [0.0, 0.001]}
+    return {
+        "Spectral response": dict(
+            kind="eqe", wavelengths_nm=list(range(350, 1251, 10)), bias=0.0, light=0.0
+        ),
+        "Admittance": dict(
+            kind="admittance",
+            biases=[0.0],
+            frequencies=np.logspace(1, 7, 31).tolist(),
+            light=0.0,
+        ),
+        "Mott–Schottky": dict(
+            kind="mott",
+            biases=np.linspace(-0.5, 0.2, 15).round(4).tolist(),
+            frequency=1e5,
+            eps_r=11.7,
+            light=0.0,
+        ),
+        "Optical balance": dict(kind="optics", spectrum="AM1.5G"),
+        "Blackbody illumination": dict(
+            kind="optics",
+            blackbody=dict(
+                temperature_K=5800.0,
+                incident_W_cm2=0.1,
+                wavelengths_nm=list(range(280, 4001, 10)),
+            ),
+            filter=dict(transmission=0.95, minimum_nm=300.0, maximum_nm=1100.0),
+        ),
+        "Radiative limit": dict(
+            kind="limit",
+            gaps_eV=np.arange(0.6, 2.61, 0.02).round(4).tolist(),
+            spectrum="AM1.5G",
+        ),
+        "Tandem · series": dict(
+            kind="tandem",
+            cells="demo",
+            terminals=2,
+            points=61,
+            interconnect=0.0,
+            wavelengths=list(range(350, 1251, 20)),
+        ),
+        "Tandem · independent": dict(
+            kind="tandem",
+            cells="demo",
+            terminals=4,
+            points=61,
+            wavelengths=list(range(350, 1251, 20)),
+        ),
+        "Ion scan · demo": dict(kind="transient", demo=True),
+        "Mesh convergence": dict(
+            kind="refine", voltage=0.0, light=1.0, rtol=0.001, levels=4
+        ),
+        "Parameter grid": dict(kind="scan", biases=v, axes=bounds, mode="grid"),
+        "Monte Carlo": dict(
+            kind="scan", biases=v, axes=bounds, mode="uniform", seed=42, samples=32
+        ),
+        "Global sensitivity": dict(
+            kind="sobol", biases=v, bounds=bounds, seed=42, samples=64
+        ),
+        "Maximum power": dict(kind="optimize", biases=v, bounds=bounds),
+        "Fit a J–V curve": dict(kind="fit", biases=v, bounds=bounds, measured=[]),
+        "Energy yield": dict(
+            kind="yield",
+            biases=v,
+            intervals=[
+                dict(hours=h, light=s, temperature=t)
+                for h, s, t in [
+                    (6, 0.0, 290),
+                    (4, 0.5, 300),
+                    (4, 1.0, 315),
+                    (4, 0.5, 300),
+                    (6, 0.0, 290),
+                ]
+            ],
+        ),
+    }
+
+
+def _table(rows):
+    return {
+        key: [row[key] for row in rows] for key in rows[0] if rows[0][key] is not None
+    }
+
+
+def _curve(points):
+    return dict(terminal_V=np.asarray(points)[:, 0], J_A_cm2=np.asarray(points)[:, 1])
+
+
+def _json(data):
+    return json.loads(json.dumps(data, default=lambda x: x.tolist(), allow_nan=False))
+
+
+def experiment(project, request):
+    """Run one serializable experiment, returning named tables and scalar metadata."""
+    args = dict(request)
+    kind = args.pop("kind")
+    tables, summary = {}, {}
+    if "spectrum" in args or "blackbody" in args or "filter" in args:
+        if (kind == "transient" and args.get("demo")) or (
+            kind == "tandem" and args.get("cells", [])[:1] != ["current"]
+        ):
+            raise ValueError(
+                "Set the light source on the first cell or use an explicit project instead of a demo."
+            )
+        if "spectrum" in args and "blackbody" in args:
+            raise ValueError("Select one light source")
+        source = args.pop("spectrum", project.spectrum)
+        if isinstance(source, str):
+            source = standard_spectrum(source)
+        if "blackbody" in args:
+            source = blackbody_spectrum(**args.pop("blackbody"))
+        if "filter" in args:
+            source = filter_spectrum(source, **args.pop("filter"))
+        if project.generation_profile:
+            raise ValueError("Remove external G(x) before changing the spectrum")
+        project = replace(project, spectrum=tuple(map(tuple, source)))
+    if kind == "eqe":
+        tables["response"] = spectral_response(project, **args)
+    elif kind == "admittance":
+        tables["admittance"] = admittance_scan(project, **args)
+    elif kind == "mott":
+        f = args.pop("frequency")
+        eps = args.pop("eps_r")
+        ac = admittance_scan(project, frequencies=[f], **args)
+        result = mott_schottky(ac["terminal_V"], ac["C_F_cm2"], eps)
+        n = result["apparent_cm3"]
+        result["apparent_cm3"] = [float(x) if np.isfinite(x) else None for x in n]
+        tables["depletion"] = result
+        tables["admittance"] = ac
+        summary["excluded_slopes"] = int(np.isnan(n).sum())
+    elif kind == "limit":
+        table = radiative_limit(
+            spectrum=project.spectrum, temperature=project.temperature, **args
+        )
+        peak = int(np.argmax(table["PCE_percent"]))
+        tables["radiative"] = table
+        summary = dict(
+            peak_efficiency_percent=table["PCE_percent"][peak],
+            gap_eV=table["gap_eV"][peak],
+        )
+    elif kind == "optics":
+        if args or project.generation_profile or not project.spectrum:
+            raise ValueError(
+                "Optical balance requires a spectrum, no external G(x) or extra fields"
+            )
+        d = Device(project)
+        b = trace(d)
+        tables["balance"] = dict(
+            wavelength_nm=b.wavelength_nm,
+            absorbed=b.absorptance.sum(axis=0),
+            transmitted=b.transmittance,
+            reflected=b.reflectance,
+            filtered=b.filter_loss,
+            parasitic=b.parasitic.sum(axis=0),
+            **{f"layer_{i + 1}": a for i, a in enumerate(b.absorptance)},
+        )
+        tables["generation"] = dict(depth_um=d.x * 1e4, generation_cm3_s=b.generation)
+        tables["illumination"] = dict(
+            wavelength_nm=b.wavelength_nm, photons_cm2_s=b.photon_flux
+        )
+        summary = dict(
+            incident_W_cm2=b.incident, worst_balance_error=max(abs(b.residual))
+        )
+    elif kind == "sobol":
+        from .variance import sobol
+
+        tables["sensitivity"] = sobol(project, **args)
+        summary["parameters"] = list(args["bounds"])
+    elif kind == "refine":
+        _, _, rows = refine(project, **args)
+        tables["convergence"] = dict(
+            level=np.arange(1, len(rows) + 1), J_A_cm2=[j for n, j in rows]
+        )
+        if not project.mesh_fractions:
+            tables["convergence"]["cells_per_layer"] = [n for n, j in rows]
+    elif kind == "tandem":
+        cells = args.pop("cells")
+        if cells == "demo":
+            cells = perovskite_silicon()
+        else:
+            cells = [
+                project if item == "current" else Project.from_dict(item)
+                for item in cells
+            ]
+        result = simulate_tandem(cells, **args)
+        summary = {
+            **result.metrics,
+            "subcells": result.submetrics,
+            "incident_W_cm2": result.incident,
+            "max_current_spread_A_cm2": result.max_current_spread_A_cm2,
+        }
+        if result.curve is not None:
+            tables["series"] = _curve(result.curve)
+        for i, curve in enumerate(result.subcells):
+            tables[f"cell_{i + 1}"] = _curve(curve)
+        if result.eqe:
+            tables["eqe"] = dict(
+                wavelength_nm=args["wavelengths"],
+                **{f"cell_{i + 1}": row for i, row in enumerate(result.eqe)},
+            )
+    elif kind == "transient":
+        from .transient import simulate, example
+
+        if args.pop("demo", False):
+            project, defaults = example()
+            args = {**defaults, **args}
+        profiles = []
+        tables["transient"] = simulate(project, **args, snapshots=profiles)
+        summary["steps"] = len(tables["transient"]["time_s"])
+        if profiles:
+            for i, p in enumerate(profiles):
+                tables[f"depth_{i:04d}"] = p
+    else:
+        output = study(project, dict(kind=kind, **args))
+        if kind == "scan":
+            tables["samples"] = _table(
+                [
+                    dict(sample=i + 1, **row["parameters"], **row["metrics"])
+                    for i, row in enumerate(output)
+                ]
+            )
+            for i, row in enumerate(output):
+                tables[f"curve_{i + 1}"] = _curve(row["curve"])
+            powers = tables["samples"]["Pmp_W_cm2"]
+            summary = dict(
+                mean_Pmp_W_cm2=np.mean(powers),
+                std_Pmp_W_cm2=np.std(powers),
+                samples=len(output),
+            )
+        elif kind == "fit":
+            tables["fit"] = {
+                key: output.pop(key)
+                for key in ("terminal_V", "measured_A_cm2", "predicted_A_cm2")
+            }
+            summary = output
+        elif kind == "optimize":
+            tables["optimum"] = _curve(output.pop("curve"))
+            summary = output
+        else:
+            tables["energy"] = _table(output)
+            tables["energy"]["elapsed_h"] = np.cumsum(tables["energy"]["hours"])
+            summary = output[-1]
+    return _json(dict(summary=summary, tables=tables))
+
+
+def export_experiment(folder, project, request, result):
+    folder = Path(folder)
+    folder.mkdir(exist_ok=False, parents=True)
+    project.save(folder / "project.json")
+    for name, data in (("request", request), ("summary", result["summary"])):
+        (folder / (name + ".json")).write_text(
+            json.dumps(data, allow_nan=False, indent=2) + "\n", encoding="utf-8"
+        )
+    for name, table in result["tables"].items():
+        if not name.replace("_", "").isalnum():
+            raise ValueError("Invalid experiment table name")
+        save_table(
+            folder / (name + ".csv"),
+            {k: np.asarray(v, dtype=float) for k, v in table.items()},
+        )

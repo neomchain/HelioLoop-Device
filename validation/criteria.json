@@ -1,0 +1,60 @@
+{
+  "description": "Version 2. Version 1 set before independent rerun using historical regressions. After measuring G in v1, v2 adds regression bounds on reflected G before the next rerun. Strict parity targets unchanged.",
+  "scaps": {
+    "Jsc_A_cm2": 0.00005,
+    "Voc_V": 0.002,
+    "Vmp_V": 0.005,
+    "Jmp_delivered_A_cm2": 0.0002,
+    "Pmp_W_cm2": 0.0001,
+    "FF": 0.002,
+    "PCE_percent": 0.10,
+    "max_generating_current_A_cm2": 0.0015,
+    "rms_current_over_peak": 0.025,
+    "EQE_max_abs_fraction": 0.001,
+    "reflected_Cv_nF_cm2": 0.30,
+    "reflected_Cf_nF_cm2": 0.30,
+    "reflected_Gv_S_cm2": 0.0012,
+    "reflected_Gf_S_cm2": 0.000015,
+    "Ec_rms_eV": 0.001,
+    "Ev_rms_eV": 0.001,
+    "Efn_rms_eV": 0.005,
+    "Efp_rms_eV": 0.005,
+    "n_rms_log10": 0.08,
+    "p_rms_log10": 0.08,
+    "generation_relative_L1": 0.001,
+    "recombination_relative_L1": 0.01,
+    "max_current_spread_A_cm2": 0.00001,
+    "charge_imbalance_C_cm2": 1e-13,
+    "photon_balance_relative": 1e-11,
+    "energy_balance_relative": 1e-11
+  },
+  "scaps_targets": {
+    "max_current_over_peak": 0.01,
+    "native_Cv_nF_cm2": 0.30,
+    "native_Cf_nF_cm2": 0.30,
+    "native_Gv_S_cm2": 0.0001,
+    "native_Gf_S_cm2": 0.0001,
+    "reflected_Gv_S_cm2": 0.0001,
+    "reflected_Gf_S_cm2": 0.0001
+  },
+  "sesame": {
+    "rms_current_A_cm2": 0.0002,
+    "Jsc_A_cm2": 0.00002,
+    "Voc_V": 0.0002,
+    "Pmp_W_cm2": 0.00002,
+    "FF": 0.0005
+  },
+  "mesh": {
+    "Jsc_change_A_cm2": 0.00001,
+    "J04_change_A_cm2": 0.00001,
+    "J078_relative_change": 0.0005
+  },
+  "stress": {
+    "charge_imbalance_C_cm2": 1e-13,
+    "relative_current_spread_with_1A_floor": 1e-7,
+    "carrier_continuity_with_1A_floor": 1e-7
+  },
+  "fresh_native": {
+    "max_relative_with_1e-7_floor": 0.0005
+  }
+}

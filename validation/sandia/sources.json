@@ -1,0 +1,53 @@
+{
+  "collection": "https://data.openei.org/submissions/8378",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "metadata_sha256": "8fe450440d989f9aa469f0fc206c76b13021a93dbb6071ddc3a1967fd083440e",
+  "archive_sha256": "8635883ce49c51d015bdbf315c1408fda39d12d55a671d1ddc8b21284334edd7",
+  "records": [
+    {
+      "metadata_index": 0,
+      "member": "IV/3903_35_1_01242020.csv",
+      "sha256": "43013608d290a1fce04bc4fa863b5f246831772d837b3a349c504a53916680d8",
+      "module_area_cm2": 16222.6,
+      "measured_temperature_C": 25.2,
+      "lab": {
+        "Isc_A": 8.876,
+        "Voc_V": 38.25,
+        "Imp_A": 8.359,
+        "Vmp_V": 30.78,
+        "Pmp_W": 257.3,
+        "FF_pct": 75.8
+      }
+    },
+    {
+      "metadata_index": 1,
+      "member": "IV/3887_35_1_01242020.csv",
+      "sha256": "96924d66b84fc905bfda99aeec09fece8c7b55994aa6c162998cd683fc21518b",
+      "module_area_cm2": 16222.6,
+      "measured_temperature_C": 25.0,
+      "lab": {
+        "Isc_A": 8.836,
+        "Voc_V": 38.2,
+        "Imp_A": 8.331,
+        "Vmp_V": 30.76,
+        "Pmp_W": 256.2,
+        "FF_pct": 75.9
+      }
+    },
+    {
+      "metadata_index": 2,
+      "member": "IV/3887_35_1_02112021.csv",
+      "sha256": "37c0964ea2bed370f32cb98b2f1d36aeae33379d6021e7df405941df7fe9392a",
+      "module_area_cm2": 16222.6,
+      "measured_temperature_C": 25.4,
+      "lab": {
+        "Isc_A": 8.829,
+        "Voc_V": 38.19,
+        "Imp_A": 8.308,
+        "Vmp_V": 30.58,
+        "Pmp_W": 254.1,
+        "FF_pct": 75.3
+      }
+    }
+  ]
+}
