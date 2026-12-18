@@ -1,8 +1,14 @@
-# HelioLoop Device 0.3.0
+# HelioLoop Device 0.4.0
 
 HelioLoop Device is a Python application for solving one-dimensional photovoltaic devices and comparing simulations with measurements. The desktop application, command line, batch protocols and agent API share the same NumPy/SciPy engine. They run offline. No SCAPS installation, HelioLoop campaign checkout, API key or proprietary runtime is required.
 
 **Research preview.** The core has quantitative reference tests. The six SCAPS cases still miss stricter agreement targets and a published tandem peak-efficiency comparison exceeds tolerance. Read the [verification report](docs/Verification.md) before interpreting a prediction. [Feature matrix](docs/SCAPS.md) · [Advanced models and limitations](PARITY.md) · [Performance](docs/Performance.md) · [API compatibility](docs/Agent.md)
+
+## Changes in 0.4.0
+
+The admittance solver resolves electron, hole and displacement currents at both contacts. An [independent AC calculation](docs/Flux.md) covers all 84 control points. [Native experiments](docs/NativeAC.md) reproduce the contact anomaly on uniform films. A physical two-terminal response still misses native targets. The diagnostic drive remains outside the simulator.
+
+New [ionic impedance and relaxation spectroscopy](docs/IonicAC.md) protocols support blocking ions, signed impedance, area normalization and tests of parameter identifiability. [Experimental tandem replays](docs/Experimental.md) expose four additional discrepancies. Consult the [master checklist](MASTER.md) and [checkpoint](docs/Checkpoint.md) for all outstanding work.
 
 ## Changes in 0.3.0
 
@@ -12,7 +18,7 @@ Use the [new protocols](docs/Transport.md) for thin barriers, optical defect exc
 
 ## Standalone desktop
 
-Download the [0.3.0 research preview](https://github.com/neomchain/HelioLoop-Device/releases/tag/v0.3.0) and see [native test results](docs/Release.md) for platform and signing details.
+Download the [0.4.0 research preview](https://github.com/neomchain/HelioLoop-Device/releases/tag/v0.4.0) and see [native test results](docs/Release.md) for platform and signing details.
 
 Extract the entire matching archive. The executable needs its companion files. The desktop uses Tk and Matplotlib and includes the interpreter, numerical libraries and spectrum data. Native packages are unsigned by a commercial publisher and the Mac bundle is not notarized. Check the supplied checksums. Use source installation if local policy prevents running the bundle.
 
@@ -39,8 +45,8 @@ source .venv/bin/activate
 From the folder containing the wheel, choose one installation.
 
 ```sh
-python -m pip install helioloop_device-0.3.0-py3-none-any.whl
-python -m pip install "helioloop_device-0.3.0-py3-none-any.whl[desktop]"
+python -m pip install helioloop_device-0.4.0-py3-none-any.whl
+python -m pip install "helioloop_device-0.4.0-py3-none-any.whl[desktop]"
 ```
 
 For development from the source directory, run `python -m pip install -e ".[desktop,test]"`. Launch with `helioloop-device` or `python -m helioloop_device desktop`.

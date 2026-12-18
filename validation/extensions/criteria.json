@@ -1,0 +1,13 @@
+{
+  "scope": "Prespecified independent checks on synthetic 0.3 model limits only. Each bound applies to the maximum over the corresponding series.",
+  "wkb_multiple_peak_relative": 1e-11,
+  "wkb_maxwell_relative": 1e-9,
+  "paired_arrhenius_rate_relative": 1e-10,
+  "metastable_fraction_absolute": 1e-10,
+  "site_inventory_relative": 1e-13,
+  "optical_spectral_transmission_absolute": 1e-9,
+  "optical_branch_relative": 1e-8,
+  "optical_photon_balance_relative": 1e-9,
+  "optical_local_carrier_balance_relative": 1e-8,
+  "current_spread_A_cm2": 1e-9
+}

@@ -1,0 +1,181 @@
+{
+  "sources_verified": 13,
+  "passed": false,
+  "cases": {
+    "two_terminal": {
+      "device": "WB417n8_Cpapy_CZ",
+      "input": {
+        "top_samples": 53,
+        "top_knots": 18,
+        "bottom_samples": 55,
+        "bottom_knots": 40
+      },
+      "measured": {
+        "Voc_V": 2.48252,
+        "Jsc_mA_cm2": 12.274734784141534,
+        "FF_pp": 79.07315492262046,
+        "PCE_pp": 24.095388900000003
+      },
+      "assembled": {
+        "Voc_V": 2.5063645009625413,
+        "Jsc_mA_cm2": 12.198187995937564,
+        "FF_pp": 78.04932654539878,
+        "PCE_pp": 23.862102844586246
+      },
+      "Voc_signed_residuals": {
+        "top_V": 0.013100965787881114,
+        "bottom_V": 0.01074353517466009
+      },
+      "interior_points": 20,
+      "generating_points": 25,
+      "covered_generating_points": 25,
+      "generating_rmse_V": 0.04828564345138856,
+      "errors": {
+        "Voc_V": 0.023844500962541204,
+        "Jsc_mA_cm2": 0.0765467882039701,
+        "FF_pp": 1.023828377221676,
+        "PCE_pp": 0.2332860554137568,
+        "voltage_rmse_V": 0.018748233308385934
+      },
+      "limits": {
+        "Voc_V": 0.015,
+        "Jsc_mA_cm2": 0.55,
+        "FF_pp": 1.5,
+        "PCE_pp": 0.25,
+        "voltage_rmse_V": 0.025
+      },
+      "failed": [
+        "Voc_V"
+      ]
+    },
+    "three_terminal": {
+      "device": "MS874n4papy_C_CZ",
+      "input": {
+        "top_samples": 45,
+        "top_knots": 13,
+        "bottom_samples": 58,
+        "bottom_knots": 21
+      },
+      "generating_points": 764,
+      "covered_generating_points": 713,
+      "uncovered_JA_mA_cm2": [
+        11.5,
+        12.0,
+        12.5
+      ],
+      "VA_at_JA_11_contact_corrected_span_V": 0.09840002999999997,
+      "worst_VA": {
+        "JA_mA_cm2": 11.0,
+        "JB_mA_cm2": 0.0,
+        "measured_V": -0.95023,
+        "predicted_V": -0.8239372979591842
+      },
+      "measured_PCE_percent": 27.845385314999998,
+      "assembled_PCE_percent": 27.765200664,
+      "assembled_operating_point": {
+        "Pmp_W_cm2": 0.027765200664000005,
+        "top_V": 1.2500984000000002,
+        "bottom_V": 0.8501323599999999,
+        "top_J_A_cm2": -0.0147788,
+        "bottom_J_A_cm2": -0.010928,
+        "common_J_A_cm2": 0.025706800000000002,
+        "contact_loss_W_cm2": 0.00019825186987200002
+      },
+      "sampled_model_peak_mW_cm2": 27.42849053671598,
+      "errors": {
+        "PCE_pp": 0.08018465099999617,
+        "VA_rmse_V": 0.034390200959542844,
+        "VB_rmse_V": 0.01803166935137083
+      },
+      "limits": {
+        "PCE_pp": 0.25,
+        "VA_rmse_V": 0.025,
+        "VB_rmse_V": 0.025
+      },
+      "failed": [
+        "VA_rmse_V"
+      ]
+    },
+    "four_terminal": {
+      "device": "MR281",
+      "measured_STC": [
+        {
+          "Voc_V": 1.0549,
+          "Jsc_mA_cm2": 27.138,
+          "FF_pp": 78.751,
+          "PCE_pp": 22.545
+        },
+        {
+          "Voc_V": 0.67377,
+          "Jsc_mA_cm2": 16.811,
+          "FF_pp": 79.863,
+          "PCE_pp": 9.0459
+        }
+      ],
+      "direct_samples": [
+        {
+          "samples": 131,
+          "Jsc_at_zero_mA_cm2": 27.138,
+          "sampled_Pmp_mW_cm2": 22.549119119999997
+        },
+        {
+          "samples": 101,
+          "Jsc_at_zero_mA_cm2": 12.888,
+          "sampled_Pmp_mW_cm2": 6.840399439999999
+        }
+      ],
+      "from_IV": [
+        {
+          "Voc_V": 1.0549310670913796,
+          "Jsc_mA_cm2": 27.138,
+          "FF_pp": 78.76398131789136,
+          "PCE_pp": 22.549119119999997
+        },
+        {
+          "Voc_V": 0.6651747925845934,
+          "Jsc_mA_cm2": 12.888,
+          "FF_pp": 79.7926806451579,
+          "PCE_pp": 6.840445164354849
+        }
+      ],
+      "reference_sum_PCE_percent": 31.5909,
+      "assembled_PCE_percent": 29.389564284354847,
+      "AM15G_mA_cm2": {
+        "top stacked": {
+          "reported": 28.91,
+          "integrated": 28.906062629012506
+        },
+        "bottom stacked": {
+          "reported": 12.13,
+          "integrated": 12.13152159223346
+        },
+        "top laminated": {
+          "reported": 24.02,
+          "integrated": 24.02445369413892
+        },
+        "bottom laminated": {
+          "reported": 9.34,
+          "integrated": 9.33987107802932
+        }
+      },
+      "errors": {
+        "max_Voc_V": 0.008595207415406536,
+        "max_Jsc_mA_cm2": 3.923,
+        "max_FF_pp": 0.07031935484209839,
+        "PCE_pp": 2.201335715645154,
+        "max_spectral_Jsc_mA_cm2": 0.004453694138920383
+      },
+      "limits": {
+        "max_Voc_V": 0.015,
+        "max_Jsc_mA_cm2": 0.55,
+        "max_FF_pp": 1.5,
+        "PCE_pp": 0.25,
+        "max_spectral_Jsc_mA_cm2": 0.55
+      },
+      "failed": [
+        "max_Jsc_mA_cm2",
+        "PCE_pp"
+      ]
+    }
+  }
+}

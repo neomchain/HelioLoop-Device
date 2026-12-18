@@ -1,0 +1,8 @@
+{
+  "description": "Synthetic passive circuit with two known RC branches. Require exact independent complex Y recovery, explicit detection of degeneracy and negative G preservation. Defined before running.",
+  "complex_conversion_relative": 2e-12,
+  "resistor_conductance_relative": 1e-8,
+  "capacitance_relative": 1e-8,
+  "nonidentifiable_identical_relaxation_times": true,
+  "low_bandwidth_condition_minimum": 1000000.0
+}

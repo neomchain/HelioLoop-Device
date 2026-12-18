@@ -45,6 +45,13 @@ def templates():
             light=0.0,
         ),
         "Optical balance": dict(kind="optics", spectrum="AM1.5G"),
+        "Admittance spectrum": dict(
+            kind="relaxation",
+            bias=0.0,
+            light=0.0,
+            frequencies=np.logspace(2, 7, 31).tolist(),
+            times_s=[1e-7, 1e-6, 1e-5, 1e-4],
+        ),
         "Optical defect excitation": dict(
             kind="photoionization",
             layer=0,
@@ -124,6 +131,15 @@ def templates():
             wavelengths=list(range(350, 1251, 20)),
         ),
         "Ion scan · demo": dict(kind="transient", demo=True),
+        "Ionic impedance": dict(
+            kind="ionic_admittance",
+            bias=0.0,
+            light=0.0,
+            species=[
+                dict(layer=0, charge=1, density_cm3=1.0e14, diffusivity_cm2_s=1.0e-9)
+            ],
+            frequencies=np.logspace(-2, 5, 15).tolist(),
+        ),
         "Electronic transient": dict(
             kind="transient",
             electronic=True,
@@ -228,6 +244,37 @@ def experiment(project, request):
         tables["response"] = spectral_response(project, **args)
     elif kind == "admittance":
         tables["admittance"] = admittance_scan(project, **args)
+    elif kind == "relaxation":
+        from .spectroscopy import impedance_data, relaxation_spectrum
+
+        times = args.pop("times_s")
+        sigma = args.pop("sigma_S_cm2", None)
+        if "measurement" in args:
+            if (
+                len(args) != 1
+                or "spectrum" in request
+                or "filter" in request
+                or "blackbody" in request
+            ):
+                raise ValueError("Use a measurement or a device operating point")
+            data = impedance_data(**args.pop("measurement"))
+        else:
+            data = admittance_scan(project, [args.pop("bias", 0.0)], **args)
+        summary, tables = relaxation_spectrum(
+            data["frequency_Hz"],
+            data["G_S_cm2"],
+            data["B_S_cm2"],
+            times,
+            sigma_S_cm2=sigma,
+        )
+        tables["input"] = data
+    elif kind == "ionic_admittance":
+        from .impedance import ionic_admittance
+
+        tables["impedance"] = ionic_admittance(project, **args)
+        summary["max_terminal_mismatch_S_cm2"] = np.max(
+            tables["impedance"]["terminal_error_S_cm2"]
+        )
     elif kind == "mott":
         f = args.pop("frequency")
         eps = args.pop("eps_r")

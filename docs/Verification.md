@@ -1,5 +1,13 @@
 # Independent numerical audit
 
+## 0.4.0 review
+
+The [physical AC operator](Admittance.md) agrees with a separately assembled [mixed current and density reference](Flux.md) on all 84 small-signal samples. A [new set of black-box experiments](NativeAC.md) reproduces the orientation effect on constant-material films. The original six native AC and reflected comparisons remain mandatory. The diagnostic perturbation and signed impedance measurements are additional evidence. They never change the physical drive or substitute a new reference column in the acceptance run.
+
+The [new experimental tandem measurements](Experimental.md) meet nine of thirteen limits. All four misses and the [original series efficiency miss](../TANDEM.md) are separate strict expected failures. A pass of the regression workflow means the deviations are tracked. None of these tests establishes full SCAPS parity.
+
+New independent tests cover [frequency-dependent ionic transport and spectroscopy](IonicAC.md), [barrier action, metastable populations and optical defects](ExtensionLimits.md), and [spatial diffusion and Richardson flux](Evolution.md). The [master register](../MASTER.md) covers the whole brief. Run `python -m validation.checklist --release` to reject a production release while any mandatory requirement remains open.
+
 ## 0.3.0 comparison
 
 **Full scientific parity is unresolved.** The original [criteria](../validation/criteria.json), exported arrays and device inputs are unchanged. The [temperature and contact probes](Controls.md) separate the thermal statistics from the AC boundary response. The [paired study](../validation/conventions.json) reports all comparisons, including failed checks. The [compatibility audit](../validation/legacy-audit.json) covers the six controls, Sesame, mesh and stress cases. All 14 regression cases passed on the original grids. Six controls still missed strict targets.

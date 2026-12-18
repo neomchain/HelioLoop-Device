@@ -13,6 +13,8 @@ from .agent import simulate
 from .tunneling import Barrier, field_emission
 from .metastable import condition, Channel
 from .photoionization import photoionization
+from .impedance import IonicResponse, ionic_admittance
+from .spectroscopy import impedance_data, relaxation_spectrum
 from .engine import Device, ConvergenceError
 from .measurements import (
     admittance_scan,
@@ -43,6 +45,10 @@ __all__ = [
     "Channel",
     "condition",
     "photoionization",
+    "IonicResponse",
+    "ionic_admittance",
+    "impedance_data",
+    "relaxation_spectrum",
     "Layer",
     "Project",
     "Trap",

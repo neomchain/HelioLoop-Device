@@ -1,0 +1,11 @@
+{
+  "scope": "v0.4 original 40-cell controls. Independent AC formulation with shared DC state. Set before running. No alternative drive can satisfy the official physical acceptance test.",
+  "points_per_case": 14,
+  "complex_admittance_absolute_S_cm2": 1e-8,
+  "complex_admittance_relative": 2e-6,
+  "current_spread_absolute_S_cm2": 1e-9,
+  "current_spread_relative": 1e-8,
+  "contact_reversal_absolute_S_cm2": 1e-8,
+  "contact_reversal_relative": 2e-6,
+  "native_errors": "Use untouched validation/criteria.json scaps_targets and scaps entries, applied separately to each comparison."
+}

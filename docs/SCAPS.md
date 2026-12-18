@@ -15,6 +15,8 @@ Update a status alongside a model or evidence change. To promote an entry to V, 
 
 The 0.3.0 evidence covers [control probes](Controls.md), [transport experiments](Transport.md), [charged defects](Defects.md), [grading](Grading.md) and [independent checks](CrossReview.md). The [advanced matrix](../PARITY.md) records additional research features and omissions.
 
+For 0.4.0, see the [complete master register](../MASTER.md), [independent flux calculation](Flux.md), [uniform-film comparison](NativeAC.md), [AC conservation and convergence](Admittance.md) and [experimental replays](Experimental.md). The validation labels below refer to the stated cases only.
+
 ## 1. Electrical transport
 
 The [original SCAPS model paper](https://doi.org/10.1016/S0040-6090(99)00825-1) describes the coupled electrostatics and carrier balances. [Verschraegen and Burgelman](https://doi.org/10.1016/j.tsf.2006.12.049) distinguish interface barrier tunneling from thermionic transfer. Relevant implementations are [engine.py](../helioloop_device/engine.py) and [model.py](../helioloop_device/model.py).
@@ -109,14 +111,14 @@ The [analysis routines](../helioloop_device/analysis.py), [measurement functions
 | Dark EQE | V | Maximum error below 0.000515 on step absorbers, 19 wavelengths per case. |
 | Bias-light and voltage-biased EQE | P | DC perturbation test at a single bias and wavelength. No broadband calibrated bias scan. |
 | Spectral responsivity | U | Converts differential EQE by qλ/(hc), with the same operating point. |
-| C–V and C–f | P | Reflected controls pass on the original mesh. Native orientation fails. [Contact-drive probes](Controls.md) isolate an inconsistency in the right hole response. |
-| G–V and G–f | P | Reflected controls pass on the original grid with the reference statistics. Fine-mesh G–f misses the regression limit in silicon. Native G–V misses all six strict targets. |
-| Complex admittance | V | Exact homogeneous slab conductance and capacitance at three frequencies. |
-| Admittance spectroscopy | P | Frequency-dependent complex response. Missing calibrated defect-spectrum inversion. |
+| C–V and C–f | P | [All six native mismatches](NativeAC.md) reproduced on a separate flux system. Opposite orientations contradict physical reflection symmetry. Native control accuracy remains open. |
+| G–V and G–f | P | [Signed impedance](Flux.md) exposes a reporting floor. The original C and G columns and limits remain unchanged. Native G–V fails all six. |
+| Complex admittance | V | Homogeneous slab limit, finite surface exchange and [independent mixed-variable checks](Flux.md) for 84 AC points. Native SCAPS discrepancies remain separately listed. |
+| Admittance spectroscopy | P | [Stationary blocking ions, passive RC spectra, conditioning and rank diagnostics](IonicAC.md). No unique inversion for microscopic trap populations. |
 | Mott–Schottky and apparent doping | P | Analytical uniform depletion test. Requires a positive capacitance, suitable slope and specified constant dielectric. No multilayer dielectric inversion. |
 | Shockley–Queisser limit | P | Step absorber, ideal radiative diode, fixed emission geometry. Peak sanity checks only. |
 | Measurement comparison and overlays | P | J–V fit returns observed and predicted data. No universal instrument reader or full multiprotocol comparison. |
-| Series tandem operation | P | [Independent 2T, 3T and 4T checks](../TANDEM.md) passed. The published series efficiency misses by 0.4062 points. Independent tracking of the rounded piecewise-linear subcell curves still falls below the minimum required efficiency. |
+| Series tandem operation | P | [Experimental measurements](Experimental.md) expose Voc, coupling and file pairing limitations. [Independent 2T, 3T and 4T checks](../TANDEM.md) passed. The published series efficiency misses by 0.4062 points. Independent tracking of the rounded piecewise-linear subcell curves still falls below the minimum required efficiency. |
 
 ## 6. Research automation and data interchange
 

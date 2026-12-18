@@ -1,0 +1,15 @@
+{
+  "nlr/LICENSE.txt": "3cc13ddc08a78168dd40e442c25f6061948a710495bb15d79b612c06404c8d22",
+  "nlr/MR281_igor_EQE.csv": "851b5e23426c4f565dc705373aad13d83670ae905be857a2c104384a687afa3e",
+  "nlr/MR281_igor_IV.csv": "616af15bdd69d7fa14eb527346e9b0359cc3702b2dc4e88b3ddde6ec431b440b",
+  "nlr/MR281_igor_STC.csv": "6c0d393ba6f28da2b7164de801cd123ce9b3f1317e2f30181e259bf9fe9b8d3c",
+  "pvcircuit/LICENSE.txt": "002b6da7e06469ba7c6a675de42e1f51d0e799d29e66824dbd4b28c699e490e0",
+  "pvcircuit/MS874n4papy_C_CZ_JA.csv": "940d00751f912603279dcef633620ef5941c286193a3ac5ded03a3716c5afa88",
+  "pvcircuit/MS874n4papy_C_CZ_JB.csv": "9ac4a4bb12d6b408dce60e78b2b905ecf6bcd3e1b0993f63425b72d1e70d9808",
+  "pvcircuit/MS874n4papy_C_CZ_VA.csv": "43c5ad8d215acdca74b98a1594a49309ae737bfbe2293479aff969436e5c51d9",
+  "pvcircuit/MS874n4papy_C_CZ_VB.csv": "d13d21d6b82280a16ab0228defc81265c11dd01e941837408876214c71039932",
+  "pvcircuit/WB417n8_Cpapy_CZ_JA.csv": "4d3a2a4742dd723102b143d7c094cbffe5c6a2d68c39fb5e40eb5a1cc7a9636b",
+  "pvcircuit/WB417n8_Cpapy_CZ_JB.csv": "f81e9f992286622b25efd41982ac85f2b07fbe6cd94b6f6872c1f5298610695e",
+  "pvcircuit/WB417n8_Cpapy_CZ_VA.csv": "f7d44a75f55c1e7a46c4090f62c6f4e945220594de982443f50d2750012cc462",
+  "pvcircuit/WB417n8_Cpapy_CZ_VB.csv": "cb723fb4453d0051e76a5b737eb5fc287f0e28bfdb950d071f3705b32bf8b900"
+}

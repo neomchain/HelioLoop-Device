@@ -1,5 +1,7 @@
 # Solver cost and convergence
 
+The [0.4.0 rerun](../validation/performance04.json) used a Windows x64 host with two logical CPUs and 7,932 MiB physical memory. The three-repeat benchmark passed the existing conservation, mesh and resource checks with peak resident memory 83.69 MiB or less. Other validation jobs ran concurrently, so these wall times are descriptive. There is no speedup claim. The baseline measures the scenarios below and does not bound memory for every supported sweep or mesh.
+
 [Raw samples and environment](../validation/performance.json) · [Benchmark script](../validation/performance.py) · [Independent measurements](Verification.md)
 
 ## Reproduce the run

@@ -1,0 +1,22 @@
+{
+  "description": "Experimental controls, specified before running any HelioLoop replay of these measurements. One sun means 100 mW/cm2. The first five absolute limits follow the unchanged tandem-v1 scales. The 3T power and voltage limits use the identical physical units. Predeployment 4T spectral integration uses the Jsc scale. These are engineering limits, not laboratory uncertainty estimates.",
+  "two_terminal": {
+    "Voc_V": 0.015,
+    "Jsc_mA_cm2": 0.55,
+    "FF_pp": 1.5,
+    "PCE_pp": 0.25,
+    "voltage_rmse_V": 0.025
+  },
+  "three_terminal": {
+    "PCE_pp": 0.25,
+    "VA_rmse_V": 0.025,
+    "VB_rmse_V": 0.025
+  },
+  "four_terminal": {
+    "max_Voc_V": 0.015,
+    "max_Jsc_mA_cm2": 0.55,
+    "max_FF_pp": 1.5,
+    "PCE_pp": 0.25,
+    "max_spectral_Jsc_mA_cm2": 0.55
+  }
+}

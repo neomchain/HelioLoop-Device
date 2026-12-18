@@ -1,0 +1,9 @@
+{
+  "definition": "Prospective criteria for the new slab problems only. Preserve all frozen control criteria separately. Relative errors normalize by the analytical admittance at each frequency.",
+  "intrinsic_complex_relative": 0.0001,
+  "intrinsic_dc_relative": 0.0001,
+  "carrier_exchange_symmetry_relative": 0.0001,
+  "intrinsic_dc_to_low_frequency_relative": 0.0005,
+  "intrinsic_omitted_drive_counterfactual_relative": 0.005,
+  "helioloop_mesh_80_vs_160_relative": 0.0001
+}

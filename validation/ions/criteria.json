@@ -1,0 +1,10 @@
+{
+  "scope": "Blocking-ion frequency response in the neutral, electronically insulating, two-cell film, with separate biased and overlapping-species conservation checks. Set before first execution.",
+  "complex_capacitance_relative": 1e-6,
+  "inventory_relative": 1e-10,
+  "oscillating_inventory_per_V": 1e-9,
+  "terminal_mismatch_S_cm2": 1e-9,
+  "boltzmann_log_spread": 1e-10,
+  "low_frequency_mesh_capacitance_relative": 0.001,
+  "mesh_order_minimum": 1.8
+}

@@ -1,6 +1,8 @@
 # Verification status and advanced features
 
-**Version 0.3.0 is a research preview.** See the [detailed SCAPS-1D feature matrix](docs/SCAPS.md) for electrical transport, defects, optics, material editing, measurement and scripting support. Each entry distinguishes missing capability, partial implementation, unverified implementation and validation for a stated case. The [independent audit](docs/Verification.md) reports both regression bounds and stricter scientific criteria. A passing build does not grant scientific equivalence.
+**Version 0.4.0 is a research preview.** See the [detailed SCAPS-1D feature matrix](docs/SCAPS.md) for electrical transport, defects, optics, material editing, measurement and scripting support. Each entry distinguishes missing capability, partial implementation, unverified implementation and validation for a stated case. The [independent audit](docs/Verification.md) reports both regression bounds and stricter scientific criteria. A passing build does not grant scientific equivalence.
+
+The [master register](MASTER.md) lists every primary requirement and records incomplete work. [Experimental replays](docs/Experimental.md) use measured 2T operating paths, 3T maps and 4T branch data. These tests leave open four discrepancies and full-device prediction.
 
 ## Advanced capabilities
 
@@ -14,7 +16,7 @@ V denotes a quantitative check for the specified case. U denotes implemented but
 | Three or more junctions | P | Arbitrary N series or 2N independent ports. Exact three-source circuit test. Full multi-junction material stacks need validation. |
 | Perovskite/silicon, perovskite/perovskite, perovskite/CIGS | P | Illustrative perovskite/silicon pair. Other material combinations can be composed from separate projects. No calibrated all-perovskite or perovskite/CIGS reference case. |
 | Interconnect and luminescence | P | Lumped ohmic loss and ideal recombination connection. Microscopic tunnel/recombination junctions, interconnect optimization and luminescent coupling remain missing. |
-| Multiple mobile ions, charge and field feedback | P | Conservative blocking ions with Poisson feedback. [Independent transient drift and equilibrium screening](docs/CrossReview.md) in the dilute model. No site saturation or ion creation. |
+| Multiple mobile ions, charge and field feedback | P | Conservative blocking ions with Poisson feedback. [Independent transient drift and equilibrium screening](docs/CrossReview.md) in the dilute model. [Ionic AC limit](docs/IonicAC.md) and equilibrium inventory verified. No site saturation or ion creation. |
 | Hysteresis, scan rate, light and bias history | P | Timed voltage and light waveforms, holds, forward/reverse scans, recovery and ionic depth snapshots. Recombination responds through carrier densities. No direct ion–defect reaction law. |
 | Photocurrent, photovoltage, extraction | P | [Optional electronic storage](docs/Transport.md), displacement and ionic currents. Uniform SRH transient, field-ramp and conservation tests. No self-consistent open-circuit or extraction experiment. |
 | Degradation, metastability and phase segregation | P | [Two-state conditioning](docs/Transport.md) with bias, temperature and light. No degradation or phase segregation model. |
@@ -25,9 +27,9 @@ V denotes a quantitative check for the specified case. U denotes implemented but
 | Thermal statistics, field mobility and high injection | P | Optional reference-temperature scaling, saturation velocities, coupled carrier equations. [A separate SCAPS thermal convention](docs/Controls.md) meets all six 1% current targets. [Equations and tests](PHYSICS.md). |
 | Fermi–Dirac populations, incomplete ionization | M | Uses Boltzmann populations and complete ionization. |
 | Electrothermal and multidimensional transport | M | Isothermal 1D. No spatial heat equation, Joule heating or nonradiative heat balance. |
-| Advanced impedance spectroscopy | P | Complex frequency response with displacement and charged trap modes. Unresolved SCAPS orientation differences and missing ion-dependent AC. |
+| Advanced impedance spectroscopy | P | [Dual terminal AC](docs/Admittance.md) and [stationary blocking-ion response](docs/IonicAC.md), including Debye and circuit checks. Native AC mismatches and calibration of mixed conductors remain open. |
 | Weather, spectral changes and energy yield | P | Arbitrary duration intervals, irradiance, temperature and spectrum, ideal MPP energy integration. [Methods](docs/Methods.md). No built-in weather importer, partial-shading circuit or dynamic tracker. |
-| Bounded fitting and inverse extraction | P | Multivariable terminal J–V fit, observed/predicted overlays and normalized Jacobian singular values. [Independent mobility recovery and power bound](docs/CrossReview.md). No formal identifiability guarantee. |
+| Bounded fitting and inverse extraction | P | Multivariable terminal J–V fit, observed/predicted overlays and normalized Jacobian singular values. [Independent mobility recovery and power bound](docs/CrossReview.md). [Passive spectral decompositions](docs/IonicAC.md) expose numerical rank and weak directions. No global identifiability guarantee. |
 | Local and global sensitivity, Monte Carlo | P | Finite differences, Sobol variance estimates, seeded uniform sampling. [Analytical variance tests](tests/test_sensitivity.py). No Bayesian posterior inference or correlated uncertainty model. |
 | Multi-objective and Bayesian optimization, surrogate models | M | Local bounded single-objective power maximization is implemented. |
 | Literature and external solvers | P | Explicit data provenance, NIST Sesame, tmm, published circuit and authorized SCAPS comparisons. No general live adapters to Solcore, SIMsalabim or Sesame. No automated ingestion of literature. |

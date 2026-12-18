@@ -1,0 +1,68 @@
+{
+  "slab": {
+    "mesh_max_errors_Y_C": {
+      "32": [
+        0.00112186521643704,
+        0.0011218652115166927
+      ],
+      "64": [
+        0.00028085948681345446,
+        0.0002808594855825408
+      ],
+      "128": [
+        7.023949335279058e-05,
+        7.023949309703514e-05
+      ]
+    },
+    "slab_max_complex_relative_128": 7.023949335279058e-05,
+    "slab_max_parallel_C_relative_128": 7.023949309703514e-05,
+    "slab_min_32_to_64_error_ratio": 3.994400293049713,
+    "slab_min_64_to_128_error_ratio": 3.9985978428764613
+  },
+  "controls": {
+    "silicon": {
+      "terminal_balance_limit_ratio": 4.121196704833999e-06,
+      "reflected_physical_limit_ratio": 5.724880987057726e-06,
+      "exchange_limit_ratio": 1.2664861498360052e-08,
+      "voltage_sum_relative": 2.220446049266469e-16
+    },
+    "silicon-dark": {
+      "terminal_balance_limit_ratio": 4.220951192253555e-06,
+      "reflected_physical_limit_ratio": 4.073705610772088e-06,
+      "exchange_limit_ratio": 1.0624227225653297e-08,
+      "voltage_sum_relative": 3.3306690738755115e-16
+    },
+    "silicon-half-flux": {
+      "terminal_balance_limit_ratio": 3.7444226419380098e-06,
+      "reflected_physical_limit_ratio": 5.0406106603556e-06,
+      "exchange_limit_ratio": 1.0681815119415848e-08,
+      "voltage_sum_relative": 3.3306690738754696e-16
+    },
+    "cdte": {
+      "terminal_balance_limit_ratio": 5.825621491604755e-07,
+      "reflected_physical_limit_ratio": 3.815969280196699e-07,
+      "exchange_limit_ratio": 7.3188450031638255e-09,
+      "voltage_sum_relative": 3.330669074144734e-16
+    },
+    "cigs": {
+      "terminal_balance_limit_ratio": 3.2373138110516267e-07,
+      "reflected_physical_limit_ratio": 1.5049970865988857e-07,
+      "exchange_limit_ratio": 6.350972822483609e-09,
+      "voltage_sum_relative": 2.2204461981428184e-16
+    },
+    "perovskite": {
+      "terminal_balance_limit_ratio": 2.942029865669271e-07,
+      "reflected_physical_limit_ratio": 3.916489797713371e-08,
+      "exchange_limit_ratio": 6.6867367900491994e-09,
+      "voltage_sum_relative": 3.3306697797361844e-16
+    }
+  },
+  "dynamic": {
+    "finite_difference_S_cm2": 0.0006485615617649101,
+    "zero_frequency_S_cm2": 0.0006485615756778409,
+    "dynamic_dc_limit_ratio": 0.0021126241826939962,
+    "terminal_balance_limit_ratio": 1.1464144903006041e-05,
+    "circuit_absolute_S_cm2": 1.1102230246251565e-16
+  },
+  "failures": []
+}

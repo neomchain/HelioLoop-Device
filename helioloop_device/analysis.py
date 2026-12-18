@@ -5,9 +5,9 @@ from pathlib import Path
 
 import numpy as np
 from scipy.optimize import minimize_scalar
-from scipy.sparse import coo_matrix, diags
-from scipy.sparse.linalg import spsolve
+from scipy.sparse import coo_matrix
 
+from .ac import TerminalResponse, reference_cut, shifted_solution, solve
 from .engine import Device, Q
 
 
@@ -69,6 +69,7 @@ class LinearResponse:
         self.device, self.state = device, state
         y = state.variables
         self.jac = device.jacobian(y, state.internal_v, device.generation * state.light)
+        self.cut = reference_cut(self.jac)
         n, p, *_ = device.fields(y)
         self.multivalent_modes = [
             center.linearize(n, p, Q * device.width)
@@ -125,20 +126,28 @@ class LinearResponse:
             np.array(
                 [
                     -1.0,
-                    float(device.project.left_contact[0] is None),
-                    float(device.project.left_contact[1] is None),
+                    float(device.exchange.left_contact[0] is None),
+                    float(device.exchange.left_contact[1] is None),
                 ]
             )
             / device.vt
         )
-        self.terminal_gradient = np.zeros(6)
-        for idx in range(-6, 0):
+        self.contact_gradients = np.zeros((2, 2, 6))
+        # The two contact faces have disjoint stencils even at the minimum
+        # two-volume mesh. Differentiate both in each complex perturbation.
+        for idx in range(6):
             perturbed = y.astype(complex)
-            perturbed[idx] += 1e-25j
+            perturbed[[idx, idx - 6]] += 1e-25j
             _, _, jn, jp, _ = device.fields(perturbed)
-            self.terminal_gradient[idx + 6] = -(jn[-1] + jp[-1]).imag / 1e-25
+            self.contact_gradients[:, :, idx] = (
+                -np.array([[jn[0], jp[0]], [jn[-1], jp[-1]]]).imag / 1e-25
+            )
+        self.terminal_gradient = self.contact_gradients[1].sum(axis=0)
 
-    def _response(self, omega, rhs):
+    def matrix(self, omega):
+        """Unscaled complex residual derivative at angular frequency in rad/s."""
+        if not np.isfinite(omega):
+            raise ValueError("Use a finite angular frequency")
         a = self.jac + 1j * omega * self.mass if omega else self.jac
         if omega:
             for rate, values, rr, cc in self.trap_modes:
@@ -147,32 +156,45 @@ class LinearResponse:
                 a = a + coo_matrix((correction, (rr, cc)), shape=a.shape).tocsc()
             for mode in self.multivalent_modes:
                 a = a + mode.correction(omega, a.shape)
-        if rhs is self.drive and self.device.charged_interfaces:
-            # Ground each terminal in its own local gauge. A uniform potential
-            # shift (-1,1,1)/VT leaves densities, occupation and currents
-            # invariant. Only the two rows of blocks across the cut see the
-            # gauge jump. Avoid losing a tiny majority-carrier voltage drop
-            # in the applied bias on either side.
-            cut = 3 * (self.device.charged_interfaces[0].i + 1)
-            lside, rside = slice(cut - 3, cut), slice(cut, cut + 3)
-            shift = np.array([-1.0, 1.0, 1.0]) / self.device.vt
-            rhs = np.zeros(a.shape[0], dtype=a.dtype)
-            rhs[lside] = a[lside, rside] @ shift
-            rhs[rside] = -(a[rside, lside] @ shift)
-        scale = 1 / np.asarray(abs(a).sum(axis=1)).ravel()
-        dy = spsolve(diags(scale) @ a, rhs * scale)
+        return a
+
+    def _response(self, omega, rhs):
+        if rhs is self.drive:
+            return self.terminals(omega / (2 * np.pi)).right
+        dy = solve(self.matrix(omega), rhs)
         current = self.terminal_gradient @ dy[-6:]
         return current + 1j * omega * self.device.flux_factor[-1] * (dy[-3] - dy[-6])
 
     def admittance(self, frequency):
         """Terminal Y in S/cm². C=Im(Y)/(2*pi*f), includes displacement current."""
+        return self.terminals(frequency).admittance
+
+    def terminals(self, frequency) -> TerminalResponse:
+        """Resolve both contact currents and all node-to-node drops per internal volt.
+
+        Frequency is in Hz. Only the result's admittance includes the circuit.
+        """
         if not np.isfinite(frequency) or frequency < 0:
             raise ValueError("Frequency must be finite and nonnegative")
-        internal = (
-            self._response(2 * np.pi * frequency, self.drive)
-            + self.device.project.shunt_conductance
+        d = self.device
+        omega = 2 * np.pi * frequency
+        z = shifted_solution(self.matrix(omega), d.vt, self.cut)
+        du = np.diff(z[:, 0])
+        du[self.cut - 1] += 1.0 / d.vt
+        sides = []
+        for index, face in enumerate((0, len(du) - 1)):
+            delta = z[face : face + 2].ravel()
+            sides.extend(self.contact_gradients[index] @ delta)
+            sides.append(1j * omega * d.flux_factor[face] * du[face])
+        return TerminalResponse(
+            frequency,
+            *sides,
+            d.vt * du,
+            z[:, 0] + z[:, 1],
+            -z[:, 0] - z[:, 2],
+            d.project.shunt_conductance,
+            d.project.series,
         )
-        return internal / (1 + self.device.project.series * internal)
 
     def eqe(self, wavelengths):
         """Differential collected electrons per incident photon at fixed external bias."""

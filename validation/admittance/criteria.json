@@ -1,0 +1,15 @@
+{
+  "description":"Prospective 0.4 tests for physical complex admittance. These independent bounds are additional to validation/criteria.json. They never replace the original SCAPS comparisons.",
+  "slab_max_complex_relative_128": 0.001,
+  "slab_max_parallel_C_relative_128": 0.001,
+  "slab_min_32_to_64_error_ratio": 3.0,
+  "slab_min_64_to_128_error_ratio": 3.0,
+  "terminal_balance_relative": 1e-6,
+  "terminal_balance_absolute_S_cm2": 1e-10,
+  "reflected_physical_relative": 1e-6,
+  "reflected_physical_absolute_S_cm2": 1e-10,
+  "voltage_sum_relative": 1e-10,
+  "circuit_absolute_S_cm2": 1e-10,
+  "dynamic_dc_relative": 1e-5,
+  "dynamic_dc_absolute_S_cm2": 1e-10
+}
