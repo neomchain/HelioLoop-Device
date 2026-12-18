@@ -27,7 +27,9 @@ class Workbench(tk.Toplevel):
         super().__init__(studio.root)
         self.studio = studio
         self.title("HelioLoop Device  /  Research workbench")
-        self.geometry("1120x720")
+        self.geometry(
+            f"{min(1120, self.winfo_screenwidth() - 30)}x{min(720, self.winfo_screenheight() - 72)}"
+        )
         self.specs = templates()
         self.run_data = None
         self.db = None
@@ -218,7 +220,9 @@ class Workbench(tk.Toplevel):
             cells.append(Project.load(p).to_dict())
         if len(cells) >= 2:
             spec["cells"] = cells
-            if spec["terminals"] != 2:
+            if spec["terminals"] == 3 and len(cells) != 2:
+                raise ValueError("Select exactly two cells for a shared contact")
+            if spec["terminals"] not in (2, 3):
                 spec["terminals"] = 2 * len(cells)
             self.write(spec)
         elif cells:
@@ -252,7 +256,14 @@ class Workbench(tk.Toplevel):
 
     def show(self, project, spec, result):
         self.project = project
-        self.heading.set(project.name)
+        if spec.get("demo"):
+            self.heading.set("Perovskite ion scan")
+        elif spec.get("cells") == "demo":
+            self.heading.set("Perovskite / silicon tandem")
+        elif spec.get("kind") == "tandem":
+            self.heading.set(f"Tandem  /  {len(spec['cells'])} cells")
+        else:
+            self.heading.set(project.name)
         self.run_data = (project, spec, result)
         self.tables = result["tables"]
         self.table.configure(values=list(self.tables))

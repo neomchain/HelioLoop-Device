@@ -1,14 +1,14 @@
 """Live, read-only numerical gates against archived third-party outputs."""
 
+import json
 from dataclasses import replace
 from hashlib import sha256
-import json
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from helioloop_device import Device, silicon
+from helioloop_device import Device, Project, silicon
 from validation.audit import LIMITS, check, jobs, limits_for
 
 
@@ -59,6 +59,33 @@ def test_regression(group, name, fn, args):
         # some discrepancies exceed strict targets. No expected-failure skip.
         for key in LIMITS["scaps_targets"]:
             assert np.isfinite(errors[key]) and errors[key] >= 0
+        check_face_profiles(name)
+
+
+def check_face_profiles(name):
+    """Short-circuit profiles in positive x, with a 5% relative RMS limit."""
+    folder = Path(__file__).resolve().parents[1] / "validation/data" / name
+    d = Device(Project.load(folder / "project.json"))
+    _, faces = d.profile(d.solve())
+    with np.load(folder / "native.npz") as reference:
+        profile = reference["profile"]
+        voltage, signed_current = reference["iv"][0]
+    assert voltage == 0
+    # The native profiles use the signed terminal convention for both
+    # components (mA/cm²), opposite to the Python spatial convention.
+    j = signed_current * 1e-3
+    np.testing.assert_allclose(
+        (profile[:, 8] + profile[:, 9]) * 1e-3, j, rtol=0, atol=1e-6
+    )
+    for column, key in enumerate(("field_V_cm", "Jn_A_cm2", "Jp_A_cm2"), start=7):
+        ref = np.interp(faces["x_um"], profile[:, 0], profile[:, column])
+        if column == 7:
+            scale = np.max(abs(profile[:, column]))
+        else:
+            ref *= -1e-3
+            scale = max(abs(j), 1e-6)
+        relative = np.sqrt(np.mean((faces[key] - ref) ** 2)) / scale
+        assert relative < 0.05, (key, relative)
 
 
 def test_gate_rejects_missing_nonfinite_or_invalid_errors():

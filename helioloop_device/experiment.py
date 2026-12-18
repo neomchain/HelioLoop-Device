@@ -27,6 +27,7 @@ def templates():
     v = np.linspace(-0.05, 0.62, 25).round(6).tolist()
     bounds = {"series": [0.0, 2.0], "shunt_conductance": [0.0, 0.001]}
     return {
+        "J–V and profiles": dict(kind="jv", biases=v, light=1.0, profile_bias=0.0),
         "Spectral response": dict(
             kind="eqe", wavelengths_nm=list(range(350, 1251, 10)), bias=0.0, light=0.0
         ),
@@ -64,6 +65,14 @@ def templates():
             terminals=2,
             points=61,
             interconnect=0.0,
+            wavelengths=list(range(350, 1251, 20)),
+        ),
+        "Tandem · shared contact": dict(
+            kind="tandem",
+            cells="demo",
+            terminals=3,
+            points=61,
+            interconnect=0.5,
             wavelengths=list(range(350, 1251, 20)),
         ),
         "Tandem · independent": dict(
@@ -141,7 +150,32 @@ def experiment(project, request):
         if project.generation_profile:
             raise ValueError("Remove external G(x) before changing the spectrum")
         project = replace(project, spectrum=tuple(map(tuple, source)))
-    if kind == "eqe":
+    if kind == "jv":
+        from .analysis import metrics, sweep
+        from .measurements import _vector
+
+        biases = _vector(args.pop("biases"), "biases", size=2)
+        light = args.pop("light", 1.0)
+        bias = args.pop("profile_bias", 0.0)
+        if args:
+            raise ValueError(f"Unknown J–V options: {', '.join(args)}")
+        device = Device(project)
+        curve, states = sweep(device, biases, light)
+        state = device.solve(
+            bias, light, min(states, key=lambda s: abs(s.internal_v - bias))
+        )
+        tables["jv"] = {**_curve(curve), "internal_V": biases}
+        tables["nodes"], tables["faces"] = device.profile(state)
+        summary = dict(
+            incident_W_cm2=device.incident * light,
+            profile_internal_V=bias,
+            max_current_spread_A_cm2=max(np.ptp(device.currents(s)) for s in states),
+        )
+        try:
+            summary["metrics"] = metrics(curve, device.incident * light)
+        except ValueError as error:
+            summary["operating_points_unavailable"] = str(error)
+    elif kind == "eqe":
         tables["response"] = spectral_response(project, **args)
     elif kind == "admittance":
         tables["admittance"] = admittance_scan(project, **args)

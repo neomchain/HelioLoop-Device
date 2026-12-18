@@ -15,7 +15,8 @@ from helioloop_device.engine import HC, Q
 
 
 def cases():
-    for name, mat in MATERIALS.items():
+    for name in ("Silicon", "CdTe", "CIGS", "Perovskite"):
+        mat = MATERIALS[name]
         first = replace(mat, name="Emitter", width_um=0.4, doping=1e17, traps=(Trap(),))
         last = replace(mat, name="Base", width_um=4.0, doping=-1e16, traps=(Trap(),))
         project = Project(

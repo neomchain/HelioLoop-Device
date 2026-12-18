@@ -33,7 +33,7 @@ def test_reject_uncovered_and_nonmonotone():
     with pytest.raises(ValueError, match="increasing"):
         series_curve([c, c[::-1]])
     with pytest.raises(ValueError):
-        simulate_tandem(perovskite_silicon(), terminals=3)
+        simulate_tandem(perovskite_silicon() * 2, terminals=3)
     top, bottom = perovskite_silicon()
     with pytest.raises(ValueError, match="front"):
         simulate_tandem([replace(top, rear_illumination=True), bottom])
@@ -70,3 +70,44 @@ def test_coupled_dd_tandem():
     assert 0 < series.eqe[0][0] < 1 and series.eqe[0][1] == 0
     assert 0 < series.eqe[1][1] < 1 and series.eqe[1][2] == 0
     assert series.eqe[1][0] <= trace(Device(top), [(550.0, 1.0)]).transmittance[0]
+
+
+def test_three_terminal_analytic_loss_and_kirchhoff():
+    from helioloop_device.tandem import shared_contact
+
+    j = np.linspace(-0.04, 0.001, 19)
+    cells = [np.c_[1 + 40 * j, j], np.c_[0.8 + 50 * j, j]]
+    # dP/di=0 gives a coupled 2x2 linear system for two Thevenin sources.
+    i1, i2 = np.linalg.solve([[46, 6], [6, 56]], [0.5, 0.4])
+    point = shared_contact(cells, 6.0)
+    np.testing.assert_allclose(
+        [point["top_J_A_cm2"], point["bottom_J_A_cm2"], point["common_J_A_cm2"]],
+        [-i1, -i2, i1 + i2],
+        atol=1e-14,
+    )
+    assert point["Pmp_W_cm2"] == pytest.approx(0.5 * i1 + 0.4 * i2, abs=1e-14)
+    assert point["contact_loss_W_cm2"] == pytest.approx(6 * (i1 + i2) ** 2, abs=1e-14)
+    # For a large shared loss the lower-voltage output can optimally be open.
+    weak = np.c_[0.01 + 50 * j, j]
+    assert shared_contact([cells[0], weak], 100.0)["bottom_J_A_cm2"] == pytest.approx(
+        0.0, abs=1e-15
+    )
+
+
+def test_three_terminal_dd_limit():
+    cells = perovskite_silicon()
+    ideal = simulate_tandem(cells, terminals=3, points=25)
+    coupled = simulate_tandem(cells, terminals=3, interconnect=1.0, points=25)
+    assert ideal.metrics["Pmp_W_cm2"] == pytest.approx(
+        sum(s["Pmp_W_cm2"] for s in ideal.submetrics), abs=1e-12
+    )
+    m = coupled.metrics
+    assert 0 < m["Pmp_W_cm2"] < ideal.metrics["Pmp_W_cm2"]
+    assert (
+        abs(
+            m["top_V"] * m["top_J_A_cm2"]
+            + m["bottom_V"] * m["bottom_J_A_cm2"]
+            + m["Pmp_W_cm2"]
+        )
+        < 1e-14
+    )

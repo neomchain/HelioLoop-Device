@@ -345,19 +345,48 @@ class Studio:
             style="Run.TButton",
             command=lambda: Workbench(self),
         ).pack(side="right", padx=5)
+        self.msg = tk.StringVar(value="Select a measurement and run the solver.")
+        ttk.Label(shell, textvariable=self.msg, wraplength=1050).pack(
+            side="bottom", anchor="w", pady=(8, 0)
+        )
         panes = ttk.Panedwindow(shell, orient="horizontal")
         panes.pack(fill="both", expand=True)
-        left, right = (
+        rail, right = (
             ttk.Frame(panes, padding=(0, 0, 10, 0)),
             ttk.Frame(panes, padding=(10, 0, 0, 0)),
         )
-        panes.add(left, weight=0)
+        panes.add(rail, weight=0)
         panes.add(right, weight=1)
+        viewport = tk.Canvas(
+            rail, highlightthickness=0, width=320, background="#f4f7f8"
+        )
+        scroll = ttk.Scrollbar(rail, orient="vertical", command=viewport.yview)
+        viewport.configure(yscrollcommand=scroll.set)
+        viewport.pack(side="left", fill="both", expand=True)
+        left = ttk.Frame(viewport)
+        embedded = viewport.create_window((0, 0), window=left, anchor="nw")
+
+        def resize(_):
+            viewport.configure(
+                scrollregion=viewport.bbox("all"), width=max(315, left.winfo_reqwidth())
+            )
+            if left.winfo_reqheight() > viewport.winfo_height():
+                scroll.pack(side="right", fill="y")
+            else:
+                scroll.pack_forget()
+                viewport.yview_moveto(0)
+
+        def size_rail(e):
+            viewport.itemconfigure(embedded, width=e.width)
+            resize(e)
+
+        left.bind("<Configure>", resize)
+        viewport.bind("<Configure>", size_rail)
         ttk.Label(left, text="Device structure", style="Section.TLabel").pack(
             anchor="w"
         )
         self.stack = tk.Canvas(
-            left, height=48, background="#f4f7f8", highlightthickness=0
+            left, width=290, height=48, background="#f4f7f8", highlightthickness=0
         )
         self.stack.pack(fill="x", pady=8)
         self.layers = ttk.Treeview(
@@ -457,10 +486,6 @@ class Studio:
         self.toolbar = NavigationToolbar2Tk(self.canvas, controls, pack_toolbar=False)
         self.toolbar.pack(side="left")
         ttk.Button(controls, text="Export CSV", command=self.export).pack(side="right")
-        self.msg = tk.StringVar(value="Select a measurement and run the solver.")
-        ttk.Label(shell, textvariable=self.msg, wraplength=1050).pack(
-            anchor="w", pady=(8, 0)
-        )
         self.refresh()
         root.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -756,15 +781,16 @@ class Studio:
         raw = self.project.to_dict()
         if len(raw["layers"]) > 1:
             i = self.selected()
-            speeds = list(raw["interface_s"])
-            if speeds:
-                speeds.pop(min(i, len(speeds) - 1))
+            for key in ("interface_s", "interface_traps", "sheet_charge", "thermionic"):
+                vals = list(raw[key])
+                if vals:
+                    vals.pop(min(i, len(vals) - 1))
+                    raw[key] = vals
             try:
                 self.update(
                     dict(
                         raw,
                         layers=[l for j, l in enumerate(raw["layers"]) if j != i],
-                        interface_s=speeds,
                         mesh_fractions=[],
                     )
                 )
@@ -778,8 +804,15 @@ class Studio:
         j = i + direction
         if 0 <= j < len(layers):
             layers[i], layers[j] = layers[j], layers[i]
+            if raw["mesh_fractions"]:
+                faces = list(raw["mesh_fractions"])
+                faces[i], faces[j] = faces[j], faces[i]
+                raw["mesh_fractions"] = faces
             self.update(dict(raw, layers=layers))
             self.layers.selection_set(str(j))
+            self.msg.set(
+                "Layer order updated. Confirm interface settings and illumination direction."
+            )
 
     def set_scan(self, settings):
         if settings["maximum"] <= settings["minimum"] or settings["samples"] < 2:

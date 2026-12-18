@@ -502,6 +502,35 @@ def silicon():
 # Editable illustrative input values; no fitted outputs or device certifications.
 MATERIALS = {
     "Silicon": Layer("Silicon", 1.0, 0.0),
+    # Extracted from the independently checked Sesame tutorial stack.
+    "CdS · Sesame": Layer(
+        "CdS",
+        0.025,
+        1e17,
+        eg=2.4,
+        chi=4.0,
+        eps=10.0,
+        nc=2.2e18,
+        nv=1.8e19,
+        mu_n=100.0,
+        mu_p=25.0,
+        alpha=2.3e4,
+        traps=(Trap(1e-8, 1e-13),),
+    ),
+    "CdTe · Sesame": Layer(
+        "CdTe",
+        4.0,
+        -1e15,
+        eg=1.5,
+        chi=3.9,
+        eps=9.4,
+        nc=8e17,
+        nv=1.8e19,
+        mu_n=320.0,
+        mu_p=40.0,
+        alpha=2.3e4,
+        traps=(Trap(5e-9, 5e-9),),
+    ),
     "CdTe": Layer(
         "CdTe",
         2.0,

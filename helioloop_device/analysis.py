@@ -198,6 +198,12 @@ def with_parameter(project, layer, parameter, value):
     layers = list(project.layers)
     if parameter in {p.parameter for p in layers[layer].profiles}:
         raise ValueError("A spatial profile overrides this parameter")
+    if parameter == "alpha" and (
+        layers[layer].absorption_table
+        or layers[layer].refractive_index
+        or project.generation_profile
+    ):
+        raise ValueError("Tabulated optics or imported generation overrides alpha")
     layers[layer] = replace(layers[layer], **{parameter: float(value)})
     return replace(project, layers=tuple(layers))
 

@@ -77,6 +77,61 @@ def series_curve(curves, interconnect=0.0):
     return result
 
 
+def shared_contact(curves, resistance):
+    """Two equal-area, like-polarity outputs with a resistive common terminal.
+
+    Optimize both load currents on the measured generating branches. Each pair
+    of piecewise-linear segments defines one concave quadratic. Evaluate its
+    stationary point and the constrained optimum on each of the four edges.
+    """
+    if len(curves) != 2 or not isfinite(resistance) or resistance < 0:
+        raise ValueError("Use two branches and a nonnegative common contact resistance")
+
+    def segments(curve):
+        c = np.asarray(curve, float)
+        _check_curve(c)
+        v, j = c.T
+        if not (v[0] <= 0 and j[-1] >= 0 and np.interp(0.0, v, j) < 0):
+            raise ValueError("Branch must cover short circuit through open circuit")
+        isc = -np.interp(0.0, v, j)
+        i = np.unique(np.r_[0.0, -j[(j < 0) & (v > 0)], isc])
+        voltage = np.interp(-i, j, v)
+        r = -np.diff(voltage) / np.diff(i)
+        return i[:-1], i[1:], voltage[:-1] + r * i[:-1], r
+
+    y0, y1, b, s = segments(curves[1])
+    R = resistance
+    best = (-np.inf,)
+    for x0, x1, a, r in zip(*segments(curves[0])):
+        determinant = r * s + R * (r + s)
+        x = ((s + R) * a - R * b) / (2 * determinant)
+        y = ((r + R) * b - R * a) / (2 * determinant)
+        candidates = [(np.clip(x, x0, x1), np.clip(y, y0, y1))]
+        for i in (x0, x1):
+            candidates.append(
+                (np.full_like(y, i), np.clip((b / 2 - R * i) / (s + R), y0, y1))
+            )
+        for j in (y0, y1):
+            candidates.append((np.clip((a / 2 - R * j) / (r + R), x0, x1), j))
+        for i, j in candidates:
+            drop = R * (i + j)
+            v1, v2 = a - r * i - drop, b - s * j - drop
+            power = i * v1 + j * v2
+            k = int(np.argmax(power))
+            if power[k] > best[0]:
+                best = (power[k], i[k], j[k], v1[k], v2[k])
+    power, i, j, v1, v2 = map(float, best)
+    return dict(
+        Pmp_W_cm2=power,
+        top_V=v1,
+        bottom_V=v2,
+        top_J_A_cm2=-i,
+        bottom_J_A_cm2=-j,
+        common_J_A_cm2=i + j,
+        contact_loss_W_cm2=R * (i + j) ** 2,
+    )
+
+
 class _Branch:
     """Maintain forward and reverse continuation independently for a subcell."""
 
@@ -148,22 +203,28 @@ def simulate_tandem(
 ):
     """Split the first project's light sequentially and solve every subcell.
 
-    Set terminals to 2 for series, or twice the number of cells for independent
-    tracking. Interconnect is total extra area resistance (ohm cm²). EQE is per
+    Use 2 for series, 3 for two like-polarity cells with a shared return,
+    or twice the cell count for independent tracking. Interconnect is series
+    or shared contact area resistance (ohm cm²). EQE is per
     photon at the top of the stack at each subcell's illuminated short circuit.
     """
     projects = tuple(projects)
-    if len(projects) < 2 or terminals not in (2, 2 * len(projects)):
-        raise ValueError("Use 2 terminals or two independent terminals per subcell")
+    if len(projects) < 2 or (
+        terminals not in (2, 2 * len(projects))
+        and not (terminals == 3 and len(projects) == 2)
+    ):
+        raise ValueError(
+            "Use 2 terminals, 3 for a pair, or two per independent subcell"
+        )
     if not isinstance(points, int) or points < 5:
         raise ValueError("Use at least five bias samples per volt of band gap")
     if (
         not isfinite(interconnect)
         or interconnect < 0
-        or (terminals != 2 and interconnect)
+        or (terminals not in (2, 3) and interconnect)
     ):
         raise ValueError(
-            "A nonnegative interconnect resistance applies only to series cells"
+            "A nonnegative interconnect resistance applies only to series or shared contacts"
         )
     if any(p.generation_profile or p.rear_illumination for p in projects):
         raise ValueError(
@@ -197,6 +258,9 @@ def simulate_tandem(
         if terminals == 2
         else {"Pmp_W_cm2": total, "PCE_percent": 100 * total / incident}
     )
+    if terminals == 3:
+        summary = shared_contact(subcells, interconnect)
+        summary["PCE_percent"] = 100 * summary["Pmp_W_cm2"] / incident
     summary["Jsc_spread_A_cm2"] = float(np.ptp([m["Jsc_A_cm2"] for m in submetrics]))
     if summary["Pmp_W_cm2"] > total + 1e-10:
         raise ArithmeticError("Series power exceeded the sum of independent maxima")
