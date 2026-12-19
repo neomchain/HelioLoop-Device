@@ -1,0 +1,46 @@
+{
+  "cycles": 6,
+  "cases": [
+    {
+      "case": "mixed",
+      "frequency_Hz": 0.32,
+      "Y_S_cm2": {
+        "AC": [
+          4.4314291927758614e-08,
+          2.3462001609923248e-08
+        ],
+        "coarse": [
+          4.697114985594596e-08,
+          2.3000288493929608e-08
+        ],
+        "fine": [
+          4.5646514248946486e-08,
+          2.3289620280603854e-08
+        ],
+        "extrapolated": [
+          4.432187864194701e-08,
+          2.35789520672781e-08
+        ],
+        "half_amplitude_coarse": [
+          4.697114852990758e-08,
+          2.300028940105083e-08
+        ]
+      },
+      "errors": {
+        "fine_Y_relative": 0.026790476614265753,
+        "extrapolated_Y_relative": 0.0023372868260521065,
+        "extrapolated_phase_deg": 0.11390797184258393,
+        "extrapolated_state_relative": 0.00280006366902569,
+        "coarse_to_fine_error_ratio": 2.0074598426362638,
+        "preconditioned_centroid_error_um": 5.855149698419382e-12,
+        "amplitude_Y_relative": 3.071935548049482e-08,
+        "last_cycles_Y_relative": 2.232039815651849e-08,
+        "amplitude_state_relative": 8.260912507457013e-08,
+        "last_cycles_state_relative": 5.267551064189771e-07,
+        "face_spread_over_signal": 5.337912789858725e-13,
+        "inventory_relative": 6.661338147750939e-16
+      }
+    }
+  ],
+  "failures": []
+}

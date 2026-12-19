@@ -1,0 +1,7 @@
+{
+  "protocol": "Prospective independent CZ inverse map experiment. Predict the held-out current-source voltage sweeps solely from the separate voltage-source current maps. Use finite adjacent vertices, split each complete grid quadrilateral along the same low-low to high-high diagonal, no extrapolation, mark folded solutions ambiguous. Use a second diagonal only for sensitivity. No voltage or current offset calibration.",
+  "WB417_series": {"Voc_V": 0.015,"generating_coverage_min": 1.0,"voltage_rmse_V":0.025,"interior_voltage_rmse_V":0.025,"PCE_pp":0.25},
+  "MS874_shared":{"generating_coverage_min":1.0,"VA_rmse_V":0.025,"VB_rmse_V":0.025,"PCE_pp":0.25},
+  "affine_inverse_V":1e-10,
+  "affine_power_W_cm2":1e-12
+}

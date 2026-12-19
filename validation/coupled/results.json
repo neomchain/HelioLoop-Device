@@ -1,0 +1,208 @@
+{
+  "passed": false,
+  "primary": {
+    "WB417n8_Cpapy_CZ": {
+      "samples": 25,
+      "covered": 25,
+      "ambiguous_mA_cm2": [],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 24.0953889,
+      "model_sampled_peak_mW_cm2": 24.01371581515604,
+      "model_continuous_peak_mW_cm2": 24.063047951251203,
+      "metrics": {
+        "generating_coverage_min": 1.0,
+        "Voc_V": 0.004231287545665374,
+        "voltage_rmse_V": 0.02015161080429253,
+        "interior_voltage_rmse_V": 0.005266531561211246,
+        "PCE_pp": 0.03234094874879645
+      },
+      "failures": []
+    },
+    "MS874n4papy_C_CZ": {
+      "samples": 764,
+      "covered": 761,
+      "ambiguous_mA_cm2": [
+        [
+          11.5,
+          12.0
+        ],
+        [
+          12.0,
+          8.0
+        ],
+        [
+          12.5,
+          4.0
+        ]
+      ],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 27.845385314999998,
+      "model_sampled_peak_mW_cm2": 27.65491144802141,
+      "model_continuous_peak_mW_cm2": 27.887500000000003,
+      "metrics": {
+        "generating_coverage_min": 0.9960732984293194,
+        "VA_rmse_V": 0.004861374431610561,
+        "VB_rmse_V": 0.0040270031377429094,
+        "PCE_pp": 0.042114685000004926
+      },
+      "failures": [
+        "generating_coverage_min"
+      ]
+    }
+  },
+  "sensitivity": {
+    "WB417n8_Cpapy_CZ_other_1": {
+      "samples": 25,
+      "covered": 25,
+      "ambiguous_mA_cm2": [],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 24.0953889,
+      "model_sampled_peak_mW_cm2": 24.011478838115007,
+      "model_continuous_peak_mW_cm2": 24.063047951251203,
+      "metrics": {
+        "generating_coverage_min": 1.0,
+        "Voc_V": 0.009308101458213702,
+        "voltage_rmse_V": 0.024800297033794313,
+        "interior_voltage_rmse_V": 0.01087148080936822,
+        "PCE_pp": 0.03234094874879645
+      },
+      "failures": []
+    },
+    "WB417n8_Cpapy_CZ_main_2": {
+      "samples": 25,
+      "covered": 25,
+      "ambiguous_mA_cm2": [],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 24.0953889,
+      "model_sampled_peak_mW_cm2": 23.84309168948435,
+      "model_continuous_peak_mW_cm2": 23.896521180327866,
+      "metrics": {
+        "generating_coverage_min": 1.0,
+        "Voc_V": 0.015984885826708206,
+        "voltage_rmse_V": 0.026196159990599207,
+        "interior_voltage_rmse_V": 0.01779467823077413,
+        "PCE_pp": 0.19886771967213335
+      },
+      "failures": [
+        "Voc_V",
+        "voltage_rmse_V"
+      ]
+    },
+    "WB417n8_Cpapy_CZ_other_2": {
+      "samples": 25,
+      "covered": 25,
+      "ambiguous_mA_cm2": [],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 24.0953889,
+      "model_sampled_peak_mW_cm2": 23.847321136652297,
+      "model_continuous_peak_mW_cm2": 23.862680034384034,
+      "metrics": {
+        "generating_coverage_min": 1.0,
+        "Voc_V": 0.04537617209340783,
+        "voltage_rmse_V": 0.03549778402618149,
+        "interior_voltage_rmse_V": 0.028048801421466235,
+        "PCE_pp": 0.23270886561596527
+      },
+      "failures": [
+        "Voc_V",
+        "voltage_rmse_V",
+        "interior_voltage_rmse_V"
+      ]
+    },
+    "MS874n4papy_C_CZ_other_1": {
+      "samples": 764,
+      "covered": 761,
+      "ambiguous_mA_cm2": [
+        [
+          11.5,
+          12.0
+        ],
+        [
+          12.0,
+          8.0
+        ],
+        [
+          12.5,
+          4.0
+        ]
+      ],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 27.845385314999998,
+      "model_sampled_peak_mW_cm2": 27.64352707819835,
+      "model_continuous_peak_mW_cm2": 27.887500000000003,
+      "metrics": {
+        "generating_coverage_min": 0.9960732984293194,
+        "VA_rmse_V": 0.006809297150009019,
+        "VB_rmse_V": 0.005804287159303134,
+        "PCE_pp": 0.042114685000004926
+      },
+      "failures": [
+        "generating_coverage_min"
+      ]
+    },
+    "MS874n4papy_C_CZ_main_2": {
+      "samples": 764,
+      "covered": 761,
+      "ambiguous_mA_cm2": [
+        [
+          11.5,
+          12.0
+        ],
+        [
+          12.0,
+          8.0
+        ],
+        [
+          12.5,
+          4.0
+        ]
+      ],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 27.845385314999998,
+      "model_sampled_peak_mW_cm2": 27.139104235171416,
+      "model_continuous_peak_mW_cm2": 27.21312,
+      "metrics": {
+        "generating_coverage_min": 0.9960732984293194,
+        "VA_rmse_V": 0.016090167667085185,
+        "VB_rmse_V": 0.014684936879391158,
+        "PCE_pp": 0.6322653149999979
+      },
+      "failures": [
+        "generating_coverage_min",
+        "PCE_pp"
+      ]
+    },
+    "MS874n4papy_C_CZ_other_2": {
+      "samples": 764,
+      "covered": 761,
+      "ambiguous_mA_cm2": [
+        [
+          11.5,
+          12.0
+        ],
+        [
+          12.0,
+          8.0
+        ],
+        [
+          12.5,
+          4.0
+        ]
+      ],
+      "outside_mA_cm2": [],
+      "measured_grid_peak_mW_cm2": 27.845385314999998,
+      "model_sampled_peak_mW_cm2": 27.13370621408364,
+      "model_continuous_peak_mW_cm2": 27.21312,
+      "metrics": {
+        "generating_coverage_min": 0.9960732984293194,
+        "VA_rmse_V": 0.021736317851470698,
+        "VB_rmse_V": 0.019509471567125874,
+        "PCE_pp": 0.6322653149999979
+      },
+      "failures": [
+        "generating_coverage_min",
+        "PCE_pp"
+      ]
+    }
+  }
+}

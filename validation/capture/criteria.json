@@ -1,0 +1,18 @@
+{
+  "description": "Fixed synthetic checks for energy-dependent capture and spatially graded traps. Each upper bound applies to the maximum absolute error unless specified. No parameter fitting.",
+  "occupation_absolute": 1e-7,
+  "charge_per_site": 1e-7,
+  "pair_rate_relative": 2e-7,
+  "AC_block_row_relative": 2e-6,
+  "equilibrium_pair_cm3_s": 1e-8,
+  "spatial_charge_per_site": 2e-11,
+  "spatial_rate_relative_to_peak": 2e-11,
+  "inventory_relative": 2e-11,
+  "gauss_C_cm2": 1e-14,
+  "continuity_A_cm2": 1e-8,
+  "current_spread_A_cm2": 1e-8,
+  "AC_terminal_relative": 1e-6,
+  "DC_derivative_relative": 2e-5,
+  "mesh_change_relative": 0.005,
+  "mesh_change_ratio": 0.65
+}

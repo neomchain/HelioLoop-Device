@@ -1,0 +1,52 @@
+{
+  "source_rar_sha256": "e753ba33be044ddcf50e660acceee7fff65b41661080094a46d7c1e2a98eb2e0",
+  "Perovskite Top subcell.def": {
+    "layers": [
+      "Si-c (n) emisor",
+      "Si-c (p)",
+      "Si-c BSF (p+)"
+    ],
+    "thickness_um": [
+      0.5,
+      200.0,
+      10.0
+    ],
+    "active_Rs_ohm_cm2": 0.15
+  },
+  "JV_Top_subcell.txt": {
+    "points": 33,
+    "grid_max_error_uV": 4.62
+  },
+  "Silicon Bottom subcell.def": {
+    "layers": [
+      "Si-c (n) emisor",
+      "Si-c (p)",
+      "Si-c BSF (p+)"
+    ],
+    "thickness_um": [
+      0.5,
+      200.0,
+      10.0
+    ],
+    "active_Rs_ohm_cm2": 0.1
+  },
+  "JV_Bottom_subcell.txt": {
+    "points": 26,
+    "grid_max_error_uV": 5.095
+  },
+  "JV_Top_and_ bottom_subcell.xlsx": {
+    "numeric_cells": 182,
+    "identical_binary64_to_csv": true,
+    "formula_count": 0
+  },
+  "Matched current density.csv": {
+    "top_250_nm_mA_cm2": 21.56786,
+    "bottom_130_um_mA_cm2": 21.56896
+  },
+  "PV_tandem_curve.txt": {
+    "points": 30,
+    "same_voltages": true,
+    "max_abs_difference_from_IV_mW_cm2": 1e-06,
+    "peak_mW_cm2": 32.7033
+  }
+}

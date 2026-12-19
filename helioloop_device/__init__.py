@@ -13,6 +13,7 @@ from .agent import simulate
 from .tunneling import Barrier, field_emission
 from .metastable import condition, Channel
 from .photoionization import photoionization
+from .ports import PortMap, PortInverse
 from .impedance import IonicResponse, ionic_admittance
 from .spectroscopy import impedance_data, relaxation_spectrum
 from .engine import Device, ConvergenceError
@@ -45,6 +46,8 @@ __all__ = [
     "Channel",
     "condition",
     "photoionization",
+    "PortMap",
+    "PortInverse",
     "IonicResponse",
     "ionic_admittance",
     "impedance_data",

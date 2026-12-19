@@ -1,0 +1,14 @@
+{
+  "description": "Maximum absolute or explicitly normalized errors for a shared subgap beam, spatially graded impurity densities and local band edges. Defined before either fixture was evaluated. No fitting.",
+  "analytic_transmission_fraction": 2e-12,
+  "disabled_excitation_cm3_s": 0.0,
+  "transmission_fraction": 2e-9,
+  "excitation_relative_to_peak": 2e-8,
+  "photon_budget_relative_to_incident": 2e-9,
+  "occupation_absolute": 2e-9,
+  "charge_per_nominal_site": 2e-9,
+  "two_carrier_rate_relative_to_peak": 2e-7,
+  "continuity_A_cm2": 1e-10,
+  "terminal_A_cm2": 1e-10,
+  "order_independence_A_cm2": 1e-10
+}

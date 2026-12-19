@@ -23,6 +23,7 @@ from . import (
     save_table,
 )
 from .io import read_layers, read_generation, read_irradiance
+from .model import split_density_profile
 from .scaps_input import read_scaps_electrical
 
 BLUE, GREEN, INK = "#195e9b", "#087467", "#14344a"
@@ -725,6 +726,14 @@ class Studio:
                     )
                 first["width_um"] /= 2
                 second["width_um"] /= 2
+                for field in ("traps", "multivalent"):
+                    halves = [[], []]
+                    for t in first[field]:
+                        for dest, profile in zip(
+                            halves, split_density_profile(t["density_profile"])
+                        ):
+                            dest.append(dict(t, density_profile=profile))
+                    first[field], second[field] = halves
                 if first["doping_end"] is not None:
                     second["doping"] = first["doping_end"] = (
                         first["doping"] + first["doping_end"]

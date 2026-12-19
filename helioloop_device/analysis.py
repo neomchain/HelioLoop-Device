@@ -102,7 +102,7 @@ class LinearResponse:
             )
             # A local density multiplier scales both capture and charge,
             # preserving the relaxation rate of each independent site.
-            slopes *= device.trap_scale[sites, None]
+            slopes *= device.site_scale(trap, sites)[:, None]
             values = (
                 (Q * device.width[sites, None, None])
                 * slopes[:, :, None]

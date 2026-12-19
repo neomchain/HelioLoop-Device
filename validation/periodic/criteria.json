@@ -1,0 +1,36 @@
+{
+  "protocol": {
+    "bias_V": 0.012,
+    "cycles": 4,
+    "coarse_steps": 24,
+    "fine_steps": 48,
+    "amplitude_V": 0.0002,
+    "smaller_amplitude_V": 0.0001,
+    "mixed_Hz": [0.08, 0.32],
+    "electronic_Hz": [1000000.0],
+    "hold_steps": 12,
+    "hold_step_s": 5.0,
+    "switch_s": 0.01
+  },
+  "maximum": {
+    "fine_Y_relative": 0.09,
+    "extrapolated_Y_relative": 0.015,
+    "extrapolated_phase_deg": 0.9,
+    "extrapolated_state_relative": 0.02,
+    "coarse_to_fine_error_ratio": 2.6,
+    "amplitude_Y_relative": 0.0001,
+    "amplitude_state_relative": 0.0001,
+    "last_cycles_Y_relative": 0.0001,
+    "last_cycles_state_relative": 0.0001,
+    "inventory_relative": 1e-10,
+    "face_spread_over_signal": 1e-6,
+    "preconditioned_centroid_error_um": 1e-7,
+    "history_final_Y_relative": 0.0001
+  },
+  "minimum": {
+    "coarse_to_fine_error_ratio": 1.55,
+    "mixed_capacitance_contrast_relative": 0.05,
+    "history_initial_centroid_difference_um": 0.01,
+    "history_first_Y_relative": 0.1
+  }
+}

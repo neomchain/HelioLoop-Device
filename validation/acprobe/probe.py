@@ -60,7 +60,7 @@ def make_deck(project,template,work,bias):
     return prefix+"\nback contact\n"+contact(left,work[0])+"\nlayer\n"+layers+"\nfront contact\n"+contact(right,work[1])
 
 
-def external(root,exe,template):
+def external(root,exe,template,fixtures=jobs):
     root.mkdir()
     for f in exe.parent.iterdir():
         if f.is_file() and (f==exe or f.suffix.lower() in (".uir",".dll",".txt")):
@@ -70,7 +70,7 @@ def external(root,exe,template):
     (root/"results").mkdir()
     body="// SCAPS script\nset quitscript.quitSCAPS\nset script_display_mode.fully_suppressed\n"
     hashes={}
-    for label,p,phi,bias in jobs():
+    for label,p,phi,bias in fixtures():
         d=root/"def"/(label+".def")
         d.write_text(make_deck(p,template,phi,bias),encoding="latin1")
         hashes[label]=sha256(d.read_bytes()).hexdigest()
@@ -121,9 +121,9 @@ def rows(folder,label,key,header,marker,count):
     return np.array(data)
 
 
-def parse(root):
+def parse(root,fixtures=jobs):
     folder=root/"results"
-    for label,p,work,bias in jobs():
+    for label,p,work,bias in fixtures():
         ac=folder/(label+".ac")
         txt=ac.read_text("latin1")
         if f"{label}.def" not in txt or float(re.search(r"Calculation at actual bias voltage\s+(\S+)",txt)[1])!=0 or float(re.search(r"Calculation at actual frequency\s+(\S+)",txt)[1])!=GRID[-1]:
@@ -140,19 +140,21 @@ def parse(root):
         yield label,result
 
 
-def compare(root,rea,samples):
+def compare(root,rea,samples,pairs=None):
     for key,values in samples.items():
         path=root/key
         path.mkdir()
         np.savetxt(path/"cf.tsv",values["cf"],delimiter="\t",fmt="%.8e")
-    for a,b in (("fast","reversebias"),("pfilm","nfilm"),("flat","bothfixed"),("flat","flatmirror")):
+    if pairs is None:
+        pairs=(("fast","reversebias"),("pfilm","nfilm"),("flat","bothfixed"),("flat","flatmirror"))
+    for a,b in pairs:
         args={k:dict(kind="path",path=str(root/name)) for k,name in (("left",a),("right",b))}
         data=json.loads(subprocess.check_output(["node",str(rea),"compare-artifacts",json.dumps(args),"--json"],timeout=120))
         info=data["normalized_result"]
         yield f"{a}_vs_{b}",dict(provider=data["provider"],status=info["status"],summary=info["summary"],evidence_id=data["evidence_id"])
 
 
-def main():
+def main(fixtures=jobs,pairs=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe",type=Path,required=True)
     parser.add_argument("--template",type=Path,required=True)
@@ -161,15 +163,15 @@ def main():
     args=parser.parse_args()
     with TemporaryDirectory(prefix="hl_acprobe_") as tmp:
         root=Path(tmp)
-        info=external(root/"native",args.exe.resolve(),args.template.resolve())
-        samples=dict(parse(root/"native"))
+        info=external(root/"native",args.exe.resolve(),args.template.resolve(),fixtures)
+        samples=dict(parse(root/"native",fixtures))
         report=dict(sha256={k:sha256(path.read_bytes()).hexdigest() for k,path in (("exe",args.exe),("template",args.template))},
            cf_columns=["Hz","nF/cm2","S/cm2","Zre_ohm_cm2","Zim_ohm_cm2"],
            iv_columns=["V","mA/cm2"],
            ac_endpoint_columns=["index","um","Jn_re","Jn_im","Jp_re","Jp_im","Jd_re","Jd_im","J_re","J_im","psi_re","psi_im","Fn_re","Fn_im","Fp_re","Fp_im"],
            run=info,samples=samples)
         if args.rea:
-            report["rea"]=dict(compare(root,args.rea.resolve(),samples))
+            report["rea"]=dict(compare(root,args.rea.resolve(),samples,pairs))
         args.output.write_text(json.dumps(report,allow_nan=False,indent=2)+"\n",encoding="utf-8")
 
 

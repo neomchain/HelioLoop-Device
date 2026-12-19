@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "case": "mixed",
+      "frequency_Hz": 0.08,
+      "Y_S_cm2": {
+        "AC": [
+          4.143619063191044e-08,
+          7.173265091924506e-09
+        ],
+        "coarse": [
+          4.2271025807315764e-08,
+          6.932321596250185e-09
+        ],
+        "fine": [
+          4.1859516620965594e-08,
+          7.067991622111062e-09
+        ],
+        "extrapolated": [
+          4.1448007434615425e-08,
+          7.203661647971939e-09
+        ],
+        "half_amplitude_coarse": [
+          4.227102120090462e-08,
+          6.932322662331798e-09
+        ]
+      },
+      "errors": {
+        "fine_Y_relative": 0.010373207986121312,
+        "extrapolated_Y_relative": 0.0007755229866129238,
+        "extrapolated_phase_deg": 0.038046201812480966,
+        "extrapolated_state_relative": 0.0019997188444005414,
+        "coarse_to_fine_error_ratio": 1.9919089428136967,
+        "preconditioned_centroid_error_um": 5.855149698419382e-12,
+        "history_initial_centroid_difference_um": 0.06592712404074286,
+        "history_first_Y_relative": 1.7041852570512614,
+        "history_final_Y_relative": 1.4698572597971225e-14,
+        "amplitude_Y_relative": 1.103791141660612e-07,
+        "last_cycles_Y_relative": 6.167883011279149e-10,
+        "amplitude_state_relative": 3.4888668634493166e-07,
+        "last_cycles_state_relative": 6.2945948969166936e-09,
+        "face_spread_over_signal": 3.4758981433335187e-12,
+        "inventory_relative": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "mixed",
+      "frequency_Hz": 0.32,
+      "Y_S_cm2": {
+        "AC": [
+          4.4314291927758614e-08,
+          2.3462001609923248e-08
+        ],
+        "coarse": [
+          4.697112146286888e-08,
+          2.3000278497102418e-08
+        ],
+        "fine": [
+          4.564649256842599e-08,
+          2.328961060896279e-08
+        ],
+        "extrapolated": [
+          4.43218636739831e-08,
+          2.3578942720823162e-08
+        ],
+        "half_amplitude_coarse": [
+          4.6971120134330945e-08,
+          2.300027940312771e-08
+        ]
+      },
+      "errors": {
+        "fine_Y_relative": 0.026790072559699056,
+        "extrapolated_Y_relative": 0.002337081510681439,
+        "extrapolated_phase_deg": 0.11390657778336832,
+        "extrapolated_state_relative": 0.0028074808574057885,
+        "coarse_to_fine_error_ratio": 2.0074705692865877,
+        "preconditioned_centroid_error_um": 5.855149698419382e-12,
+        "amplitude_Y_relative": 3.074701962267156e-08,
+        "last_cycles_Y_relative": 1.3715050510842492e-05,
+        "amplitude_state_relative": 8.307678033172986e-08,
+        "last_cycles_state_relative": 0.00032367037444892415,
+        "face_spread_over_signal": 5.140215254738164e-13,
+        "inventory_relative": 6.661338147750939e-16
+      }
+    },
+    {
+      "case": "electronic",
+      "frequency_Hz": 1000000.0,
+      "Y_S_cm2": {
+        "AC": [
+          0.059805137225634464,
+          0.07496084601433373
+        ],
+        "coarse": [
+          0.06946313597512015,
+          0.07387962540119754
+        ],
+        "fine": [
+          0.06466189646617014,
+          0.07462840023175493
+        ],
+        "extrapolated": [
+          0.059860656957220135,
+          0.07537717506231233
+        ],
+        "half_amplitude_coarse": [
+          0.06946321724233943,
+          0.0738796266060663
+        ]
+      },
+      "errors": {
+        "fine_Y_relative": 0.050765336681080145,
+        "extrapolated_Y_relative": 0.0043799595283967995,
+        "extrapolated_phase_deg": 0.12872043028185726,
+        "extrapolated_state_relative": 0.000637174485585708,
+        "coarse_to_fine_error_ratio": 1.9963197747699273,
+        "amplitude_Y_relative": 8.014866950718806e-07,
+        "last_cycles_Y_relative": 3.6428498952932586e-10,
+        "amplitude_state_relative": 5.890334651154156e-07,
+        "last_cycles_state_relative": 6.906942371528884e-09,
+        "face_spread_over_signal": 4.3205621144213616e-12
+      }
+    }
+  ],
+  "dispersion": {
+    "mixed_capacitance_contrast_relative": 0.18170286608820016
+  },
+  "failures": [
+    "mixed 0.32 Hz: last_cycles_state_relative"
+  ]
+}

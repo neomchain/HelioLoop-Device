@@ -1,0 +1,818 @@
+{
+  "ln4": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          7.921407439781536e-05,
+          -4.677798852049233e-08
+        ],
+        [
+          0.9999998605164258,
+          -1.667534426426131e-07
+        ]
+      ],
+      "imag": [
+        [
+          -6.722387220613885e-07,
+          -4.785724372509138e-07
+        ],
+        [
+          3.910844163800143e-07,
+          9.204982338891955e-08
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.04003245384071705,
+    "diagnostic_dc_S_cm2": 0.008759777508442795,
+    "native_secants_S_cm2": [
+      0.04002805144999999,
+      0.040028078125
+    ],
+    "native_G_over_secant": 0.21881679964160106,
+    "mesh_errors": {
+      "40": 2.7272292061540313e-07,
+      "80": 6.818087207859642e-08,
+      "160": 1.704627177143134e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.704627177143134e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010997054376360449,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.7812062269609975,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.7811832003583989,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011043310069275565,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.0012483822108660518,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "lp4": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          4.939095669693333e-08,
+          -4.823623941612018e-07
+        ],
+        [
+          1.0000002000385875,
+          -2.629283454284124e-07
+        ]
+      ],
+      "imag": [
+        [
+          3.631326377752513e-08,
+          4.6628990874779744e-07
+        ],
+        [
+          -1.4527913790608552e-08,
+          -4.366220045329734e-07
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.04003245384071705,
+    "diagnostic_dc_S_cm2": 0.03127267633227424,
+    "native_secants_S_cm2": [
+      0.04002805144999999,
+      0.040028078125
+    ],
+    "native_G_over_secant": 0.7811829589748355,
+    "mesh_errors": {
+      "40": 2.727229150570773e-07,
+      "80": 6.818088193407937e-08,
+      "160": 1.704624566822119e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.704624566822119e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010997054376360449,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.21890265770658018,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.21881704102516453,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011014888956453898,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.0037916416581578035,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "rn4": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          2.8908766279303697e-07,
+          -1.4690183770751878e-07
+        ],
+        [
+          0.9999203590083768,
+          -2.6673281858651284e-07
+        ]
+      ],
+      "imag": [
+        [
+          -3.562352562810168e-07,
+          -4.6550877345695944e-07
+        ],
+        [
+          7.488414528024692e-07,
+          1.0511348718287395e-07
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.04003245384071705,
+    "diagnostic_dc_S_cm2": 0.008748854161355856,
+    "native_secants_S_cm2": [
+      0.04002805144999999,
+      0.040028078125
+    ],
+    "native_G_over_secant": 0.2185439656600582,
+    "mesh_errors": {
+      "40": 2.727229160126561e-07,
+      "80": 6.818089375845842e-08,
+      "160": 1.7046272625271274e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.7046272625271274e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010997054376360449,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.7814790305767716,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.7814560343399418,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011030415350192559,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.0012468257388306167,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "rp4": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          4.939095669693333e-08,
+          -2.2044837708941204e-07
+        ],
+        [
+          1.0000002000385875,
+          -2.0392712469889662e-07
+        ]
+      ],
+      "imag": [
+        [
+          3.630092216186393e-08,
+          4.878287937379888e-07
+        ],
+        [
+          -1.8160283480200464e-08,
+          1.0362694860500607e-06
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.04003245384071705,
+    "diagnostic_dc_S_cm2": 0.03128359967936119,
+    "native_secants_S_cm2": [
+      0.04002805144999999,
+      0.040028078125
+    ],
+    "native_G_over_secant": 0.7814557932569147,
+    "mesh_errors": {
+      "40": 2.727229168003283e-07,
+      "80": 6.81808955348005e-08,
+      "160": 1.7046269736644473e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.7046269736644473e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010997054376360449,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.2186298537220821,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.21854420674308528,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.0001101847337521529,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.0038049299977409956,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "ln5": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          2.3040490947645598e-05,
+          3.8279325612038017e-07
+        ],
+        [
+          0.9999997867109871,
+          4.947007332721622e-08
+        ]
+      ],
+      "imag": [
+        [
+          1.4108697085298862e-08,
+          -4.747808893467521e-07
+        ],
+        [
+          -1.0173945924120312e-08,
+          9.656660025461643e-08
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.05619637574798991,
+    "diagnostic_dc_S_cm2": 0.02492107273475836,
+    "native_secants_S_cm2": [
+      0.056190168449999994,
+      0.05619016475
+    ],
+    "native_G_over_secant": 0.44346413630368736,
+    "mesh_errors": {
+      "40": 2.0050024505323923e-08,
+      "80": 5.012553645961658e-09,
+      "160": 1.2540543819390593e-09
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.2540543819390593e-09,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00011052310593417936,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.5565844740632753,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.5565358636963127,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011027636545429942,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.00012371659679788634,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "lp5": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          4.939095669693333e-08,
+          -8.90361083524517e-08
+        ],
+        [
+          1.0000002000385875,
+          3.1222294789801255e-08
+        ]
+      ],
+      "imag": [
+        [
+          3.806033398420398e-08,
+          -2.696805641377127e-07
+        ],
+        [
+          -1.3648090188773716e-08,
+          -2.8532383452827275e-08
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.05619637574798993,
+    "diagnostic_dc_S_cm2": 0.03127530301323155,
+    "native_secants_S_cm2": [
+      0.0561904405,
+      0.05619030075
+    ],
+    "native_G_over_secant": 0.5565333818287039,
+    "mesh_errors": {
+      "40": 2.0050019317698967e-08,
+      "80": 5.01255471487276e-09,
+      "160": 1.254115255644356e-09
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.254115255644356e-09,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010810302104125036,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.44352509951028973,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.44346661817129607,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011021885258644198,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.0010719979756030555,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "rn5": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          7.168667765142765e-07,
+          -3.632299711358783e-07
+        ],
+        [
+          0.9999775194498244,
+          3.034875606793247e-07
+        ]
+      ],
+      "imag": [
+        [
+          3.9336738415506354e-08,
+          -4.700319119802119e-07
+        ],
+        [
+          -1.507791985464282e-07,
+          1.0131875844993443e-07
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.05619637574798991,
+    "diagnostic_dc_S_cm2": 0.024917989637226353,
+    "native_secants_S_cm2": [
+      0.056190168449999994,
+      0.05619016475
+    ],
+    "native_G_over_secant": 0.44340927902945415,
+    "mesh_errors": {
+      "40": 2.0050018724478963e-08,
+      "80": 5.012590905394413e-09,
+      "160": 1.2540752380003955e-09
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.2540752380003955e-09,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00011052310593417936,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.5566393252413185,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.5565907209705458,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.0001102636011811419,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.00012370129294653914,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "rp5": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          4.939095669693333e-08,
+          3.515419314529263e-07
+        ],
+        [
+          1.0000002000385875,
+          3.027515726351798e-07
+        ]
+      ],
+      "imag": [
+        [
+          3.805686688083524e-08,
+          2.8174223444767204e-07
+        ],
+        [
+          -1.4673481238835135e-08,
+          -8.180024587203794e-08
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.05619637574798991,
+    "diagnostic_dc_S_cm2": 0.03127838611076356,
+    "native_secants_S_cm2": [
+      0.0561904405,
+      0.05619030075
+    ],
+    "native_G_over_secant": 0.556588239092514,
+    "mesh_errors": {
+      "40": 2.0050019191767796e-08,
+      "80": 5.012591252305247e-09,
+      "160": 1.2540744426200292e-09
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 1.2540744426200292e-09,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010810302104102831,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.4434702480771684,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.443411760907486,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011022857732021216,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.0010730555388939645,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "lnrp": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          7.921407439781536e-05,
+          -3.583920268644847e-08
+        ],
+        [
+          0.999999860198343,
+          5.230361720516227e-07
+        ]
+      ],
+      "imag": [
+        [
+          -3.5611690947338903e-07,
+          4.788206866368242e-07
+        ],
+        [
+          3.844619308628454e-07,
+          6.27162337105136e-07
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.01751750532037601,
+    "diagnostic_dc_S_cm2": 0.008769674729300342,
+    "native_secants_S_cm2": [
+      0.0175155922,
+      0.01751564655
+    ],
+    "native_G_over_secant": 0.5006228683234434,
+    "mesh_errors": {
+      "40": 6.146825889596025e-07,
+      "80": 1.5367103202152987e-07,
+      "160": 3.841895852015126e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 3.841895852015126e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010921191922141915,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.4994283300580519,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.4993771316765566,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011045997822855581,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.004189414723245242,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "lprn": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          2.8908766279303697e-07,
+          -1.685474659693232e-07
+        ],
+        [
+          0.9999203590083768,
+          -4.4714214281418883e-07
+        ]
+      ],
+      "imag": [
+        [
+          -3.595496798683824e-07,
+          -1.242848594279304e-07
+        ],
+        [
+          4.0531194470724147e-07,
+          -4.276043549454737e-07
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.017517505320376013,
+    "diagnostic_dc_S_cm2": 0.008747830591075664,
+    "native_secants_S_cm2": [
+      0.0175155922,
+      0.01751564655
+    ],
+    "native_G_over_secant": 0.49937600748314775,
+    "mesh_errors": {
+      "40": 6.146825812046755e-07,
+      "80": 1.5367104239196486e-07,
+      "160": 3.841893546702671e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 3.841893546702671e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.0001092119192216412,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.5006750462057601,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.5006239925168523,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011020604860929166,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.004171955241206129,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "left": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          7.889599152000049e-05,
+          1.008856489152104e-07
+        ],
+        [
+          0.999999860198343,
+          4.95365406835108e-09
+        ]
+      ],
+      "imag": [
+        [
+          -3.5293608069419946e-07,
+          6.904857696322236e-07
+        ],
+        [
+          3.881007989856307e-07,
+          -4.436548169625912e-07
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.01750177300979119,
+    "diagnostic_dc_S_cm2": 0.008750886504895592,
+    "native_secants_S_cm2": [
+      0.0174998616,
+      0.01749991595
+    ],
+    "native_G_over_secant": 0.4999994814831929,
+    "mesh_errors": {
+      "40": 6.210866683854572e-07,
+      "80": 1.5527206289395566e-07,
+      "160": 3.8819164675736896e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 3.8819164675736896e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010921235180694211,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.5000516386069764,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.500000518516807,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011024633611951194,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.004153003799733568,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  },
+  "right": {
+    "inferred_drive_at_1MHz": {
+      "real": [
+        [
+          2.8908766279303697e-07,
+          -4.879750780115992e-07
+        ],
+        [
+          0.9999203590083768,
+          2.939995826560732e-07
+        ]
+      ],
+      "imag": [
+        [
+          -3.621738636107754e-07,
+          4.948679678251656e-07
+        ],
+        [
+          3.906275643150367e-07,
+          8.155725368230032e-07
+        ]
+      ]
+    },
+    "dc_S_cm2": 0.017501773009791187,
+    "diagnostic_dc_S_cm2": 0.008750886504895593,
+    "native_secants_S_cm2": [
+      0.0174998616,
+      0.01749991595
+    ],
+    "native_G_over_secant": 0.4999994841364572,
+    "mesh_errors": {
+      "40": 6.210866703425665e-07,
+      "80": 1.552720813163659e-07,
+      "160": 3.881921514258747e-08
+    },
+    "checks": {
+      "helioloop_complex_relative_160": {
+        "error": 3.881921514258747e-08,
+        "limit": 1e-05,
+        "passed": true
+      },
+      "intrinsic_dc_relative": {
+        "error": 0.00010921235180672006,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_complex_relative": {
+        "error": 0.5000516357979236,
+        "limit": 0.0001,
+        "passed": false
+      },
+      "intrinsic_dc_to_low_frequency_relative": {
+        "error": 0.5000005158635428,
+        "limit": 0.0005,
+        "passed": false
+      },
+      "intrinsic_omitted_drive_counterfactual_relative": {
+        "error": 0.00011024126031779326,
+        "limit": 0.005,
+        "passed": true
+      },
+      "physical_mirror_complex_relative": {
+        "error": 0.004170186604117337,
+        "limit": 0.0001,
+        "passed": false
+      }
+    }
+  }
+}

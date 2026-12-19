@@ -54,12 +54,15 @@ class Device:
         self.exchange = project
         self.reference = project.layers[0].chi + project.layers[0].eg / 2
         cells, owners, dop, fractions = [], [], [], []
+        self._layer_edges = []
+        self._site_scales = {}
         for i, layer in enumerate(project.layers):
             t = np.linspace(-1, 1, project.cells_per_layer + 1)
             k = project.mesh_grading
             f = (1 + (np.tanh(k * t) / np.tanh(k) if k else t)) / 2
             if project.mesh_fractions:
                 f = np.asarray(project.mesh_fractions[i])
+            self._layer_edges.append(f)
             cells.extend(np.diff(f) * layer.width_um * 1e-4)
             owners.extend([i] * (len(f) - 1))
             fractions.extend((f[1:] + f[:-1]) / 2)
@@ -146,19 +149,20 @@ class Device:
                 for index, trap in enumerate(layer.multivalent, 1)
             )
             for index, group in enumerate(layer.traps, 1):
+                if group.capture_table or group.distribution != "single":
+                    # A low-order quadrature can miss an out-of-gap end of a tail.
+                    lo, hi = group.energy_bounds
+                    intrinsic = self.vt * np.log(self.nv[mask] / self.ni[mask])
+                    tol = 8 * np.spacing(self.eg[mask])
+                    if np.any(
+                        (intrinsic + lo < -tol) | (intrinsic + hi > self.eg[mask] + tol)
+                    ):
+                        raise ValueError(
+                            f"Trap distribution outside the gap of {layer.name}"
+                        )
                 for weight, t in group.levels():
                     if thermal != 1:
                         t = replace(t, tau_n=t.tau_n / thermal, tau_p=t.tau_p / thermal)
-                    if group.distribution != "single":
-                        # Emission statistics require the sampled levels inside the local gap.
-                        above_ev = (
-                            self.vt * np.log(self.nv[mask] / self.ni[mask])
-                            + t.offset_ev
-                        )
-                        if np.any((above_ev < 0) | (above_ev > self.eg[mask])):
-                            raise ValueError(
-                                f"Trap distribution outside the gap of {layer.name}"
-                            )
                     self.traps.append((mask, t))
                     self.trap_groups.append((index, weight))
         self.charged = [(mask, t) for mask, t in self.traps if t.density]
@@ -279,6 +283,24 @@ class Device:
         result = trace(self, spectrum)
         return result.generation, result.incident
 
+    def site_scale(self, trap, sites):
+        """Cell mean of this species' depth profile times the layer multiplier."""
+        if trap is None or not trap.density_profile:
+            return self.trap_scale[sites]
+        profile = trap.density_profile
+        if profile not in self._site_scales:
+            x, scale = np.asarray(profile).T
+            out = np.empty_like(self.width)
+            out[0], out[-1] = scale[0], scale[-1]
+            for i, edges in enumerate(self._layer_edges):
+                knots = np.union1d(edges, x)
+                y = np.interp(knots, x, scale)
+                area = np.diff(knots) * (y[1:] + y[:-1]) / 2
+                integral = np.add.reduceat(area, np.searchsorted(knots, edges[:-1]))
+                out[(self.owner == i) & (self.width > 0)] = integral / np.diff(edges)
+            self._site_scales[profile] = out * self.trap_scale
+        return self._site_scales[profile][sites]
+
     def trap_charge(self, n, p, equilibrium=False):
         charge = np.zeros_like(n)
         derivative = np.zeros_like(n) if equilibrium else None
@@ -291,7 +313,7 @@ class Device:
                 b = b + ep * t.tau_p * t.density
             den = (n[mask] + a) / t.tau_n + (p[mask] + b) / t.tau_p
             occupied = (n[mask] / t.tau_n + b / t.tau_p) / den
-            density = t.density * self.trap_scale[mask]
+            density = t.density * self.site_scale(t, mask)
             charge[mask] += density * (float(t.charge == "donor") - occupied)
             if equilibrium:
                 derivative[mask] -= density * occupied * (1 - occupied)
@@ -347,11 +369,17 @@ class Device:
                 offset = dn * p1 + dp * n1 + dn * dp
                 n1, p1 = n1 + dn, p1 + dp
             den = trap.tau_p * (n[mask] + n1) + trap.tau_n * (p[mask] + p1)
-            srh[mask] += self.trap_scale[mask] / den
+            scale = self.site_scale(trap, mask)
+            srh[mask] += scale / den
             if id(trap) in self._photo_rates:
-                photo[mask] += self.trap_scale[mask] * offset / den
+                photo[mask] += scale * offset / den
             if components is not None:
                 index, weight = self.trap_groups[k]
+                if trap.density:
+                    density_key = f"trap_{index}_density_cm3"
+                    if density_key not in components:
+                        components[density_key] = np.zeros_like(n)
+                    components[density_key][mask] += scale * trap.density
                 key = f"trap_{index}_occupation"
                 if key not in components:
                     components[key] = np.zeros_like(n)

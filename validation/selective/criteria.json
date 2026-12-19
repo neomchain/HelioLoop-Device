@@ -1,0 +1,10 @@
+{
+  "scope": "Dark selective contacts. Max errors over all samples, relative to each analytic Y. Preserve the original control tests and uniform slab criteria.",
+  "helioloop_complex_relative_160": 0.00001,
+  "flux_complex_relative_160": 0.00001,
+  "intrinsic_dc_relative": 0.0001,
+  "intrinsic_complex_relative": 0.0001,
+  "intrinsic_dc_to_low_frequency_relative": 0.0005,
+  "intrinsic_omitted_drive_counterfactual_relative": 0.005,
+  "physical_mirror_complex_relative": 0.0001
+}

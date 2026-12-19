@@ -45,6 +45,22 @@ def templates():
             light=0.0,
         ),
         "Optical balance": dict(kind="optics", spectrum="AM1.5G"),
+        "Measured tandem map": dict(
+            kind="ports",
+            va=[0.0, 0.5, 1.0],
+            vb=[0.0, 0.5, 1.0],
+            ja=[
+                [-0.016, -0.015, -0.014],
+                [-0.006, -0.005, -0.004],
+                [0.004, 0.005, 0.006],
+            ],
+            jb=[
+                [-0.02, -0.008, 0.004],
+                [-0.019, -0.007, 0.005],
+                [-0.018, -0.006, 0.006],
+            ],
+            current=[[-0.01, -0.012], [-0.005, -0.007], [0.0, 0.0]],
+        ),
         "Admittance spectrum": dict(
             kind="relaxation",
             bias=0.0,
@@ -57,6 +73,19 @@ def templates():
             layer=0,
             level=dict(charge="donor", density=1e14, tau_n=1.0e-5, tau_p=1.0e-5),
             beam=[[1500, 1e16, 1e-15, 1e-15]],
+            bias_V=0.0,
+        ),
+        "Competing optical defects": dict(
+            kind="photoionization",
+            layer=0,
+            level=[
+                dict(charge="donor", density=1e14, offset_ev=0.08),
+                dict(charge="acceptor", density=2e13, offset_ev=-0.08),
+            ],
+            beam=[
+                [1500, 1e16, 1e-15, 1e-15, 2e-15, 1e-15],
+                [2100, 1e15, 1e-15, 2e-15, 2e-15, 1e-15],
+            ],
             bias_V=0.0,
         ),
         "Barrier transmission": dict(
@@ -196,6 +225,36 @@ def experiment(project, request):
     args = dict(request)
     kind = args.pop("kind")
     tables, summary = {}, {}
+    if kind == "ports":
+        from .ports import PortMap
+
+        currents = np.asarray(args.pop("current"), float)
+        series = args.pop("series", False)
+        if type(series) is not bool or not len(currents):
+            raise ValueError("Use a boolean series flag and one or more query pairs")
+        model = PortMap(**args)
+        inverse = model.invert(currents)
+        summary = model.series_maximum() if series else model.maximum_power()
+        summary.update(
+            samples=len(currents),
+            covered=int(inverse.covered.sum()),
+            ambiguous=int(inverse.ambiguous.sum()),
+        )
+        tables["predictions"] = dict(
+            JA_A_cm2=currents[:, 0],
+            JB_A_cm2=currents[:, 1],
+            VA_V=[
+                float(x) if good else None
+                for x, good in zip(inverse.voltage[:, 0], inverse.covered)
+            ],
+            VB_V=[
+                float(x) if good else None
+                for x, good in zip(inverse.voltage[:, 1], inverse.covered)
+            ],
+            covered=inverse.covered.astype(int),
+            ambiguous=inverse.ambiguous.astype(int),
+        )
+        return _json(dict(summary=summary, tables=tables))
     if "spectrum" in args or "blackbody" in args or "filter" in args:
         if (kind == "transient" and args.get("demo")) or (
             kind == "tandem" and args.get("cells", [])[:1] != ["current"]

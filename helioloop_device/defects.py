@@ -44,7 +44,7 @@ class Center:
     def __init__(self, d, mask, index, trap, thermal):
         self.mask = mask
         self.index = index
-        self.density = trap.density * d.trap_scale[mask]
+        self.density = trap.density * d.site_scale(trap, mask)
         self.charge = trap.initial_charge
         offset, cn, cp, g = np.array(
             [
@@ -80,6 +80,10 @@ class Center:
             weights[:, :-1] * self.cn * self.cp / remove, axis=1
         )
         if details is not None:
+            key = f"center_{self.index}_density_cm3"
+            if key not in details:
+                details[key] = np.zeros_like(n)
+            details[key][self.mask] = self.density
             for s, probability in enumerate(weights.T):
                 key = f"center_{self.index}_state_{s}_occupation"
                 if key not in details:

@@ -18,6 +18,51 @@ def finite(value, name):
         raise ValueError(f"{name} must be a finite number")
 
 
+def _rows(data, size, name):
+    if not isinstance(data, (tuple, list)) or len(data) == 1:
+        raise ValueError(f"Supply at least two rows or an empty {name}")
+    rows = []
+    for row in data:
+        if not isinstance(row, (tuple, list)) or len(row) != size:
+            raise ValueError(f"Expected {size} columns in {name}")
+        for x in row:
+            finite(x, name)
+        if rows and row[0] <= rows[-1][0]:
+            raise ValueError(f"Coordinates in {name} must increase strictly")
+        rows.append(tuple(row))
+    return tuple(rows)
+
+
+def _density_profile(data):
+    rows = _rows(data, 2, "density_profile")
+    if rows and (rows[0][0] != 0 or rows[-1][0] != 1 or min(y for _, y in rows) < 0):
+        raise ValueError("Density scales must be nonnegative and span depths 0 to 1")
+    return rows
+
+
+def split_density_profile(rows):
+    """Restrict a piecewise linear density scale to each half of its layer."""
+    if not rows:
+        return (), ()
+    import numpy as np
+
+    x, y = zip(*_density_profile(rows))
+    mid = float(np.interp(0.5, x, y))
+    left = tuple((2 * f, v) for f, v in rows if f < 0.5) + ((1.0, mid),)
+    right = ((0.0, mid),) + tuple((2 * f - 1, v) for f, v in rows if f > 0.5)
+    return left, right
+
+
+_SUPPORT = {
+    "single": (0, 0),
+    "uniform": (-1, 1),
+    "gaussian": (-4, 4),
+    "exponential": (-6, 6),
+    "tail": (-6, 0),
+    "tail_up": (0, 6),
+}
+
+
 @dataclass(frozen=True)
 class Trap:
     """SRH level or normalized independent-level ensemble. Energies from Ei, in eV."""
@@ -30,6 +75,9 @@ class Trap:
     distribution: str = "single"
     width_ev: float = 0.0
     bins: int = 9
+    density_profile: tuple = ()
+    capture_table: tuple = ()
+    thermal_velocities: tuple = ()
 
     def __post_init__(self):
         for key in ("tau_n", "tau_p", "offset_ev", "density"):
@@ -42,14 +90,7 @@ class Trap:
             raise ValueError(
                 "Give a positive density for a donor or acceptor level; neutral lifetimes are effective"
             )
-        if self.distribution not in (
-            "single",
-            "uniform",
-            "gaussian",
-            "exponential",
-            "tail",
-            "tail_up",
-        ):
+        if self.distribution not in _SUPPORT:
             raise ValueError("Unsupported trap energy distribution")
         finite(self.width_ev, "width_ev")
         if self.width_ev < 0 or (self.distribution == "single") != (self.width_ev == 0):
@@ -58,15 +99,87 @@ class Trap:
             )
         if type(self.bins) is not int or not 2 <= self.bins <= 128:
             raise ValueError("Supply 2 to 128 quadrature bins")
+        object.__setattr__(
+            self, "density_profile", _density_profile(self.density_profile)
+        )
+        rows = _rows(self.capture_table, 3, "capture_table")
+        object.__setattr__(self, "capture_table", rows)
+        v = self.thermal_velocities
+        if not isinstance(v, (tuple, list)) or len(v) != (2 if rows else 0):
+            raise ValueError(
+                "Supply electron and hole thermal velocities only with a capture table"
+            )
+        object.__setattr__(self, "thermal_velocities", tuple(v))
+        if rows:
+            for value in v:
+                finite(value, "thermal velocity")
+            if self.density <= 0 or min(v) <= 0 or min(min(r[1:]) for r in rows) <= 0:
+                raise ValueError(
+                    "Tabulated capture needs positive density, velocities and cross sections"
+                )
+            low, high = self.energy_bounds
+            eps = 8 * math.ulp(max(abs(low), abs(high), self.width_ev))
+            if rows[0][0] > low + eps or rows[-1][0] < high - eps:
+                raise ValueError(
+                    "Capture table must cover the full energy distribution"
+                )
+            tn, tp = self._lifetimes(self.offset_ev)
+            object.__setattr__(self, "tau_n", tn)
+            object.__setattr__(self, "tau_p", tp)
+
+    @property
+    def energy_bounds(self):
+        """Truncated integration interval in eV relative to the local intrinsic energy."""
+        return tuple(
+            self.offset_ev + z * self.width_ev for z in _SUPPORT[self.distribution]
+        )
+
+    def _lifetimes(self, energy):
+        if not self.capture_table:
+            return self.tau_n, self.tau_p
+        import numpy as np
+
+        energies, sn, sp = zip(*self.capture_table)
+        out = []
+        for v, sigma in zip(self.thermal_velocities, (sn, sp)):
+            rate = self.density * v * float(np.interp(energy, energies, sigma))
+            if not 0 < rate < math.inf or not math.isfinite(1 / rate):
+                raise ValueError("Capture lifetime outside finite numerical range")
+            out.append(1 / rate)
+        return out
 
     def levels(self):
         """Return (weight, equivalent discrete trap) for each energy quadrature node."""
         if self.distribution == "single":
-            return ((1.0, self),)
+            level = (
+                replace(self, capture_table=(), thermal_velocities=())
+                if self.capture_table
+                else self
+            )
+            return ((1.0, level),)
         import numpy as np
 
         z, weights = np.polynomial.legendre.leggauss(self.bins)
-        if self.distribution == "gaussian":
+        if self.capture_table:
+            lo, hi = _SUPPORT[self.distribution]
+            # Kinks in sigma(E) and the exponential cusp need separate panels.
+            edges = {lo, hi}
+            if self.distribution == "exponential":
+                edges.add(0)
+            for energy, _, _ in self.capture_table:
+                x = (energy - self.offset_ev) / self.width_ev
+                if lo < x < hi and not any(
+                    math.isclose(x, edge, rel_tol=2e-15) for edge in (lo, hi)
+                ):
+                    edges.add(x)
+            a, b = np.array(list(itertools.pairwise(sorted(edges)))).T
+            z = ((a + b)[:, None] / 2 + (b - a)[:, None] * z / 2).ravel()
+            weights = ((b - a)[:, None] * weights / 2).ravel()
+            if self.distribution == "gaussian":
+                weights *= np.exp(-0.5 * z**2)
+            elif self.distribution != "uniform":
+                weights *= np.exp(-np.abs(z))
+        elif self.distribution == "gaussian":
             z *= 4
             weights *= np.exp(-0.5 * z**2)
         elif self.distribution == "exponential":
@@ -79,21 +192,28 @@ class Trap:
             weights *= np.exp(-z)
             if self.distribution == "tail":
                 z = -z
-        return tuple(
-            (
-                float(w),
-                replace(
-                    self,
-                    offset_ev=self.offset_ev + self.width_ev * float(x),
-                    density=self.density * float(w),
-                    tau_n=self.tau_n / float(w),
-                    tau_p=self.tau_p / float(w),
-                    distribution="single",
-                    width_ev=0.0,
-                ),
+        levels = []
+        for x, w in zip(z, weights / weights.sum()):
+            w = float(w)
+            energy = self.offset_ev + self.width_ev * float(x)
+            tn, tp = self._lifetimes(energy)
+            levels.append(
+                (
+                    w,
+                    replace(
+                        self,
+                        offset_ev=energy,
+                        density=self.density * w,
+                        tau_n=tn / w,
+                        tau_p=tp / w,
+                        distribution="single",
+                        width_ev=0.0,
+                        capture_table=(),
+                        thermal_velocities=(),
+                    ),
+                )
             )
-            for x, w in zip(z, weights / weights.sum())
-        )
+        return tuple(levels)
 
 
 @dataclass(frozen=True)
@@ -235,8 +355,12 @@ class MultiTrap:
     density: float
     initial_charge: int
     transitions: tuple[Transition, ...]
+    density_profile: tuple = ()
 
     def __post_init__(self):
+        object.__setattr__(
+            self, "density_profile", _density_profile(self.density_profile)
+        )
         finite(self.density, "density")
         if self.density <= 0 or type(self.initial_charge) is not int:
             raise ValueError("Use positive center density and integer initial_charge")

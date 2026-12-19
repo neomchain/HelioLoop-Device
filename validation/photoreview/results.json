@@ -1,0 +1,19 @@
+{
+  "errors": {
+    "identical": {
+      "analytic_transmission_fraction": 0,
+      "disabled_excitation_cm3_s": 0
+    },
+    "shared": {
+      "transmission_fraction": 5.728750807065808e-14,
+      "excitation_relative_to_peak": 1.9004991269070842e-14,
+      "photon_budget_relative_to_incident": 5.7952880859375e-14,
+      "occupation_absolute": 1.199040866595169e-14,
+      "charge_per_nominal_site": 3.683035714285714e-15,
+      "two_carrier_rate_relative_to_peak": 3.3959236853371796e-15,
+      "continuity_A_cm2": 8.871346633508711e-20,
+      "terminal_A_cm2": 6.958905057286111e-20,
+      "order_independence_A_cm2": 0
+    }
+  }
+}

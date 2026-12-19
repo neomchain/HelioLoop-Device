@@ -27,14 +27,17 @@ class Channel:
             if type(x) is not int or not 0 <= x <= 2:
                 raise ValueError("Carrier order must be zero, one or two")
 
-    def rate(self, d, sites, n, p):
+    def rate(self, d, sites, n, p, trap=None):
         local = (n[sites] / d.nc[sites]) ** self.electrons * (
             p[sites] / d.nv[sites]
         ) ** self.holes
+        weights = d.width[sites] * d.site_scale(trap, sites)
+        if not np.any(weights):
+            raise ValueError("Metastable profile must contain active sites")
         rate = (
             self.attempt_s
             * exp(-self.activation_eV / d.vt)
-            * np.average(local, weights=(d.width * d.trap_scale)[sites])
+            * np.average(local, weights=weights)
         )
         if not isfinite(rate):
             raise ArithmeticError("Nonfinite transition rate")
@@ -59,6 +62,10 @@ def condition(
     a, b = as_type(donor, Trap), as_type(acceptor, Trap)
     if (a.charge, b.charge) != ("donor", "acceptor") or a.density != b.density:
         raise ValueError("Use donor and acceptor levels at the same total density")
+    if a.density_profile != b.density_profile:
+        raise ValueError(
+            "Metastable configurations must share the same density profile"
+        )
     fwd, rev = ([as_type(x, Channel) for x in group] for group in (forward, reverse))
     if not (fwd or rev) or not stages or not 0 <= initial_fraction <= 1:
         raise ValueError("Specify kinetics, stages and an initial fraction in [0,1]")
@@ -91,7 +98,7 @@ def condition(
             n, p, *_ = d.fields(state.variables)
             sites = d.owner == layer
             k1, k2 = (
-                sum(c.rate(d, sites, n, p) for c in group) for group in (fwd, rev)
+                sum(c.rate(d, sites, n, p, a) for c in group) for group in (fwd, rev)
             )
             v, current = d.terminal(state)
             rows.append(
