@@ -1,5 +1,7 @@
 # Verification status and advanced features
 
+**Development changes after 0.4.0.** [Measured tandem voltage maps](docs/PortMaps.md) meet the WB417 interpolation criteria. MS874 has 761 unique solutions among 764 generating current pairs. [Archive inspection](docs/Reconstruction.md) rules out a common series adjustment. [Periodic AC](docs/Periodic.md) exposed a four-cycle settling miss and a successful six-cycle follow-up. The [selective-contact tests](docs/SelectiveReview.md), [capture review](docs/CaptureReview.md) and [shared-beam tests](docs/PhotoReview.md) cover limited model problems. No new device-level scientific parity is claimed.
+
 **Version 0.4.0 is a research preview.** See the [detailed SCAPS-1D feature matrix](docs/SCAPS.md) for electrical transport, defects, optics, material editing, measurement and scripting support. Each entry distinguishes missing capability, partial implementation, unverified implementation and validation for a stated case. The [independent audit](docs/Verification.md) reports both regression bounds and stricter scientific criteria. A passing build does not grant scientific equivalence.
 
 The [master register](MASTER.md) lists every primary requirement and records incomplete work. [Experimental replays](docs/Experimental.md) use measured 2T operating paths, 3T maps and 4T branch data. These tests leave open four discrepancies and full-device prediction.
@@ -12,7 +14,7 @@ V denotes a quantitative check for the specified case. U denotes implemented but
 |---|---|---|
 | Two-terminal equal-area tandems | P | Subcell drift–diffusion, sequential spectral transmission, current matching, optional series interconnect, subcell J–V and differential EQE. [Analytical validation and failed published PCE comparison](TANDEM.md). |
 | Three-terminal common return | P | Two like-polarity subcells, two independent loads, resistive shared electrode. [Analytical power maximum and Kirchhoff tests](tests/test_tandem.py). No lateral transport or transistor action. |
-| Four-terminal independent loads | P | Independent maxima, transmitted spectrum and nonlinear [2T/3T/4T circuit and drift–diffusion controls](TANDEM.md). No measured tandem load validation. |
+| Four-terminal independent loads | P | Independent maxima, transmitted spectrum and nonlinear [2T/3T/4T controls](TANDEM.md). [Measured MR281 replay](docs/Experimental.md) misses short-circuit current and efficiency limits. |
 | Three or more junctions | P | Arbitrary N series or 2N independent ports. Exact three-source circuit test. Full multi-junction material stacks need validation. |
 | Perovskite/silicon, perovskite/perovskite, perovskite/CIGS | P | Illustrative perovskite/silicon pair. Other material combinations can be composed from separate projects. No calibrated all-perovskite or perovskite/CIGS reference case. |
 | Interconnect and luminescence | P | Lumped ohmic loss and ideal recombination connection. Microscopic tunnel/recombination junctions, interconnect optimization and luminescent coupling remain missing. |

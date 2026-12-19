@@ -1,0 +1,26 @@
+from pathlib import Path
+import zipfile, io
+base=Path(__file__).parent
+head=(base/'probe324_head.bin').read_bytes()
+tail=(base/'probe324_zip.bin').read_bytes()
+class Sparse(io.RawIOBase):
+    def __init__(self):
+        self.pos=0
+    def seekable(self): return True
+    def tell(self): return self.pos
+    def seek(self,n,whence=0):
+        self.pos=[0,self.pos,2208325458][whence]+n
+        return self.pos
+    def read(self,n=-1):
+        a=self.pos
+        b=2208325458 if n<0 else a+n
+        if b<=len(head):result=head[a:b]
+        elif a>=2208325458-len(tail):result=tail[a-(2208325458-len(tail)):b-(2208325458-len(tail))]
+        else: raise OSError((a,b))
+        self.pos+=len(result)
+        return result
+with zipfile.ZipFile(Sparse()) as z:
+    for f in z.infolist():
+        if 'lab_reference/MR281' in f.filename and f.filename.endswith('.csv'):
+            print(f.filename,z.read(f)[:320],z.read(f)[-120:])
+            (base/Path(f.filename).name).write_bytes(z.read(f))

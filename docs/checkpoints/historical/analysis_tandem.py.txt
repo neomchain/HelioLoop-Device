@@ -1,0 +1,28 @@
+import numpy as np
+from scipy.interpolate import PchipInterpolator
+from scipy.optimize import brentq
+from pathlib import Path
+R=Path('validation/tandem')
+x=np.genfromtxt(next(R.glob('*.csv')),delimiter=',',skip_header=3,usecols=(1,2,5,6),encoding='utf-8-sig')
+curves=[a[np.isfinite(a).all(axis=1)][::-1] for a in [x[:,:2],x[:,2:]]]
+v,i=np.loadtxt(R/'JV_tandem_interpolated.txt',skiprows=3).T
+def bracket(curve,x):
+    V,I=curve.T
+    k=I.searchsorted(x)-1
+    A=V[k]
+    B=V[k+1]
+    g=np.diff(V)/np.diff(I)
+    upper=np.minimum(np.where(k>0,A+g[k-1]*(x-I[k]),A),np.where(k<len(I)-2,B+g[np.minimum(k+1,len(g)-1)]*(x-I[k+1]),np.inf))
+    return np.array([B,A,upper,np.interp(x,I,V),PchipInterpolator(I,V)(x)])
+print('J, Vpub, Vbottom, Vtop, Vconcave_max, Vlinear, Vpchip')
+print(np.round(np.c_[i,v,sum(bracket(c,i) for c in curves).T],6))
+for curve in curves:
+    V,I=curve.T
+    g=np.diff(V)/np.diff(I)
+    print('concavity violation',I[1:-1][np.diff(g)>0])
+grid=np.linspace(0,i[-1],30000)
+for u in sum(bracket(c,grid) for c in curves):
+    print('PCE upper',max(grid*u),grid[(grid*u).argmax()])
+for V,I in [c.T for c in curves]:
+    print('PCHIP forward',brentq(lambda x:PchipInterpolator(V[::-1],I[::-1])(x)-20.3,V[-1],V[0]))
+print('joint PCHIP')

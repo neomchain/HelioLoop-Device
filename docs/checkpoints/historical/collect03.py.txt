@@ -1,0 +1,54 @@
+"""Download verified Actions archives for only the revision being released."""
+import hashlib, json, subprocess, sys, time, zipfile, io
+from pathlib import Path
+
+base=Path(__file__).resolve().parents[1]
+repo=base/"outputs"/"HelioLoop-Device"
+release=base/"outputs"
+run_id=sys.argv[1]
+folder=base/"work"/("run-"+run_id)
+folder.mkdir(exist_ok=True)
+
+def call(*cmd):
+    return subprocess.check_output(["rtk","proxy",*cmd],cwd=repo)
+
+def get(suffix):
+    return call("gh","api","--allow-escape-sequences","repos/neomchain/HelioLoop-Device/actions/"+suffix)
+
+sha=call("git","rev-parse","HEAD").decode().strip()
+run=json.loads(get("runs/"+run_id))
+assert sha==run["head_sha"]
+expected={kind+"-"+platform for kind in ("Measurements","Evidence","Desktop") for platform in ("Linux-X64","Windows-X64","macOS-ARM64")}
+fetched=set()
+for k in range(35):
+    artifacts=json.loads(get("runs/"+run_id+"/artifacts"))["artifacts"]
+    def download(a):
+        name=a["name"]
+        if name not in expected-fetched: return
+        out=folder/(name+".zip")
+        if not out.is_file():
+            payload=get(f"artifacts/{a['id']}/zip")
+            if len(payload)!=a["size_in_bytes"] or hashlib.sha256(payload).hexdigest()!=a["digest"].split(":")[-1]:
+                raise ValueError(f"Invalid artifact {name}: {len(payload)} instead of {a['size_in_bytes']}")
+            out.write_bytes(payload)
+        assert hashlib.sha256(out.read_bytes()).hexdigest()==a["digest"].split(":")[-1]
+        with zipfile.ZipFile(out) as z:
+            assert not z.testzip()
+            z.extractall(folder/name)
+        print(name,a["size_in_bytes"],"verified",flush=True)
+        fetched.add(name)
+
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(download,artifacts))
+    if fetched==expected:
+        break
+    run=json.loads(get("runs/"+run_id))
+    if run["conclusion"] in ["failure","cancelled"]:
+        raise RuntimeError("Native jobs unsuccessful")
+    time.sleep(15)
+assert expected==fetched
+jobs=json.loads(get("runs/"+run_id+"/jobs"))["jobs"]
+assert len(jobs)==3 and all(j["conclusion"]=="success" for j in jobs)
+(folder/"jobs.json").write_text(json.dumps(jobs,indent=2))
+(folder/"artifacts.json").write_text(json.dumps(artifacts,indent=2))

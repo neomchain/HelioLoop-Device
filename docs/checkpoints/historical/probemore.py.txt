@@ -1,0 +1,19 @@
+from checks import *
+def drive():
+    s=replace(p,spectrum=())
+    for label,device in [
+        ('orig',s),
+        ('leftn',replace(s,left_contact=(1e4,1e7))),
+        ('leftp',replace(s,left_contact=(1e7,1e4))),
+        ('rightn',replace(s,right_contact=(1e4,1e7))),
+        ('rightp',replace(s,right_contact=(1e7,1e4))),
+        ('ohmic',replace(s,right_contact=(1e9,1e9))),
+        ('lighter',replace(s,layers=(replace(s.layers[0],doping=1e16),s.layers[1]))),
+        ('diff',replace(s,layers=(s.layers[0],replace(s.layers[1],doping=-1e17)))),
+        ('equal',replace(s,layers=(replace(s.layers[0],width_um=2.2),replace(s.layers[1],width_um=2.2)))),
+        ('invert',replace(s,layers=tuple(replace(l,doping=-l.doping) for l in s.layers))),
+        ('slabn',replace(s,layers=(s.layers[0],))),
+        ('slabp',replace(s,layers=(s.layers[1],))),
+        ('mirr',replace(s,layers=s.layers[::-1])),
+    ]: yield (label,device,300,dict(ac=True))
+run('zero',list(drive()))

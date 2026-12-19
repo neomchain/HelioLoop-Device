@@ -1,0 +1,40 @@
+{
+  "slab": {
+    "slab_max_complex_relative_128": 7.023949335279058e-05,
+    "slab_max_parallel_C_relative_128": 7.023949309703514e-05,
+    "slab_min_32_to_64_error_ratio": 3.994400293049713,
+    "slab_min_64_to_128_error_ratio": 3.9985978428764613
+  },
+  "controls": {
+    "silicon": {
+      "terminal_balance_limit_ratio": 3.5510171472604084e-06,
+      "reflected_physical_limit_ratio": 1.4857423958067423e-06,
+      "voltage_sum_relative": 2.2204460508659e-16
+    },
+    "silicon-dark": {
+      "terminal_balance_limit_ratio": 1.1263071319401025e-05,
+      "reflected_physical_limit_ratio": 6.5279247630145714e-06,
+      "voltage_sum_relative": 2.220446049266469e-16
+    },
+    "silicon-half-flux": {
+      "terminal_balance_limit_ratio": 8.052952803978955e-06,
+      "reflected_physical_limit_ratio": 6.874988860721552e-06,
+      "voltage_sum_relative": 2.2204460493149366e-16
+    },
+    "cdte": {
+      "terminal_balance_limit_ratio": 4.93184780299827e-07,
+      "reflected_physical_limit_ratio": 3.4020662152495626e-07,
+      "voltage_sum_relative": 2.2204460498319244e-16
+    },
+    "cigs": {
+      "terminal_balance_limit_ratio": 2.818799361371611e-07,
+      "reflected_physical_limit_ratio": 2.238403584507825e-07,
+      "voltage_sum_relative": 2.220446058556095e-16
+    },
+    "perovskite": {
+      "terminal_balance_limit_ratio": 4.6390524618179825e-07,
+      "reflected_physical_limit_ratio": 4.64521255176869e-07,
+      "voltage_sum_relative": 2.2204502844110104e-16
+    }
+  }
+}

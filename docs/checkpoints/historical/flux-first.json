@@ -1,0 +1,3031 @@
+{
+  "silicon": {
+    "max_check_ratio": 0.019157293924312396,
+    "errors": {
+      "physical": {
+        "native_Cv_nF_cm2": 47.383128709182806,
+        "native_Gv_S_cm2": 0.01580726058157528,
+        "reflected_Cv_nF_cm2": 0.16578218322720062,
+        "reflected_Gv_S_cm2": 3.514990847047501e-05,
+        "native_Cf_nF_cm2": 31.83130054778741,
+        "native_Gf_S_cm2": 0.0032957112931298327,
+        "reflected_Cf_nF_cm2": 0.10206947573238168,
+        "reflected_Gf_S_cm2": 5.911749557052648e-06
+      },
+      "split_reservoir_diagnostic": {
+        "native_Cv_nF_cm2": 0.0001451584963914755,
+        "native_Gv_S_cm2": 3.646122575036784e-05,
+        "reflected_Cv_nF_cm2": 47.549056050906394,
+        "reflected_Gv_S_cm2": 0.01580305189424963,
+        "native_Cf_nF_cm2": 9.62634531321417e-05,
+        "native_Gf_S_cm2": 2.8787239924756014e-05,
+        "reflected_Cf_nF_cm2": 31.933466253136647,
+        "reflected_Gf_S_cm2": 0.0033186200478246644
+      },
+      "reversed_physical": {
+        "native_Cv_nF_cm2": 47.38312870921024,
+        "native_Gv_S_cm2": 0.015807259433156286,
+        "reflected_Cv_nF_cm2": 0.16578218319976656,
+        "reflected_Gv_S_cm2": 3.5150168583531535e-05,
+        "native_Cf_nF_cm2": 31.831300547783275,
+        "native_Gf_S_cm2": 0.00329571105202119,
+        "reflected_Cf_nF_cm2": 0.10206947573721692,
+        "reflected_Gf_S_cm2": 5.911506341311481e-06
+      }
+    },
+    "misses": {
+      "physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "split_reservoir_diagnostic": [
+        "reflected_Cv_nF_cm2",
+        "reflected_Gv_S_cm2",
+        "reflected_Cf_nF_cm2",
+        "reflected_Gf_S_cm2"
+      ],
+      "reversed_physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ]
+    },
+    "samples": [
+      {
+        "internal_V": -0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00270434982,
+          0.00463251883
+        ],
+        "reflected": [
+          28.3237965,
+          0.00124426095
+        ],
+        "physical": [
+          28.283516398612818,
+          0.0012477462721336569
+        ],
+        "flux": [
+          28.283516398612925,
+          0.0012477462706679252
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0027878998260229397,
+          0.004658907716538908
+        ],
+        "reversed_physical": [
+          28.283516398608946,
+          0.001247746548793718
+        ],
+        "complex_admittance_error_S_cm2": 1.4657316175830111e-12,
+        "current_spread_error_S_cm2": 3.64807851372056e-17,
+        "contact_reversal_error_S_cm2": 2.7666006119045767e-10
+      },
+      {
+        "internal_V": -0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00274721576,
+          0.00468066791
+        ],
+        "reflected": [
+          29.967911,
+          0.00133343426
+        ],
+        "physical": [
+          29.896484381571224,
+          0.0013320354728468692
+        ],
+        "flux": [
+          29.89648438157143,
+          0.0013320354689582384
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0028366840461268718,
+          0.0047082299509525714
+        ],
+        "reversed_physical": [
+          29.896484381572222,
+          0.0013320354407547628
+        ],
+        "complex_admittance_error_S_cm2": 3.888630738977913e-12,
+        "current_spread_error_S_cm2": 5.248237823436464e-16,
+        "contact_reversal_error_S_cm2": 3.209210632227788e-11
+      },
+      {
+        "internal_V": -0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00279146687,
+          0.0047324416
+        ],
+        "reflected": [
+          31.9305784,
+          0.00144278507
+        ],
+        "physical": [
+          31.82850905415678,
+          0.0014369393408317382
+        ],
+        "flux": [
+          31.828509054156765,
+          0.0014369393425040459
+        ],
+        "split_reservoir_diagnostic": [
+          -0.002887752509415925,
+          0.0047611872999244464
+        ],
+        "reversed_physical": [
+          31.8285090541579,
+          0.0014369392585371768
+        ],
+        "complex_admittance_error_S_cm2": 1.6723076916446883e-12,
+        "current_spread_error_S_cm2": 6.349871402353393e-17,
+        "contact_reversal_error_S_cm2": 8.229456135943011e-11
+      },
+      {
+        "internal_V": 0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00283706033,
+          0.00478882282
+        ],
+        "reflected": [
+          34.3430858,
+          0.00157806014
+        ],
+        "physical": [
+          34.24863653614541,
+          0.0015673399533944051
+        ],
+        "flux": [
+          34.2486365361452,
+          0.0015673399571796828
+        ],
+        "split_reservoir_diagnostic": [
+          -0.002940890934809136,
+          0.004818691709463673
+        ],
+        "reversed_physical": [
+          34.24863653615543,
+          0.0015673393564793914
+        ],
+        "complex_admittance_error_S_cm2": 3.785277649179792e-12,
+        "current_spread_error_S_cm2": 1.6053355079208044e-16,
+        "contact_reversal_error_S_cm2": 5.969150137614729e-10
+      },
+      {
+        "internal_V": 0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00288290942,
+          0.00485080595
+        ],
+        "reflected": [
+          37.4174964,
+          0.00176175605
+        ],
+        "physical": [
+          37.30208793275989,
+          0.0017407228550580225
+        ],
+        "flux": [
+          37.302087932760095,
+          0.0017407228486244037
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0029963712192680467,
+          0.004881899894843568
+        ],
+        "reversed_physical": [
+          37.30208793276289,
+          0.0017407227159032474
+        ],
+        "complex_admittance_error_S_cm2": 6.433618829935793e-12,
+        "current_spread_error_S_cm2": 2.0914931550994763e-16,
+        "contact_reversal_error_S_cm2": 1.3915477517214986e-10
+      },
+      {
+        "internal_V": 0.3,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00293023257,
+          0.00492560562
+        ],
+        "reflected": [
+          41.539437,
+          0.00239595799
+        ],
+        "physical": [
+          41.39825243917122,
+          0.002360808081529525
+        ],
+        "flux": [
+          41.39825243917119,
+          0.0023608080818396195
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0030562140461777177,
+          0.00495808747345601
+        ],
+        "reversed_physical": [
+          41.3982524391761,
+          0.0023608078214164686
+        ],
+        "complex_admittance_error_S_cm2": 3.100943990270817e-13,
+        "current_spread_error_S_cm2": 1.861474688777272e-15,
+        "contact_reversal_error_S_cm2": 2.6011305654591253e-10
+      },
+      {
+        "internal_V": 0.4,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00312519241,
+          0.00527399488
+        ],
+        "reflected": [
+          47.5457857,
+          0.021113508
+        ],
+        "physical": [
+          47.3800035167728,
+          0.02108125546157528
+        ],
+        "flux": [
+          47.380003516772774,
+          0.021081255459546557
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0032703509063914753,
+          0.0053104561057503675
+        ],
+        "reversed_physical": [
+          47.38000351680024,
+          0.021081254313156286
+        ],
+        "complex_admittance_error_S_cm2": 2.028724410792156e-12,
+        "current_spread_error_S_cm2": 1.12453440967665e-15,
+        "contact_reversal_error_S_cm2": 1.1484189954463293e-09
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000.0,
+        "scan": "cf",
+        "native": [
+          -0.00279149031,
+          0.00473245584
+        ],
+        "reflected": [
+          31.9305785,
+          0.00144258961
+        ],
+        "physical": [
+          31.82850905747741,
+          0.0014367445468701676
+        ],
+        "flux": [
+          31.82850905747738,
+          0.0014367445462689762
+        ],
+        "split_reservoir_diagnostic": [
+          -0.002887753136647813,
+          0.004761209657824664
+        ],
+        "reversed_physical": [
+          31.828509057473276,
+          0.00143674478797881
+        ],
+        "complex_admittance_error_S_cm2": 6.011914056858492e-13,
+        "current_spread_error_S_cm2": 3.707972420582102e-17,
+        "contact_reversal_error_S_cm2": 2.4110864238306857e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 3162.27766,
+        "scan": "cf",
+        "native": [
+          -0.00279149031,
+          0.00473245533
+        ],
+        "reflected": [
+          31.9305785,
+          0.00144258978
+        ],
+        "physical": [
+          31.828509057474413,
+          0.001436744722274435
+        ],
+        "flux": [
+          31.828509057474474,
+          0.001436744721603078
+        ],
+        "split_reservoir_diagnostic": [
+          -0.002887753136228739,
+          0.004761209637700641
+        ],
+        "reversed_physical": [
+          31.82850905747047,
+          0.0014367449739924065
+        ],
+        "complex_admittance_error_S_cm2": 6.713568503218849e-13,
+        "current_spread_error_S_cm2": 3.4061208206515e-17,
+        "contact_reversal_error_S_cm2": 2.517179715534734e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 10000.0,
+        "scan": "cf",
+        "native": [
+          -0.00279149031,
+          0.00473245679
+        ],
+        "reflected": [
+          31.9305785,
+          0.00144259154
+        ],
+        "physical": [
+          31.82850905744455,
+          0.0014367464736956064
+        ],
+        "flux": [
+          31.828509057444524,
+          0.0014367464749445097
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0028877531304910098,
+          0.004761209436459457
+        ],
+        "reversed_physical": [
+          31.82850905744204,
+          0.0014367466115190212
+        ],
+        "complex_admittance_error_S_cm2": 1.2489033245089822e-12,
+        "current_spread_error_S_cm2": 6.008984529276005e-17,
+        "contact_reversal_error_S_cm2": 1.378234147903151e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 31622.7766,
+        "scan": "cf",
+        "native": [
+          -0.00279149024,
+          0.00473245518
+        ],
+        "reflected": [
+          31.9305785,
+          0.00144260914
+        ],
+        "physical": [
+          31.82850905714556,
+          0.001436764008826802
+        ],
+        "flux": [
+          31.82850905714562,
+          0.0014367640083590922
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0028877530742667727,
+          0.004761207424047123
+        ],
+        "reversed_physical": [
+          31.828509057143563,
+          0.0014367641450192517
+        ],
+        "complex_admittance_error_S_cm2": 4.677098553779004e-13,
+        "current_spread_error_S_cm2": 3.565690241523212e-17,
+        "contact_reversal_error_S_cm2": 1.3619244967957505e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cf",
+        "native": [
+          -0.00279148967,
+          0.00473240006
+        ],
+        "reflected": [
+          31.9305785,
+          0.00144278507
+        ],
+        "physical": [
+          31.828509054156658,
+          0.0014369393437640803
+        ],
+        "flux": [
+          31.828509054156733,
+          0.001436939342504127
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0028877525094600995,
+          0.004761187299924756
+        ],
+        "reversed_physical": [
+          31.828509054156942,
+          0.0014369393233807665
+        ],
+        "complex_admittance_error_S_cm2": 1.2599532971455659e-12,
+        "current_spread_error_S_cm2": 5.789639601072594e-17,
+        "contact_reversal_error_S_cm2": 2.0383313744272866e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 316227.766,
+        "scan": "cf",
+        "native": [
+          -0.00279148398,
+          0.00473225137
+        ],
+        "reflected": [
+          31.9305785,
+          0.00144454442
+        ],
+        "physical": [
+          31.828509024267618,
+          0.0014386926869967515
+        ],
+        "flux": [
+          31.82850902426774,
+          0.0014386926839521027
+        ],
+        "split_reservoir_diagnostic": [
+          -0.002887746864352404,
+          0.0047609860587036965
+        ],
+        "reversed_physical": [
+          31.828509024262782,
+          0.0014386929870927217
+        ],
+        "complex_admittance_error_S_cm2": 3.0446487436586768e-12,
+        "current_spread_error_S_cm2": 1.4783763548176353e-16,
+        "contact_reversal_error_S_cm2": 3.000959703628238e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000000.0,
+        "scan": "cf",
+        "native": [
+          -0.00279142696,
+          0.00473019754
+        ],
+        "reflected": [
+          31.9305782,
+          0.00146213785
+        ],
+        "physical": [
+          31.828508725377777,
+          0.0014562261004429473
+        ],
+        "flux": [
+          31.828508725377738,
+          0.0014562260981855837
+        ],
+        "split_reservoir_diagnostic": [
+          -0.002887690413132142,
+          0.004758973646885029
+        ],
+        "reversed_physical": [
+          31.82850872537419,
+          0.0014562263436586884
+        ],
+        "complex_admittance_error_S_cm2": 2.2573635807257757e-12,
+        "current_spread_error_S_cm2": 2.255625230150185e-16,
+        "contact_reversal_error_S_cm2": 2.4321574221093354e-10
+      }
+    ]
+  },
+  "silicon-dark": {
+    "max_check_ratio": 0.6948380907504204,
+    "errors": {
+      "physical": {
+        "native_Cv_nF_cm2": 47.37484798395538,
+        "native_Gv_S_cm2": 0.01852328180389864,
+        "reflected_Cv_nF_cm2": 0.20231650280657476,
+        "reflected_Gv_S_cm2": 2.1351178898641743e-05,
+        "native_Cf_nF_cm2": 31.825741553831072,
+        "native_Gf_S_cm2": 1.9510031422732097e-05,
+        "reflected_Cf_nF_cm2": 0.10917558906862723,
+        "reflected_Gf_S_cm2": 1.1335937726790463e-07
+      },
+      "split_reservoir_diagnostic": {
+        "native_Cv_nF_cm2": 1.7316458872476985e-06,
+        "native_Gv_S_cm2": 2.553706627789296e-06,
+        "reflected_Cv_nF_cm2": 47.56457827731489,
+        "reflected_Gv_S_cm2": 0.01849937691837221,
+        "native_Cf_nF_cm2": 2.6293794804912703e-07,
+        "native_Gf_S_cm2": 2.172952399656894e-06,
+        "reflected_Cf_nF_cm2": 31.934917401788958,
+        "reflected_Gf_S_cm2": 2.1796343199656895e-05
+      },
+      "reversed_physical": {
+        "native_Cv_nF_cm2": 47.37484798409028,
+        "native_Gv_S_cm2": 0.018523278440708297,
+        "reflected_Cv_nF_cm2": 0.20231650308264904,
+        "reflected_Gv_S_cm2": 2.134781570829747e-05,
+        "native_Cf_nF_cm2": 31.82574155404644,
+        "native_Gf_S_cm2": 1.9503572539122106e-05,
+        "reflected_Cf_nF_cm2": 0.10917558907232561,
+        "reflected_Gf_S_cm2": 1.198182608778953e-07
+      }
+    },
+    "misses": {
+      "physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2"
+      ],
+      "split_reservoir_diagnostic": [
+        "reflected_Cv_nF_cm2",
+        "reflected_Gv_S_cm2",
+        "reflected_Cf_nF_cm2",
+        "reflected_Gf_S_cm2"
+      ],
+      "reversed_physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2"
+      ]
+    },
+    "samples": [
+      {
+        "internal_V": -0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -1.46711553e-09,
+          -1.68802428e-08
+        ],
+        "reflected": [
+          28.3146283,
+          1.64540542e-07
+        ],
+        "physical": [
+          28.281228242859275,
+          1.6601770405954616e-07
+        ],
+        "flux": [
+          28.281228242859296,
+          1.6602117469214908e-07
+        ],
+        "split_reservoir_diagnostic": [
+          -1.4661915337841053e-09,
+          -1.6567316371349475e-08
+        ],
+        "reversed_physical": [
+          28.281228242954843,
+          1.5036801346927572e-07
+        ],
+        "complex_admittance_error_S_cm2": 3.4706326029458313e-12,
+        "current_spread_error_S_cm2": 4.805651552452341e-17,
+        "contact_reversal_error_S_cm2": 1.5649690590385652e-08
+      },
+      {
+        "internal_V": -0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -1.43721932e-09,
+          -1.80652825e-08
+        ],
+        "reflected": [
+          30.0178932,
+          1.86695553e-07
+        ],
+        "physical": [
+          29.893991783437407,
+          1.8710532119312632e-07
+        ],
+        "flux": [
+          29.893991783437425,
+          1.8710820884910632e-07
+        ],
+        "split_reservoir_diagnostic": [
+          -1.4469756825835968e-09,
+          -1.7682266964209842e-08
+        ],
+        "reversed_physical": [
+          29.89399178334501,
+          1.673973679614688e-07
+        ],
+        "complex_admittance_error_S_cm2": 2.8876559800166197e-12,
+        "current_spread_error_S_cm2": 1.9639196133050756e-16,
+        "contact_reversal_error_S_cm2": 1.970795323174303e-08
+      },
+      {
+        "internal_V": -0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -1.39048652e-09,
+          -2.0208436e-08
+        ],
+        "reflected": [
+          31.9349177,
+          2.33489146e-07
+        ],
+        "physical": [
+          31.825741810931373,
+          2.3798787146415543e-07
+        ],
+        "flux": [
+          31.825741810931763,
+          2.3798693191420236e-07
+        ],
+        "split_reservoir_diagnostic": [
+          -1.4173346799271798e-09,
+          -1.8961082305327412e-08
+        ],
+        "reversed_physical": [
+          31.825741810995,
+          2.2196513567853382e-07
+        ],
+        "complex_admittance_error_S_cm2": 9.395499853647122e-13,
+        "current_spread_error_S_cm2": 4.54221608784501e-17,
+        "contact_reversal_error_S_cm2": 1.602273578567148e-08
+      },
+      {
+        "internal_V": 0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -2.60584752e-09,
+          -2.5661559e-08
+        ],
+        "reflected": [
+          34.44784,
+          6.17880402e-07
+        ],
+        "physical": [
+          34.245523497193425,
+          7.059836753552394e-07
+        ],
+        "flux": [
+          34.24552349719372,
+          7.059807335553501e-07
+        ],
+        "split_reservoir_diagnostic": [
+          -2.4916111979620584e-09,
+          -1.7996088730991312e-08
+        ],
+        "reversed_physical": [
+          34.24552349691735,
+          6.691334972257884e-07
+        ],
+        "complex_admittance_error_S_cm2": 2.9417998952572874e-12,
+        "current_spread_error_S_cm2": 2.2414942082560275e-16,
+        "contact_reversal_error_S_cm2": 3.6850178129859276e-08
+      },
+      {
+        "internal_V": 0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -7.04808833e-08,
+          8.83655704e-08
+        ],
+        "reflected": [
+          37.4903679,
+          1.02863329e-05
+        ],
+        "physical": [
+          37.29852342770569,
+          1.0490209722442191e-05
+        ],
+        "flux": [
+          37.29852342770592,
+          1.0490210430341778e-05
+        ],
+        "split_reservoir_diagnostic": [
+          -7.099974302616296e-08,
+          1.0355422651241622e-07
+        ],
+        "reversed_physical": [
+          37.298523427790215,
+          1.049068450000302e-05
+        ],
+        "complex_admittance_error_S_cm2": 7.078996013863021e-13,
+        "current_spread_error_S_cm2": 1.6234767622031441e-16,
+        "contact_reversal_error_S_cm2": 4.747775637996993e-10
+      },
+      {
+        "internal_V": 0.3,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -3.37731385e-06,
+          5.84248117e-06
+        ],
+        "reflected": [
+          41.5823036,
+          0.000409187716
+        ],
+        "physical": [
+          41.394019082126015,
+          0.0004085318774214561
+        ],
+        "flux": [
+          41.39401908212581,
+          0.00040853187299295295
+        ],
+        "split_reservoir_diagnostic": [
+          -3.4157042651798703e-06,
+          5.898394920195191e-06
+        ],
+        "reversed_physical": [
+          41.39401908177652,
+          0.00040850361634038834
+        ],
+        "complex_admittance_error_S_cm2": 4.4285031389766e-12,
+        "current_spread_error_S_cm2": 4.18955573886166e-15,
+        "contact_reversal_error_S_cm2": 2.8261081068595398e-08
+      },
+      {
+        "internal_V": 0.4,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.000161445669,
+          0.000274745075
+        ],
+        "reflected": [
+          47.5644151,
+          0.0187766757
+        ],
+        "physical": [
+          47.374686538286376,
+          0.01879802687889864
+        ],
+        "flux": [
+          47.37468653828611,
+          0.018798026875105688
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0001631773148872477,
+          0.0002772987816277893
+        ],
+        "reversed_physical": [
+          47.37468653842128,
+          0.018798023515708296
+        ],
+        "complex_admittance_error_S_cm2": 3.792952067197488e-12,
+        "current_spread_error_S_cm2": 6.834898551810618e-16,
+        "contact_reversal_error_S_cm2": 3.363190345342471e-09
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000.0,
+        "scan": "cf",
+        "native": [
+          2.6037947e-07,
+          1e-12
+        ],
+        "reflected": [
+          31.9349174,
+          3.76511243e-08
+        ],
+        "physical": [
+          31.82574181421054,
+          4.334320150362151e-08
+        ],
+        "flux": [
+          31.82574181421094,
+          4.333927833605482e-08
+        ],
+        "split_reservoir_diagnostic": [
+          -1.7889584746421912e-09,
+          2.7942201474944624e-09
+        ],
+        "reversed_physical": [
+          31.825741814283607,
+          3.8244183101377764e-08
+        ],
+        "complex_admittance_error_S_cm2": 3.923167566692266e-12,
+        "current_spread_error_S_cm2": 4.487002244355729e-17,
+        "contact_reversal_error_S_cm2": 5.099018402243769e-09
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 3162.27766,
+        "scan": "cf",
+        "native": [
+          2.60386688e-07,
+          1e-12
+        ],
+        "reflected": [
+          31.9349174,
+          3.78273962e-08
+        ],
+        "physical": [
+          31.825741814207465,
+          4.3515221165915454e-08
+        ],
+        "flux": [
+          31.825741814208033,
+          4.351447867543736e-08
+        ],
+        "split_reservoir_diagnostic": [
+          -1.7888385683557629e-09,
+          2.774638417114021e-09
+        ],
+        "reversed_physical": [
+          31.825741814142926,
+          4.1767319717529046e-08
+        ],
+        "complex_admittance_error_S_cm2": 7.424904781780906e-13,
+        "current_spread_error_S_cm2": 2.8202239286880796e-17,
+        "contact_reversal_error_S_cm2": 1.7479014483868785e-09
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 10000.0,
+        "scan": "cf",
+        "native": [
+          2.6038637e-07,
+          1e-12
+        ],
+        "reflected": [
+          31.9349174,
+          3.95901146e-08
+        ],
+        "physical": [
+          31.825741814178535,
+          4.527032331011253e-08
+        ],
+        "flux": [
+          31.82574181417846,
+          4.526648272195746e-08
+        ],
+        "split_reservoir_diagnostic": [
+          -1.7854728407139378e-09,
+          2.5788211132838758e-09
+        ],
+        "reversed_physical": [
+          31.82574181443281,
+          3.776482242321873e-08
+        ],
+        "complex_admittance_error_S_cm2": 3.840588155070599e-12,
+        "current_spread_error_S_cm2": 6.104151203298738e-17,
+        "contact_reversal_error_S_cm2": 7.5055008869108e-09
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 31622.7766,
+        "scan": "cf",
+        "native": [
+          2.60422819e-07,
+          1e-12
+        ],
+        "reflected": [
+          31.9349174,
+          5.72172991e-08
+        ],
+        "physical": [
+          31.82574181388303,
+          6.278654333511445e-08
+        ],
+        "flux": [
+          31.825741813883322,
+          6.27865236167529e-08
+        ],
+        "split_reservoir_diagnostic": [
+          -1.7520822094667114e-09,
+          6.206480752593899e-10
+        ],
+        "reversed_physical": [
+          31.825741814396128,
+          5.638764730532424e-08
+        ],
+        "complex_admittance_error_S_cm2": 1.9718444648664056e-14,
+        "current_spread_error_S_cm2": 3.5624431404492834e-17,
+        "contact_reversal_error_S_cm2": 6.398896030602321e-09
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cf",
+        "native": [
+          2.60762162e-07,
+          1e-12
+        ],
+        "reflected": [
+          31.9349174,
+          2.33489144e-07
+        ],
+        "physical": [
+          31.825741810931373,
+          2.379879370985924e-07
+        ],
+        "flux": [
+          31.825741810931763,
+          2.379869319142672e-07
+        ],
+        "split_reservoir_diagnostic": [
+          -1.4172905055566039e-09,
+          -1.8961082305327412e-08
+        ],
+        "reversed_physical": [
+          31.825741810927674,
+          2.0959093994035854e-07
+        ],
+        "complex_admittance_error_S_cm2": 1.0051843553712004e-12,
+        "current_spread_error_S_cm2": 4.4386655382906295e-17,
+        "contact_reversal_error_S_cm2": 2.8396997158233952e-08
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 316227.766,
+        "scan": "cf",
+        "native": [
+          2.64176215e-07,
+          1e-12
+        ],
+        "reflected": [
+          31.9349173,
+          1.99620759e-06
+        ],
+        "physical": [
+          31.825741781416305,
+          1.9899917722249273e-06
+        ],
+        "flux": [
+          31.825741781416227,
+          1.9899910131221315e-06
+        ],
+        "split_reservoir_diagnostic": [
+          1.9294486660232104e-09,
+          -2.1477838586509856e-07
+        ],
+        "reversed_physical": [
+          31.825741781751653,
+          1.9647341544697637e-06
+        ],
+        "complex_admittance_error_S_cm2": 7.591028140802273e-13,
+        "current_spread_error_S_cm2": 5.588336507817928e-17,
+        "contact_reversal_error_S_cm2": 2.5257617763952194e-08
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000000.0,
+        "scan": "cf",
+        "native": [
+          2.98335684e-07,
+          1e-12
+        ],
+        "reflected": [
+          31.934917,
+          1.96233918e-05
+        ],
+        "physical": [
+          31.82574148626107,
+          1.9510032422732096e-05
+        ],
+        "flux": [
+          31.825741486261023,
+          1.951003163272939e-05
+        ],
+        "split_reservoir_diagnostic": [
+          3.539773595087299e-08,
+          -2.172951399656894e-06
+        ],
+        "reversed_physical": [
+          31.825741486450887,
+          1.9503573539122105e-05
+        ],
+        "complex_admittance_error_S_cm2": 7.900027658032829e-13,
+        "current_spread_error_S_cm2": 3.6449019995687997e-16,
+        "contact_reversal_error_S_cm2": 6.458883720104963e-09
+      }
+    ]
+  },
+  "silicon-half-flux": {
+    "max_check_ratio": 0.03220704557156132,
+    "errors": {
+      "physical": {
+        "native_Cv_nF_cm2": 47.378988083688846,
+        "native_Gv_S_cm2": 0.017165561692593853,
+        "reflected_Cv_nF_cm2": 0.16520268754115364,
+        "reflected_Gv_S_cm2": 1.7870926023663474e-05,
+        "native_Cf_nF_cm2": 31.828520972826244,
+        "native_Gf_S_cm2": 0.001647678521269941,
+        "reflected_Cf_nF_cm2": 0.10211452695283185,
+        "reflected_Gf_S_cm2": 2.984059627270607e-06
+      },
+      "split_reservoir_diagnostic": {
+        "native_Cv_nF_cm2": 7.344134863335942e-05,
+        "native_Gv_S_cm2": 1.951225580667116e-05,
+        "reflected_Cv_nF_cm2": 47.54426421257863,
+        "reflected_Gv_S_cm2": 0.01715139169419333,
+        "native_Cf_nF_cm2": 4.817553407284315e-05,
+        "native_Gf_S_cm2": 1.432423662823222e-05,
+        "reflected_Cf_nF_cm2": 31.930683641647992,
+        "reflected_Gf_S_cm2": 0.00165904950930014
+      },
+      "reversed_physical": {
+        "native_Cv_nF_cm2": 47.378988083685904,
+        "native_Gv_S_cm2": 0.017165561842770745,
+        "reflected_Cv_nF_cm2": 0.16520268754409528,
+        "reflected_Gv_S_cm2": 1.787091015723291e-05,
+        "native_Cf_nF_cm2": 31.828520972832468,
+        "native_Gf_S_cm2": 0.0016476788983804751,
+        "reflected_Cf_nF_cm2": 0.10211452693891943,
+        "reflected_Gf_S_cm2": 2.9844584376536535e-06
+      }
+    },
+    "misses": {
+      "physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "split_reservoir_diagnostic": [
+        "reflected_Cv_nF_cm2",
+        "reflected_Gv_S_cm2",
+        "reflected_Cf_nF_cm2",
+        "reflected_Gf_S_cm2"
+      ],
+      "reversed_physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ]
+    },
+    "samples": [
+      {
+        "internal_V": -0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00135204931,
+          0.00231606825
+        ],
+        "reflected": [
+          28.3226546,
+          0.00062226029
+        ],
+        "physical": [
+          28.282372298651367,
+          0.0006240043435275716
+        ],
+        "flux": [
+          28.28237229865124,
+          0.0006240043479099351
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0013938213550354196,
+          0.00232926060549348
+        ],
+        "reversed_physical": [
+          28.28237229865505,
+          0.0006240041055840446
+        ],
+        "complex_admittance_error_S_cm2": 4.382363504929628e-12,
+        "current_spread_error_S_cm2": 4.3861974753461536e-17,
+        "contact_reversal_error_S_cm2": 2.379435269806352e-10
+      },
+      {
+        "internal_V": -0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00137347935,
+          0.00234013933
+        ],
+        "reflected": [
+          29.966663,
+          0.000666860492
+        ],
+        "physical": [
+          29.895238057112323,
+          0.0006661625565107361
+        ],
+        "flux": [
+          29.895238057112355,
+          0.0006661625587281916
+        ],
+        "split_reservoir_diagnostic": [
+          -0.00141821028181598,
+          0.002353918244418071
+        ],
+        "reversed_physical": [
+          29.895238057110642,
+          0.0006661626664554665
+        ],
+        "complex_admittance_error_S_cm2": 2.2174554944956562e-12,
+        "current_spread_error_S_cm2": 4.1352926290541186e-16,
+        "contact_reversal_error_S_cm2": 1.0994473040821432e-10
+      },
+      {
+        "internal_V": -0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00139560149,
+          0.00236602229
+        ],
+        "reflected": [
+          31.9292398,
+          0.00072156102
+        ],
+        "physical": [
+          31.827125402749502,
+          0.0007186431096013612
+        ],
+        "flux": [
+          31.827125402749452,
+          0.0007186431141938877
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014437411485882644,
+          0.0023803930837282207
+        ],
+        "reversed_physical": [
+          31.82712540275894,
+          0.0007186425248743568
+        ],
+        "complex_admittance_error_S_cm2": 4.592526446071155e-12,
+        "current_spread_error_S_cm2": 4.932166647944069e-17,
+        "contact_reversal_error_S_cm2": 5.847270044759084e-10
+      },
+      {
+        "internal_V": 0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00141839498,
+          0.00239420965
+        ],
+        "reflected": [
+          34.3416234,
+          0.000789390338
+        ],
+        "physical": [
+          34.24707998197744,
+          0.0007840817993250141
+        ],
+        "flux": [
+          34.24707998197725,
+          0.0007840818024690521
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014703072920937766,
+          0.002409142224467039
+        ],
+        "reversed_physical": [
+          34.24707998198541,
+          0.0007840813116673917
+        ],
+        "complex_admittance_error_S_cm2": 3.1440379835636604e-12,
+        "current_spread_error_S_cm2": 4.0729075951713076e-16,
+        "contact_reversal_error_S_cm2": 4.876576224253467e-10
+      },
+      {
+        "internal_V": 0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00144134955,
+          0.00242525683
+        ],
+        "reflected": [
+          37.4157658,
+          0.000886067702
+        ],
+        "physical": [
+          37.30030563752379,
+          0.0008756704530099553
+        ],
+        "flux": [
+          37.30030563752339,
+          0.0008756704640478299
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014980778059920645,
+          0.002440803107530308
+        ],
+        "reversed_physical": [
+          37.300305637529505,
+          0.0008756701296865411
+        ],
+        "complex_admittance_error_S_cm2": 1.103787461028374e-11,
+        "current_spread_error_S_cm2": 2.8415728960352113e-16,
+        "contact_reversal_error_S_cm2": 3.233234142857461e-10
+      },
+      {
+        "internal_V": 0.3,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00146666141,
+          0.00246552073
+        ],
+        "reflected": [
+          41.5370383,
+          0.0014026109
+        ],
+        "physical": [
+          41.39613569223932,
+          0.0013847399739763365
+        ],
+        "flux": [
+          41.396135692239255,
+          0.001384739972515747
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0015296674852915656,
+          0.002481789701224177
+        ],
+        "reversed_physical": [
+          41.3961356922385,
+          0.001384739989842767
+        ],
+        "complex_admittance_error_S_cm2": 1.4605894624702512e-12,
+        "current_spread_error_S_cm2": 2.3272582655514514e-15,
+        "contact_reversal_error_S_cm2": 1.5866430573534363e-11
+      },
+      {
+        "internal_V": 0.4,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          -0.00164317123,
+          0.00277415635
+        ],
+        "reflected": [
+          47.5425476,
+          0.0199450603
+        ],
+        "physical": [
+          47.377344912458845,
+          0.019939718042593854
+        ],
+        "flux": [
+          47.377344912458845,
+          0.019939718041795552
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0017166125786333595,
+          0.0027936686058066713
+        ],
+        "reversed_physical": [
+          47.377344912455904,
+          0.019939718192770746
+        ],
+        "complex_admittance_error_S_cm2": 7.983023964097669e-13,
+        "current_spread_error_S_cm2": 5.07580563362725e-15,
+        "contact_reversal_error_S_cm2": 1.501768917669027e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000.0,
+        "scan": "cf",
+        "native": [
+          -0.00139556677,
+          0.0023661175
+        ],
+        "reflected": [
+          31.9292399,
+          0.000721365631
+        ],
+        "physical": [
+          31.827125406049444,
+          0.0007184483886826682
+        ],
+        "flux": [
+          31.827125406049404,
+          0.0007184483922489728
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014437416479933282,
+          0.00238041514030014
+        ],
+        "reversed_physical": [
+          31.827125406055625,
+          0.0007184480185747423
+        ],
+        "complex_admittance_error_S_cm2": 3.566304586713484e-12,
+        "current_spread_error_S_cm2": 2.276839082738067e-17,
+        "contact_reversal_error_S_cm2": 3.7010792586049597e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 3162.27766,
+        "scan": "cf",
+        "native": [
+          -0.00139556678,
+          0.00236612709
+        ],
+        "reflected": [
+          31.9292399,
+          0.000721365807
+        ],
+        "physical": [
+          31.827125406046243,
+          0.0007184485687300591
+        ],
+        "flux": [
+          31.82712540604644,
+          0.0007184485675162186
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014437416476784247,
+          0.002380415120447349
+        ],
+        "reversed_physical": [
+          31.827125406052467,
+          0.0007184481916195248
+        ],
+        "complex_admittance_error_S_cm2": 1.2138405515168767e-12,
+        "current_spread_error_S_cm2": 2.905682049843217e-17,
+        "contact_reversal_error_S_cm2": 3.771105343145504e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 10000.0,
+        "scan": "cf",
+        "native": [
+          -0.00139556677,
+          0.00236611683
+        ],
+        "reflected": [
+          31.9292399,
+          0.000721367566
+        ],
+        "physical": [
+          31.82712540601678,
+          0.0007184503178123336
+        ],
+        "flux": [
+          31.827125406016727,
+          0.0007184503201889649
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014437416431479517,
+          0.002380414921918295
+        ],
+        "reversed_physical": [
+          31.827125406021413,
+          0.0007184500175375262
+        ],
+        "complex_admittance_error_S_cm2": 2.376631335311331e-12,
+        "current_spread_error_S_cm2": 2.8202597354506065e-17,
+        "contact_reversal_error_S_cm2": 3.002748074060918e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 31622.7766,
+        "scan": "cf",
+        "native": [
+          -0.00139556671,
+          0.0023660887
+        ],
+        "reflected": [
+          31.9292399,
+          0.000721385152
+        ],
+        "physical": [
+          31.827125405719745,
+          0.0007184678459009118
+        ],
+        "flux": [
+          31.82712540571971,
+          0.0007184678469167525
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014437415981490129,
+          0.002380412936628232
+        ],
+        "reversed_physical": [
+          31.82712540572543,
+          0.000718467466909535
+        ],
+        "complex_admittance_error_S_cm2": 1.015840731863441e-12,
+        "current_spread_error_S_cm2": 4.9399777603250166e-17,
+        "contact_reversal_error_S_cm2": 3.7899137680317745e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cf",
+        "native": [
+          -0.00139556626,
+          0.00236608455
+        ],
+        "reflected": [
+          31.9292399,
+          0.000721561021
+        ],
+        "physical": [
+          31.827125402749438,
+          0.0007186431137044307
+        ],
+        "flux": [
+          31.827125402749452,
+          0.0007186431141939135
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014437411486324387,
+          0.002380393083728226
+        ],
+        "reversed_physical": [
+          31.827125402758412,
+          0.0007186425664644928
+        ],
+        "complex_admittance_error_S_cm2": 4.89482803297303e-13,
+        "current_spread_error_S_cm2": 4.83087201711503e-17,
+        "contact_reversal_error_S_cm2": 5.472399378556406e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 316227.766,
+        "scan": "cf",
+        "native": [
+          -0.00139556171,
+          0.00236592595
+        ],
+        "reflected": [
+          31.9292399,
+          0.000723319708
+        ],
+        "physical": [
+          31.827125373047167,
+          0.0007203957846972063
+        ],
+        "flux": [
+          31.827125373047206,
+          0.0007203957869632589
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014437366527721273,
+          0.0023801945547293787
+        ],
+        "reversed_physical": [
+          31.82712537306108,
+          0.0007203949105333409
+        ],
+        "complex_admittance_error_S_cm2": 2.2660525810174283e-12,
+        "current_spread_error_S_cm2": 1.3010426069826053e-16,
+        "contact_reversal_error_S_cm2": 8.741638658627798e-10
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000000.0,
+        "scan": "cf",
+        "native": [
+          -0.00139551616,
+          0.00236390422
+        ],
+        "reflected": [
+          31.9292396,
+          0.000740906575
+        ],
+        "physical": [
+          31.827125076024497,
+          0.0007379225153727294
+        ],
+        "flux": [
+          31.827125076024515,
+          0.0007379225144374855
+        ],
+        "split_reservoir_diagnostic": [
+          -0.0014436916940728432,
+          0.0023782092649466597
+        ],
+        "reversed_physical": [
+          31.82712507603072,
+          0.0007379221165623464
+        ],
+        "complex_admittance_error_S_cm2": 9.352439678580713e-13,
+        "current_spread_error_S_cm2": 3.648720325232298e-16,
+        "contact_reversal_error_S_cm2": 3.988103849614081e-10
+      }
+    ]
+  },
+  "cdte": {
+    "max_check_ratio": 0.0028114199100224405,
+    "errors": {
+      "physical": {
+        "native_Cv_nF_cm2": 29.573871707534465,
+        "native_Gv_S_cm2": 0.000820220661184151,
+        "reflected_Cv_nF_cm2": 0.09001215120386163,
+        "reflected_Gv_S_cm2": 1.2515978684151025e-05,
+        "native_Cf_nF_cm2": 23.886847594353597,
+        "native_Gf_S_cm2": 0.0007924094794811625,
+        "reflected_Cf_nF_cm2": 0.06037816295481235,
+        "reflected_Gf_S_cm2": 4.974382966029369e-06
+      },
+      "split_reservoir_diagnostic": {
+        "native_Cv_nF_cm2": 2.4446773281901852e-05,
+        "native_Gv_S_cm2": 1.2675096748146952e-07,
+        "reflected_Cv_nF_cm2": 29.64342348267328,
+        "reflected_Gv_S_cm2": 0.0008076127668088475,
+        "native_Cf_nF_cm2": 1.9815332494848995e-05,
+        "native_Gf_S_cm2": 3.136937826917597e-08,
+        "reflected_Cf_nF_cm2": 23.94724548764413,
+        "reflected_Gf_S_cm2": 0.0007875229635217309
+      },
+      "reversed_physical": {
+        "native_Cv_nF_cm2": 29.573871707543606,
+        "native_Gv_S_cm2": 0.0008202206056564323,
+        "reflected_Cv_nF_cm2": 0.09001215120636985,
+        "reflected_Gv_S_cm2": 1.2515923156432318e-05,
+        "native_Cf_nF_cm2": 23.886847594350083,
+        "native_Gf_S_cm2": 0.0007924094252990441,
+        "reflected_Cf_nF_cm2": 0.06037816294717757,
+        "reflected_Gf_S_cm2": 4.974405919620653e-06
+      }
+    },
+    "misses": {
+      "physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "split_reservoir_diagnostic": [
+        "reflected_Cv_nF_cm2",
+        "reflected_Gv_S_cm2",
+        "reflected_Cf_nF_cm2",
+        "reflected_Gf_S_cm2"
+      ],
+      "reversed_physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ]
+    },
+    "samples": [
+      {
+        "internal_V": -0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00117146123,
+          3.00804643e-05
+        ],
+        "reflected": [
+          22.0976903,
+          0.00062571139
+        ],
+        "physical": [
+          22.02678332379158,
+          0.0006284132616379642
+        ],
+        "flux": [
+          22.02678332379157,
+          0.0006284132617311862
+        ],
+        "split_reservoir_diagnostic": [
+          0.0011527792762689036,
+          2.995371333251853e-05
+        ],
+        "reversed_physical": [
+          22.026783323792284,
+          0.0006284132578022844
+        ],
+        "complex_admittance_error_S_cm2": 9.322197987311104e-14,
+        "current_spread_error_S_cm2": 3.140616126534241e-16,
+        "contact_reversal_error_S_cm2": 3.835679846145465e-12
+      },
+      {
+        "internal_V": -0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.0012117283,
+          3.19608637e-05
+        ],
+        "reflected": [
+          22.9625405,
+          0.00065088284
+        ],
+        "physical": [
+          22.872528348796138,
+          0.0006540301707218922
+        ],
+        "flux": [
+          22.8725283487962,
+          0.0006540301704391077
+        ],
+        "split_reservoir_diagnostic": [
+          0.0011910313867945087,
+          3.191474559794954e-05
+        ],
+        "reversed_physical": [
+          22.87252834879363,
+          0.0006540301932259405
+        ],
+        "complex_admittance_error_S_cm2": 2.827845407882247e-13,
+        "current_spread_error_S_cm2": 5.811364099686434e-17,
+        "contact_reversal_error_S_cm2": 2.2504048267710388e-11
+      },
+      {
+        "internal_V": -0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00125744596,
+          3.41216649e-05
+        ],
+        "reflected": [
+          23.9484829,
+          0.000679968324
+        ],
+        "physical": [
+          23.888104820074712,
+          0.0006849415137980914
+        ],
+        "flux": [
+          23.88810482007479,
+          0.0006849415136335849
+        ],
+        "split_reservoir_diagnostic": [
+          0.0012376331060352807,
+          3.410809533340206e-05
+        ],
+        "reversed_physical": [
+          23.88810482008455,
+          0.0006849414431781338
+        ],
+        "complex_admittance_error_S_cm2": 1.6450654439999374e-13,
+        "current_spread_error_S_cm2": 1.522066942183418e-16,
+        "contact_reversal_error_S_cm2": 7.061995785171109e-11
+      },
+      {
+        "internal_V": 0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00130862101,
+          3.6547368e-05
+        ],
+        "reflected": [
+          25.0550145,
+          0.000712930589
+        ],
+        "physical": [
+          25.031530233555383,
+          0.0007199256301329575
+        ],
+        "flux": [
+          25.031530233555195,
+          0.0007199256303810597
+        ],
+        "split_reservoir_diagnostic": [
+          0.0012900396379554437,
+          3.656171679989263e-05
+        ],
+        "reversed_physical": [
+          25.031530233545478,
+          0.0007199256967567805
+        ],
+        "complex_admittance_error_S_cm2": 2.481022395608922e-13,
+        "current_spread_error_S_cm2": 3.1264939362782765e-16,
+        "contact_reversal_error_S_cm2": 6.662382328569243e-11
+      },
+      {
+        "internal_V": 0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00136808534,
+          3.9276839e-05
+        ],
+        "reflected": [
+          26.3361128,
+          0.000751588628
+        ],
+        "physical": [
+          26.28475077324467,
+          0.0007591607973277266
+        ],
+        "flux": [
+          26.28475077324458,
+          0.0007591607976609474
+        ],
+        "split_reservoir_diagnostic": [
+          0.0013470354246494782,
+          3.9311772994208664e-05
+        ],
+        "reversed_physical": [
+          26.284750773247097,
+          0.0007591607822986691
+        ],
+        "complex_admittance_error_S_cm2": 3.3322086931586754e-13,
+        "current_spread_error_S_cm2": 3.0793059576644835e-17,
+        "contact_reversal_error_S_cm2": 1.5029057502824293e-11
+      },
+      {
+        "internal_V": 0.3,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00143826758,
+          4.23753929e-05
+        ],
+        "reflected": [
+          27.8416613,
+          0.000797646987
+        ],
+        "physical": [
+          27.755639177077,
+          0.0008065556264014748
+        ],
+        "flux": [
+          27.75563917707704,
+          0.000806555626310595
+        ],
+        "split_reservoir_diagnostic": [
+          0.0014142356425088072,
+          4.243104755060239e-05
+        ],
+        "reversed_physical": [
+          27.75563917709795,
+          0.0008065555001236055
+        ],
+        "complex_admittance_error_S_cm2": 9.087978090668e-14,
+        "current_spread_error_S_cm2": 1.606423617137255e-16,
+        "contact_reversal_error_S_cm2": 1.2627786992368768e-10
+      },
+      {
+        "internal_V": 0.4,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.0015227641,
+          4.59303825e-05
+        ],
+        "reflected": [
+          29.6449218,
+          0.000853635065
+        ],
+        "physical": [
+          29.575394471634464,
+          0.000866151043684151
+        ],
+        "flux": [
+          29.575394471634414,
+          0.0008661510439919546
+        ],
+        "split_reservoir_diagnostic": [
+          0.0014983173267180982,
+          4.602229819115247e-05
+        ],
+        "reversed_physical": [
+          29.575394471643605,
+          0.0008661509881564323
+        ],
+        "complex_admittance_error_S_cm2": 3.07803588889616e-13,
+        "current_spread_error_S_cm2": 5.482398729877694e-16,
+        "contact_reversal_error_S_cm2": 5.5527719004692223e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000.0,
+        "scan": "cf",
+        "native": [
+          0.00125742149,
+          3.42684392e-05
+        ],
+        "reflected": [
+          23.9484831,
+          0.000678673765
+        ],
+        "physical": [
+          23.888105015843596,
+          0.0006836481479660293
+        ],
+        "flux": [
+          23.888105015843575,
+          0.0006836481478920481
+        ],
+        "split_reservoir_diagnostic": [
+          0.0012376123558729061,
+          3.4244332282954494e-05
+        ],
+        "reversed_physical": [
+          23.888105015840083,
+          0.0006836481709196206
+        ],
+        "complex_admittance_error_S_cm2": 7.398118576093133e-14,
+        "current_spread_error_S_cm2": 1.4528311386916483e-16,
+        "contact_reversal_error_S_cm2": 2.2953591284635202e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 3162.27766,
+        "scan": "cf",
+        "native": [
+          0.00125742152,
+          3.42719501e-05
+        ],
+        "reflected": [
+          23.9484831,
+          0.000678674931
+        ],
+        "physical": [
+          23.8881050156673,
+          0.0006836493119820575
+        ],
+        "flux": [
+          23.888105015667332,
+          0.0006836493120376601
+        ],
+        "split_reservoir_diagnostic": [
+          0.0012376123744982693,
+          3.424420965743479e-05
+        ],
+        "reversed_physical": [
+          23.88810501566808,
+          0.0006836493082935449
+        ],
+        "complex_admittance_error_S_cm2": 5.560254947820374e-14,
+        "current_spread_error_S_cm2": 2.1326290493506953e-16,
+        "contact_reversal_error_S_cm2": 3.688512603022109e-12
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 10000.0,
+        "scan": "cf",
+        "native": [
+          0.00125742171,
+          3.42677766e-05
+        ],
+        "reflected": [
+          23.9484831,
+          0.000678686583
+        ],
+        "physical": [
+          23.888105013905193,
+          0.000683660953594127
+        ],
+        "flux": [
+          23.888105013905257,
+          0.0006836609534935124
+        ],
+        "split_reservoir_diagnostic": [
+          0.001237612561104271,
+          3.424298340225196e-05
+        ],
+        "reversed_physical": [
+          23.888105013900596,
+          0.0006836609851358709
+        ],
+        "complex_admittance_error_S_cm2": 1.0061461220366503e-13,
+        "current_spread_error_S_cm2": 3.9605905360895477e-16,
+        "contact_reversal_error_S_cm2": 3.154174382749968e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 31622.7766,
+        "scan": "cf",
+        "native": [
+          0.00125742358,
+          3.425346e-05
+        ],
+        "reflected": [
+          23.9484831,
+          0.000678803105
+        ],
+        "physical": [
+          23.88810499628429,
+          0.0006837773681208232
+        ],
+        "flux": [
+          23.888104996284312,
+          0.0006837773680526221
+        ],
+        "split_reservoir_diagnostic": [
+          0.0012376144290041167,
+          3.423072085043366e-05
+        ],
+        "reversed_physical": [
+          23.888104996292054,
+          0.0006837773131626635
+        ],
+        "complex_admittance_error_S_cm2": 6.820108727678287e-14,
+        "current_spread_error_S_cm2": 1.3169665038777586e-16,
+        "contact_reversal_error_S_cm2": 5.495815968109035e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cf",
+        "native": [
+          0.00125744231,
+          3.41292541e-05
+        ],
+        "reflected": [
+          23.9484829,
+          0.000679968323
+        ],
+        "physical": [
+          23.8881048200748,
+          0.0006849415136227722
+        ],
+        "flux": [
+          23.888104820074783,
+          0.0006849415136336087
+        ],
+        "split_reservoir_diagnostic": [
+          0.0012376331060352807,
+          3.410809533340207e-05
+        ],
+        "reversed_physical": [
+          23.88810482007086,
+          0.0006849415434245558
+        ],
+        "complex_admittance_error_S_cm2": 1.0836499097359086e-14,
+        "current_spread_error_S_cm2": 1.7566487713043133e-16,
+        "contact_reversal_error_S_cm2": 2.980178364809732e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 316227.766,
+        "scan": "cf",
+        "native": [
+          0.00125762964,
+          3.28939368e-05
+        ],
+        "reflected": [
+          23.9484812,
+          0.000691620509
+        ],
+        "physical": [
+          23.888103057979684,
+          0.0006965829683930459
+        ],
+        "flux": [
+          23.888103057979702,
+          0.0006965829683954751
+        ],
+        "split_reservoir_diagnostic": [
+          0.0012378198772979108,
+          3.2881840280526426e-05
+        ],
+        "reversed_physical": [
+          23.888103057985752,
+          0.0006965829192764585
+        ],
+        "complex_admittance_error_S_cm2": 2.4294027171550997e-15,
+        "current_spread_error_S_cm2": 1.3088332174002414e-16,
+        "contact_reversal_error_S_cm2": 4.911658890538558e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000000.0,
+        "scan": "cf",
+        "native": [
+          0.00125950292,
+          2.05879321e-05
+        ],
+        "reflected": [
+          23.9484636,
+          0.000808142265
+        ],
+        "physical": [
+          23.888085437045188,
+          0.0008129974115811625
+        ],
+        "flux": [
+          23.888085437045213,
+          0.0008129974114724401
+        ],
+        "split_reservoir_diagnostic": [
+          0.001239687587505151,
+          2.0619301478269175e-05
+        ],
+        "reversed_physical": [
+          23.888085437052823,
+          0.0008129973573990442
+        ],
+        "complex_admittance_error_S_cm2": 1.0872251193617958e-13,
+        "current_spread_error_S_cm2": 4.893895973180158e-16,
+        "contact_reversal_error_S_cm2": 5.418213957111411e-11
+      }
+    ]
+  },
+  "cigs": {
+    "max_check_ratio": 0.0019023157190883068,
+    "errors": {
+      "physical": {
+        "native_Cv_nF_cm2": 44.05673463006066,
+        "native_Gv_S_cm2": 0.0012958578120606191,
+        "reflected_Cv_nF_cm2": 0.1366845908993426,
+        "reflected_Gv_S_cm2": 2.9394134960619147e-05,
+        "native_Cf_nF_cm2": 32.017413603437646,
+        "native_Gf_S_cm2": 0.0012924315740483886,
+        "reflected_Cf_nF_cm2": 0.08878697890981613,
+        "reflected_Gf_S_cm2": 1.0024965408801157e-05
+      },
+      "split_reservoir_diagnostic": {
+        "native_Cv_nF_cm2": 2.8226900065373046e-05,
+        "native_Gv_S_cm2": 3.057668561818518e-07,
+        "reflected_Cv_nF_cm2": 44.193447447860066,
+        "reflected_Gv_S_cm2": 0.0012661579102438182,
+        "native_Cf_nF_cm2": 1.8008028586875835e-05,
+        "native_Gf_S_cm2": 3.58656391931945e-06,
+        "reflected_Cf_nF_cm2": 32.106218514403565,
+        "reflected_Gf_S_cm2": 0.0012868216329193194
+      },
+      "reversed_physical": {
+        "native_Cv_nF_cm2": 44.05673463005195,
+        "native_Gv_S_cm2": 0.0012958578324747932,
+        "reflected_Cv_nF_cm2": 0.13668459090805385,
+        "reflected_Gv_S_cm2": 2.9394155374793188e-05,
+        "native_Cf_nF_cm2": 32.017413603430875,
+        "native_Gf_S_cm2": 0.0012924315710356675,
+        "reflected_Cf_nF_cm2": 0.08878697891044851,
+        "reflected_Gf_S_cm2": 1.0024988015546409e-05
+      }
+    },
+    "misses": {
+      "physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "split_reservoir_diagnostic": [
+        "reflected_Cv_nF_cm2",
+        "reflected_Gv_S_cm2",
+        "reflected_Cf_nF_cm2",
+        "reflected_Gf_S_cm2"
+      ],
+      "reversed_physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ]
+    },
+    "samples": [
+      {
+        "internal_V": -0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00274132625,
+          2.91434976e-05
+        ],
+        "reflected": [
+          28.8860002,
+          0.000818809868
+        ],
+        "physical": [
+          28.80964028188514,
+          0.0008248628115310594
+        ],
+        "flux": [
+          28.809640281885166,
+          0.0008248628115085085
+        ],
+        "split_reservoir_diagnostic": [
+          0.0027270397286928002,
+          2.9143791516473548e-05
+        ],
+        "reversed_physical": [
+          28.809640281879386,
+          0.0008248628334805159
+        ],
+        "complex_admittance_error_S_cm2": 2.255086735680305e-14,
+        "current_spread_error_S_cm2": 1.7013616103030144e-16,
+        "contact_reversal_error_S_cm2": 2.194945687350311e-11
+      },
+      {
+        "internal_V": -0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00286148962,
+          3.15924468e-05
+        ],
+        "reflected": [
+          30.3695156,
+          0.000862082829
+        ],
+        "physical": [
+          30.27087951275578,
+          0.0008695572552414407
+        ],
+        "flux": [
+          30.27087951275576,
+          0.000869557255189005
+        ],
+        "split_reservoir_diagnostic": [
+          0.002843466612160045,
+          3.167591633784589e-05
+        ],
+        "reversed_physical": [
+          30.270879512756093,
+          0.0008695572531952074
+        ],
+        "complex_admittance_error_S_cm2": 5.243570438179875e-14,
+        "current_spread_error_S_cm2": 1.2674337308266292e-16,
+        "contact_reversal_error_S_cm2": 2.0462333095452383e-12
+      },
+      {
+        "internal_V": -0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00300198493,
+          3.4462093e-05
+        ],
+        "reflected": [
+          32.1092012,
+          0.000913869186
+        ],
+        "physical": [
+          32.02041424320937,
+          0.0009238858673925157
+        ],
+        "flux": [
+          32.02041424320936,
+          0.0009238858674040219
+        ],
+        "split_reservoir_diagnostic": [
+          0.0029840146739939727,
+          3.45902137746851e-05
+        ],
+        "reversed_physical": [
+          32.02041424320513,
+          0.0009238858824823931
+        ],
+        "complex_admittance_error_S_cm2": 1.150620868333381e-14,
+        "current_spread_error_S_cm2": 3.3414963205867244e-16,
+        "contact_reversal_error_S_cm2": 1.5089877608677868e-11
+      },
+      {
+        "internal_V": 0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00316826094,
+          3.78113846e-05
+        ],
+        "reflected": [
+          34.1682481,
+          0.000976013203
+        ],
+        "physical": [
+          34.078951217771156,
+          0.0009890601744709545
+        ],
+        "flux": [
+          34.078951217771085,
+          0.0009890601745025287
+        ],
+        "split_reservoir_diagnostic": [
+          0.00314937448064446,
+          3.797201153116784e-05
+        ],
+        "reversed_physical": [
+          34.078951217776975,
+          0.0009890601561087212
+        ],
+        "complex_admittance_error_S_cm2": 3.1574167881187045e-14,
+        "current_spread_error_S_cm2": 5.996137941562926e-17,
+        "contact_reversal_error_S_cm2": 1.8362233755907414e-11
+      },
+      {
+        "internal_V": 0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00337407063,
+          4.17529688e-05
+        ],
+        "reflected": [
+          36.6984909,
+          0.0010537552
+        ],
+        "physical": [
+          36.58835903592282,
+          0.0010704848086363413
+        ],
+        "flux": [
+          36.58835903592295,
+          0.0010704848085652404
+        ],
+        "split_reservoir_diagnostic": [
+          0.003351996124964231,
+          4.194940572597126e-05
+        ],
+        "reversed_physical": [
+          36.58835903591285,
+          0.0010704848361225612
+        ],
+        "complex_admittance_error_S_cm2": 7.110093904807517e-14,
+        "current_spread_error_S_cm2": 3.2376135864305236e-16,
+        "contact_reversal_error_S_cm2": 2.748622061152898e-11
+      },
+      {
+        "internal_V": 0.3,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00363812368,
+          4.64793799e-05
+        ],
+        "reflected": [
+          39.9136906,
+          0.00115557208
+        ],
+        "physical": [
+          39.80228054328346,
+          0.0011780217581293085
+        ],
+        "flux": [
+          39.802280543283665,
+          0.0011780217580562515
+        ],
+        "split_reservoir_diagnostic": [
+          0.003614473079340705,
+          4.672331730115953e-05
+        ],
+        "reversed_physical": [
+          39.80228054328127,
+          0.0011780217639198174
+        ],
+        "complex_admittance_error_S_cm2": 7.305712460892791e-14,
+        "current_spread_error_S_cm2": 1.0997466197602223e-16,
+        "contact_reversal_error_S_cm2": 5.790509077365686e-12
+      },
+      {
+        "internal_V": 0.4,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00399367904,
+          5.24476529e-05
+        ],
+        "reflected": [
+          44.1974129,
+          0.00131891133
+        ],
+        "physical": [
+          44.06072830910066,
+          0.0013483054649606192
+        ],
+        "flux": [
+          44.06072830910086,
+          0.001348305464873902
+        ],
+        "split_reservoir_diagnostic": [
+          0.003965452139934627,
+          5.2753419756181854e-05
+        ],
+        "reversed_physical": [
+          44.06072830909195,
+          0.0013483054853747933
+        ],
+        "complex_admittance_error_S_cm2": 8.671739370093958e-14,
+        "current_spread_error_S_cm2": 6.818257744131997e-16,
+        "contact_reversal_error_S_cm2": 2.0414174774560736e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000.0,
+        "scan": "cf",
+        "native": [
+          0.00300185322,
+          3.48455526e-05
+        ],
+        "reflected": [
+          32.1092024,
+          0.000910138574
+        ],
+        "physical": [
+          32.020415456657645,
+          0.0009201635394088011
+        ],
+        "flux": [
+          32.02041545665786,
+          0.000920163539129526
+        ],
+        "split_reservoir_diagnostic": [
+          0.0029838855964348346,
+          3.4975801677998315e-05
+        ],
+        "reversed_physical": [
+          32.02041545665087,
+          0.0009201635620155464
+        ],
+        "complex_admittance_error_S_cm2": 2.79275192384792e-13,
+        "current_spread_error_S_cm2": 2.1575623402719415e-16,
+        "contact_reversal_error_S_cm2": 2.2606745251866982e-11
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 3162.27766,
+        "scan": "cf",
+        "native": [
+          0.00300185333,
+          3.4844644e-05
+        ],
+        "reflected": [
+          32.1092024,
+          0.000910141932
+        ],
+        "physical": [
+          32.02041545556548,
+          0.0009201668897411476
+        ],
+        "flux": [
+          32.020415455565654,
+          0.0009201668895603977
+        ],
+        "split_reservoir_diagnostic": [
+          0.0029838857126398793,
+          3.49754546141572e-05
+        ],
+        "reversed_physical": [
+          32.02041545556454,
+          0.0009201668929700315
+        ],
+        "complex_admittance_error_S_cm2": 1.8074983787546636e-13,
+        "current_spread_error_S_cm2": 4.2511568565714853e-16,
+        "contact_reversal_error_S_cm2": 3.2288839571353227e-12
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 10000.0,
+        "scan": "cf",
+        "native": [
+          0.0030018545,
+          3.48425414e-05
+        ],
+        "reflected": [
+          32.1092024,
+          0.000910175511
+        ],
+        "physical": [
+          32.02041544464346,
+          0.0009202003939364522
+        ],
+        "flux": [
+          32.02041544464352,
+          0.0009202003938662043
+        ],
+        "split_reservoir_diagnostic": [
+          0.0029838868745029087,
+          3.4971983975746234e-05
+        ],
+        "reversed_physical": [
+          32.02041544464545,
+          0.0009202003880873879
+        ],
+        "complex_admittance_error_S_cm2": 7.024784408579097e-14,
+        "current_spread_error_S_cm2": 5.580403748375146e-16,
+        "contact_reversal_error_S_cm2": 5.849064289808481e-12
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 31622.7766,
+        "scan": "cf",
+        "native": [
+          0.00300186615,
+          3.48080668e-05
+        ],
+        "reflected": [
+          32.1092023,
+          0.0009105113
+        ],
+        "physical": [
+          32.02041533542209,
+          0.0009205354370425815
+        ],
+        "flux": [
+          32.02041533542221,
+          0.0009205354369290427
+        ],
+        "split_reservoir_diagnostic": [
+          0.002983898492756019,
+          3.4937277591841245e-05
+        ],
+        "reversed_physical": [
+          32.0204153354222,
+          0.0009205354379970025
+        ],
+        "complex_admittance_error_S_cm2": 1.135387383022766e-13,
+        "current_spread_error_S_cm2": 2.832268123112254e-16,
+        "contact_reversal_error_S_cm2": 9.54421004301071e-13
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cf",
+        "native": [
+          0.00300198269,
+          3.44609137e-05
+        ],
+        "reflected": [
+          32.1092012,
+          0.000913869186
+        ],
+        "physical": [
+          32.02041424320929,
+          0.0009238858674602949
+        ],
+        "flux": [
+          32.020414243209366,
+          0.0009238858674040275
+        ],
+        "split_reservoir_diagnostic": [
+          0.0029840146740381475,
+          3.4590213774686185e-05
+        ],
+        "reversed_physical": [
+          32.02041424321165,
+          0.0009238858590710087
+        ],
+        "complex_admittance_error_S_cm2": 5.62675116314981e-14,
+        "current_spread_error_S_cm2": 3.892592021439723e-16,
+        "contact_reversal_error_S_cm2": 8.389286358315515e-12
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 316227.766,
+        "scan": "cf",
+        "native": [
+          0.00300314815,
+          3.09756867e-05
+        ],
+        "reflected": [
+          32.1091903,
+          0.000947448038
+        ],
+        "physical": [
+          32.020403321090185,
+          0.0009573901575485158
+        ],
+        "flux": [
+          32.02040332109038,
+          0.000957390157330022
+        ],
+        "split_reservoir_diagnostic": [
+          0.0029851764833045136,
+          3.111957779523119e-05
+        ],
+        "reversed_physical": [
+          32.02040332108955,
+          0.0009573901607681096
+        ],
+        "complex_admittance_error_S_cm2": 2.1849416410109372e-13,
+        "current_spread_error_S_cm2": 4.685810909558701e-16,
+        "contact_reversal_error_S_cm2": 3.219593996193806e-12
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000000.0,
+        "scan": "cf",
+        "native": [
+          0.00301480216,
+          1e-12
+        ],
+        "reflected": [
+          32.1090809,
+          0.00128323507
+        ],
+        "physical": [
+          32.02029410087875,
+          0.0012924315750483886
+        ],
+        "flux": [
+          32.02029410087884,
+          0.0012924315749735613
+        ],
+        "split_reservoir_diagnostic": [
+          0.002996794131413124,
+          -3.5865629193194504e-06
+        ],
+        "reversed_physical": [
+          32.02029410088002,
+          0.0012924315720356675
+        ],
+        "complex_admittance_error_S_cm2": 7.482956722285831e-14,
+        "current_spread_error_S_cm2": 3.515716423887187e-16,
+        "contact_reversal_error_S_cm2": 3.012731753578559e-12
+      }
+    ]
+  },
+  "perovskite": {
+    "max_check_ratio": 9.055103717308013e-05,
+    "errors": {
+      "physical": {
+        "native_Cv_nF_cm2": 41.842574593575634,
+        "native_Gv_S_cm2": 0.001073657220236526,
+        "reflected_Cv_nF_cm2": 0.08603696716336628,
+        "reflected_Gv_S_cm2": 9.676463187526223e-06,
+        "native_Cf_nF_cm2": 34.940045556220234,
+        "native_Gf_S_cm2": 0.0019577892421107574,
+        "reflected_Cf_nF_cm2": 0.049278821580422516,
+        "reflected_Gf_S_cm2": 7.242783110757416e-06
+      },
+      "split_reservoir_diagnostic": {
+        "native_Cv_nF_cm2": 4.127268056440016e-05,
+        "native_Gv_S_cm2": 1.1747961092657832e-08,
+        "reflected_Cv_nF_cm2": 41.904009919319435,
+        "reflected_Gv_S_cm2": 0.0010639690090879072,
+        "native_Cf_nF_cm2": 3.67466001915881e-05,
+        "native_Gf_S_cm2": 0.0001903714321381299,
+        "reflected_Cf_nF_cm2": 34.989282152073926,
+        "reflected_Gf_S_cm2": 0.00214091789113813
+      },
+      "reversed_physical": {
+        "native_Cv_nF_cm2": 41.84257459357749,
+        "native_Gv_S_cm2": 0.001073657218207509,
+        "reflected_Cv_nF_cm2": 0.0860369671639134,
+        "reflected_Gv_S_cm2": 9.676461158509078e-06,
+        "native_Cf_nF_cm2": 34.940045556220156,
+        "native_Gf_S_cm2": 0.001957789241457989,
+        "reflected_Cf_nF_cm2": 0.04927882158007435,
+        "reflected_Gf_S_cm2": 7.242782457989212e-06
+      }
+    },
+    "misses": {
+      "physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ],
+      "split_reservoir_diagnostic": [
+        "reflected_Cv_nF_cm2",
+        "reflected_Gv_S_cm2",
+        "native_Gf_S_cm2",
+        "reflected_Cf_nF_cm2",
+        "reflected_Gf_S_cm2"
+      ],
+      "reversed_physical": [
+        "native_Cv_nF_cm2",
+        "native_Gv_S_cm2",
+        "native_Cf_nF_cm2",
+        "native_Gf_S_cm2"
+      ]
+    },
+    "samples": [
+      {
+        "internal_V": -0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00846357656,
+          -1.1664259e-06
+        ],
+        "reflected": [
+          32.6324449,
+          0.000866781132
+        ],
+        "physical": [
+          32.54640793283664,
+          0.0008697008600149145
+        ],
+        "flux": [
+          32.54640793283668,
+          0.0008697008599944914
+        ],
+        "split_reservoir_diagnostic": [
+          0.008488433632562636,
+          -1.1591618357350277e-06
+        ],
+        "reversed_physical": [
+          32.54640793283609,
+          0.0008697008604835165
+        ],
+        "complex_admittance_error_S_cm2": 2.0423130763017334e-14,
+        "current_spread_error_S_cm2": 6.600512054178148e-17,
+        "contact_reversal_error_S_cm2": 4.686021736238558e-13
+      },
+      {
+        "internal_V": -0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00870643629,
+          -1.15778308e-06
+        ],
+        "reflected": [
+          33.7504327,
+          0.000889947496
+        ],
+        "physical": [
+          33.69768767222992,
+          0.0008942170417098124
+        ],
+        "flux": [
+          33.69768767222992,
+          0.0008942170416904274
+        ],
+        "split_reservoir_diagnostic": [
+          0.008740943414197809,
+          -1.1512440469830427e-06
+        ],
+        "reversed_physical": [
+          33.69768767222968,
+          0.0008942170419552765
+        ],
+        "complex_admittance_error_S_cm2": 1.9384992742954577e-14,
+        "current_spread_error_S_cm2": 6.245089216236807e-17,
+        "contact_reversal_error_S_cm2": 2.4546417826098724e-13
+      },
+      {
+        "internal_V": -0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00897746918,
+          -1.1415772e-06
+        ],
+        "reflected": [
+          34.998285,
+          0.000915977001
+        ],
+        "physical": [
+          34.949011787965354,
+          0.000920910763556914
+        ],
+        "flux": [
+          34.94901178796534,
+          0.0009209107635852435
+        ],
+        "split_reservoir_diagnostic": [
+          0.009013999944308933,
+          -1.1346814426882098e-06
+        ],
+        "reversed_physical": [
+          34.9490117879653,
+          0.000920910763631845
+        ],
+        "complex_admittance_error_S_cm2": 2.832944467531711e-14,
+        "current_spread_error_S_cm2": 7.119898790034939e-17,
+        "contact_reversal_error_S_cm2": 7.493095658279358e-14
+      },
+      {
+        "internal_V": 0.1,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00928123428,
+          -1.1156014e-06
+        ],
+        "reflected": [
+          36.3992527,
+          0.000945341185
+        ],
+        "physical": [
+          36.33185679743903,
+          0.0009505951998111709
+        ],
+        "flux": [
+          36.33185679743908,
+          0.0009505951998002906
+        ],
+        "split_reservoir_diagnostic": [
+          0.009314748246796001,
+          -1.107364291216106e-06
+        ],
+        "reversed_physical": [
+          36.331856797438306,
+          0.000950595200600201
+        ],
+        "complex_admittance_error_S_cm2": 1.0880349377289323e-14,
+        "current_spread_error_S_cm2": 1.038237797259782e-16,
+        "contact_reversal_error_S_cm2": 7.890302114993478e-13
+      },
+      {
+        "internal_V": 0.2,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.00962505726,
+          -1.07653707e-06
+        ],
+        "reflected": [
+          37.9862489,
+          0.000978871474
+        ],
+        "physical": [
+          37.91770626698978,
+          0.000985139521558347
+        ],
+        "flux": [
+          37.91770626698982,
+          0.0009851395215637886
+        ],
+        "split_reservoir_diagnostic": [
+          0.009660150254407971,
+          -1.067455890040291e-06
+        ],
+        "reversed_physical": [
+          37.917706266987416,
+          0.0009851395245155262
+        ],
+        "complex_admittance_error_S_cm2": 5.441664898422131e-15,
+        "current_spread_error_S_cm2": 1.093426357048859e-16,
+        "contact_reversal_error_S_cm2": 2.9571795791908483e-12
+      },
+      {
+        "internal_V": 0.3,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.0100184927,
+          -1.01979221e-06
+        ],
+        "reflected": [
+          39.8042557,
+          0.0010176214
+        ],
+        "physical": [
+          39.749115512238454,
+          0.0010256199332836229
+        ],
+        "flux": [
+          39.74911551223842,
+          0.0010256199332797718
+        ],
+        "split_reservoir_diagnostic": [
+          0.010059066411329375,
+          -1.010038741410088e-06
+        ],
+        "reversed_physical": [
+          39.74911551223804,
+          0.0010256199336693536
+        ],
+        "complex_admittance_error_S_cm2": 3.851142377559475e-15,
+        "current_spread_error_S_cm2": 1.0870282569158816e-16,
+        "contact_reversal_error_S_cm2": 3.857308146399172e-13
+      },
+      {
+        "internal_V": 0.4,
+        "frequency_Hz": 100000.0,
+        "scan": "cv",
+        "native": [
+          0.010474508,
+          -9.38857049e-07
+        ],
+        "reflected": [
+          41.9145257,
+          0.0010630419
+        ],
+        "physical": [
+          41.853049101575635,
+          0.0010727183631875261
+        ],
+        "flux": [
+          41.85304910157573,
+          0.001072718363124867
+        ],
+        "split_reservoir_diagnostic": [
+          0.0105157806805644,
+          -9.271090879073421e-07
+        ],
+        "reversed_physical": [
+          41.85304910157749,
+          0.001072718361158509
+        ],
+        "complex_admittance_error_S_cm2": 6.26591009257208e-14,
+        "current_spread_error_S_cm2": 5.086801607057817e-16,
+        "contact_reversal_error_S_cm2": 2.029017478157037e-12
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000.0,
+        "scan": "cf",
+        "native": [
+          0.0089757197,
+          7.73382979e-07
+        ],
+        "reflected": [
+          34.9982944,
+          0.000905527364
+        ],
+        "physical": [
+          34.94902127592023,
+          0.0009104378047157929
+        ],
+        "flux": [
+          34.94902127592018,
+          0.0009104378046974786
+        ],
+        "split_reservoir_diagnostic": [
+          0.009012247926074657,
+          7.76731235709142e-07
+        ],
+        "reversed_physical": [
+          34.94902127592015,
+          0.0009104378046219031
+        ],
+        "complex_admittance_error_S_cm2": 1.8314234679834877e-14,
+        "current_spread_error_S_cm2": 2.6240058559507256e-17,
+        "contact_reversal_error_S_cm2": 9.388973973416736e-14
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 3162.27766,
+        "scan": "cf",
+        "native": [
+          0.00897572127,
+          7.71677125e-07
+        ],
+        "reflected": [
+          34.9982944,
+          0.00090553677
+        ],
+        "physical": [
+          34.94902126738011,
+          0.0009104472313321945
+        ],
+        "flux": [
+          34.94902126738017,
+          0.0009104472313076253
+        ],
+        "split_reservoir_diagnostic": [
+          0.0090122495030043,
+          7.750107911209441e-07
+        ],
+        "reversed_physical": [
+          34.949021267380274,
+          0.0009104472310610972
+        ],
+        "complex_admittance_error_S_cm2": 2.4569213874833364e-14,
+        "current_spread_error_S_cm2": 1.962405932198763e-17,
+        "contact_reversal_error_S_cm2": 2.71097272255845e-13
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 10000.0,
+        "scan": "cf",
+        "native": [
+          0.00897573702,
+          7.5456744e-07
+        ],
+        "reflected": [
+          34.9982943,
+          0.000905630826
+        ],
+        "physical": [
+          34.94902118197941,
+          0.0009105414974109753
+        ],
+        "flux": [
+          34.94902118197935,
+          0.0009105414974085461
+        ],
+        "split_reservoir_diagnostic": [
+          0.009012265273529439,
+          7.578063453428644e-07
+        ],
+        "reversed_physical": [
+          34.949021181980235,
+          0.0009105414960749478
+        ],
+        "complex_admittance_error_S_cm2": 2.4292672587816476e-15,
+        "current_spread_error_S_cm2": 5.4996415695782275e-17,
+        "contact_reversal_error_S_cm2": 1.3360275352442249e-12
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 31622.7766,
+        "scan": "cf",
+        "native": [
+          0.00897589453,
+          5.82129351e-07
+        ],
+        "reflected": [
+          34.9982935,
+          0.000906571388
+        ],
+        "physical": [
+          34.94902032797209,
+          0.0009114841583581589
+        ],
+        "flux": [
+          34.94902032797197,
+          0.0009114841583731818
+        ],
+        "split_reservoir_diagnostic": [
+          0.00901242297274551,
+          5.857618988319842e-07
+        ],
+        "reversed_physical": [
+          34.949020327972605,
+          0.0009114841575758302
+        ],
+        "complex_admittance_error_S_cm2": 1.5022940395776908e-14,
+        "current_spread_error_S_cm2": 2.6579542976586237e-17,
+        "contact_reversal_error_S_cm2": 7.823287438522154e-13
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 100000.0,
+        "scan": "cf",
+        "native": [
+          0.00897746956,
+          1e-12
+        ],
+        "reflected": [
+          34.998285,
+          0.000915977001
+        ],
+        "physical": [
+          34.9490117879653,
+          0.0009209107635685611
+        ],
+        "flux": [
+          34.949011787965325,
+          0.0009209107635852479
+        ],
+        "split_reservoir_diagnostic": [
+          0.009013999944353106,
+          -1.1346814426880912e-06
+        ],
+        "reversed_physical": [
+          34.94901178796576,
+          0.0009209107629759874
+        ],
+        "complex_admittance_error_S_cm2": 1.66868602008074e-14,
+        "current_spread_error_S_cm2": 1.3083157957764326e-16,
+        "contact_reversal_error_S_cm2": 5.925736946866058e-13
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 316227.766,
+        "scan": "cf",
+        "native": [
+          0.00899321727,
+          1e-12
+        ],
+        "reflected": [
+          34.9982001,
+          0.0010100327
+        ],
+        "physical": [
+          34.94892639452743,
+          0.0010151763732080923
+        ],
+        "flux": [
+          34.94892639452739,
+          0.00101517637322359
+        ],
+        "split_reservoir_diagnostic": [
+          0.009029767070504114,
+          -1.8339002912941808e-05
+        ],
+        "reversed_physical": [
+          34.948926394527575,
+          0.0010151763729148039
+        ],
+        "complex_admittance_error_S_cm2": 1.5498026380419055e-14,
+        "current_spread_error_S_cm2": 2.2985617923302954e-16,
+        "contact_reversal_error_S_cm2": 2.9328854183596684e-13
+      },
+      {
+        "internal_V": 0.0,
+        "frequency_Hz": 1000000.0,
+        "scan": "cf",
+        "native": [
+          0.00915045083,
+          1e-12
+        ],
+        "reflected": [
+          34.9973519,
+          0.00195054646
+        ],
+        "physical": [
+          34.948073078419576,
+          0.0019577892431107574
+        ],
+        "flux": [
+          34.94807307841956,
+          0.0019577892431097564
+        ],
+        "split_reservoir_diagnostic": [
+          0.009187197430191588,
+          -0.00019037143113812991
+        ],
+        "reversed_physical": [
+          34.948073078419924,
+          0.001957789242457989
+        ],
+        "complex_admittance_error_S_cm2": 1.007073839388084e-15,
+        "current_spread_error_S_cm2": 5.280409643342518e-16,
+        "contact_reversal_error_S_cm2": 6.527717941153215e-13
+      }
+    ]
+  }
+}

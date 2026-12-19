@@ -1,0 +1,27 @@
+from pathlib import Path
+import shutil
+here=Path(__file__).resolve().parent
+root=here.parent/'outputs'/'HelioLoop-Device'
+src=here/'ports.py'
+dst=root/'helioloop_device'/'ports.py'
+assert not dst.exists()
+shutil.copyfile(src,dst)
+dst=root/'validation'/'coupled'
+dst.mkdir(exist_ok=True)
+shutil.copyfile(here/'coupled_limits.json',dst/'criteria.json')
+test=(here/'test_ports_review.py').read_text('utf8')
+test=test.replace('import sys','').replace('sys.path[:0] = [str(HERE), str(HERE.parent / "outputs" / "HelioLoop-Device")]','').replace('from ports import PortMap','from helioloop_device.ports import PortMap').replace('HERE / "coupled_limits.json"','HERE.parent / "validation" / "coupled" / "criteria.json"')
+(root/'tests'/'test_ports.py').write_text(test,encoding='utf8')
+report=(here/'PortsReview.md').read_text('utf8')
+report=report[:report.index('From the workspace')] + """Run `python -m pytest -q tests/test_ports.py` to reproduce the three independent checks in this report. Run `python -m validation.coupled.evaluate` separately. That command exits 1 because MS874 misses full coverage. The [results](../validation/coupled/results.json) record all criteria and sensitivity runs. The [measured data and licenses](Experimental.md) are unchanged.
+
+""" + report[report.index("## Signs"):]
+report=report[:report.index("## Recommended")] + """## Review follow-up
+
+The integrated evaluator now enforces every preset limit, including coverage. It separates the primary acceptance run from sensitivity trials and reports the sampled model peak separately. The low-to-high voltage diagonal is invariant under reversal of the input axes. The inverse checks unique endpoint preimages on rank-one segments. Overlapping voltage solutions remain ambiguous, including the three measured queries.
+
+## Using the model
+
+The Python API `PortMap(va, vb, ja, jb)` takes two voltage axes in V and two rectangular current arrays in A/cm², with A along the rows. `invert` accepts current pairs and returns the voltage pairs, covered mask and ambiguity mask. Use `maximum_power()` for unrestricted joint operation and `series_maximum()` for an open common lead. The **Measured tandem map** experiment accepts the same inputs, a `current` array of query pairs, optional `diagonal` and `series` choices. The provided synthetic grid illustrates the input format. It has no calibration significance. The experiment uses only the supplied terminal data. No output of the semiconductor project is incorporated.
+"""
+(root/'docs'/'PortMaps.md').write_text(report,encoding='utf8')

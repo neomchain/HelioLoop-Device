@@ -1,0 +1,86 @@
+from pathlib import Path
+root=Path(__file__).resolve().parent.parent/'outputs'/'HelioLoop-Device'
+brief=Path('ORIGINAL_BRIEF').read_text('utf8')
+items=[x[2:].rstrip(".") for x in brief.splitlines() if x.startswith("- ")]
+assert len(items)==166
+items+=[
+"SCAPS physical AC, all six native orientations at the original limits",
+"Reproduce the original series tandem efficiency with frozen stage-6 branches",
+"Independent experimental tandem prediction, including uncertainty",
+"Spatial and temporal convergence of every coupled model",
+"Carrier and charge conservation over bias, temperature and injection",
+"Photon and full device energy closure",
+"Independent silicon, CdTe, CIGS, perovskite and heterojunction controls",
+"Operator independence, identifiability and experimental uncertainties",
+"Windows x64, Linux x64 and macOS arm64 clean install and launch",
+"Two CPU and 8 GB resource envelope",
+"Pure Python public interfaces and freedom from proprietary runtime",
+"Stable parent simulation adapter and no migration of parent campaigns",
+"Independent review and reproducibility of every positive scientific claim",
+"Optional Intel macOS Monterey compatibility",
+"Conditioning, reproducible random states and numerical failure diagnostics",
+"Extreme traps, high injection, offsets, temperature and reverse bias",
+"Nonlocal tunneling on the resolved device potential",
+"Joint thermionic transfer and charged boundary capture",
+"Multiple coupled interface states and their energy distributions",
+"Self-consistent spatial conversion of metastable centers",
+"Multiple competing optical impurity transitions",
+"Lawfully documented SCAPS deck and session round trips",
+]
+groups={
+0:("Electrical transport","PHYSICS.md","Check device profiles, current continuity and independent parameter sweeps"),
+3:("Boundary transport","docs/Defects.md","Benchmark activated and reflected transport over offsets and temperatures"),
+4:("Barrier transport","docs/Transport.md","Compare flux spectra and turning points to nonlocal reference"),
+7:("Fields and contacts","docs/SCAPS.md","Separate field, barrier, contact and high-injection effects in calibrated structures"),
+15:("Defects","docs/Defects.md","Resolve charge populations and verify independent finite-rate transients"),
+24:("Optical and structural conversion","docs/Transport.md","Acquire controlled subgap and temperature-history measurements"),
+27:("Recombination","docs/Defects.md","Verify integrated and spatial sinks independently at both interfaces"),
+29:("Optical budget","OPTICS.md","Check absolute calibration, spectral boundaries and measured absorption"),
+41:("Materials and editing","docs/Grading.md","Test device and material round trips including graded edges and units"),
+50:("Electrical observables","docs/Verification.md","Check full sweeps and spatial observables across independent heterostructures"),
+60:("Admittance","docs/Flux.md","Compare physical complex currents and calibrated terminal conditions"),
+64:("Measurement interpretation","docs/Methods.md","Use independently calibrated observations with uncertainty"),
+68:("Automation","docs/Methods.md","Replay through Python, CLI and desktop including interruption and export"),
+76:("Interchange and APIs","docs/SCAPS.md","Verify documented interchange and explicitly reject unsupported settings"),
+82:("Tandems","TANDEM.md","Test independent instruments and matched spectra, areas and temperature"),
+95:("Ions and transients","TRANSIENT.md","Verify time refinement and bias history against independent measurements"),
+107:("Stability","PARITY.md","Acquire rate data and blind lifetime sequences"),
+109:("Optical extensions","docs/CrossReview.md","Compare spectral fields and energy closure against independent optical solutions"),
+121:("Extended physics","PARITY.md","Implement missing physics and check analytic and experimental limits"),
+131:("Advanced response","docs/IonicAC.md","Check low and high frequency limits, independently measured phase and bias"),
+133:("Operation","docs/Methods.md","Replay calibrated weather and electrical tracking sequences"),
+141:("Inverse design","PARITY.md","Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty"),
+154:("Distribution","docs/Release.md","Confirm coverage and reproducibility from release archives"),
+166:("Scientific acceptance","docs/Verification.md","Require independent results within prespecified bounds and retain every miss"),
+174:("Release assurance","docs/Release.md","Verify target hardware and trace the exact tested revision"),
+182:("Outstanding SCAPS subproblems","docs/SCAPS.md","Require an independent full-problem reference and verify limiting behavior")}
+missing={93,94,107,108,113,117,118,119,121,122,126,127,128,138,141,142,148,151,179,*range(182,len(items))}
+unverified={19,39,42,47,68,69,70,73,74,79,80,87,88,101,102,104,133,134,135,136,139,143,146,149,150,153,154,155,156,157,158,159,160,161,162,163,164,165,174,176,177}
+special={
+60:("docs/Flux.md","Retain original C targets. Reconcile independent electrode excitation and measured current"),
+61:("docs/Flux.md","Compare signed impedance with exported G and test gain and phase calibration"),
+82:("TANDEM.md","Establish stage-7 inputs and validate physical 2T devices"),
+131:("docs/IonicAC.md","Compare measured mobile-ion impedance trajectories and unsteady initial states"),
+166:("docs/Flux.md","Obtain independent physically matched electrode response without replacing original controls"),
+167:("TANDEM.md","Obtain original branch construction and interpolation metadata"),
+168:("docs/Experimental.md","Require genuinely independent device inputs and held-out terminal observations"),
+175:("docs/Performance.md","Recheck peak RSS and elapsed time on representative coupled workloads"),
+177:("docs/Agent.md","Replay the parent compatibility fixtures with fresh projects")}
+header="""# HelioLoop Device master checklist
+
+The 166 primary feature and delivery entries follow the original brief in order. Subsequent entries cover acceptance conditions and additional unimplemented parts of broader requirements. A row stays open until its whole scope meets the declared criteria under independent review. The narrower quantitative results in [SCAPS coverage](docs/SCAPS.md) and [advanced coverage](PARITY.md) do not close an entire row.
+
+M means missing, P means partial, U means implemented with full independent evidence outstanding. V requires completed evidence and independent review for the full row. Only rows labelled optional are outside the mandatory release gate. The source for this register is this file. See [the current checkpoint](docs/Checkpoint.md) for the next actions. Run `python -m validation.checklist` to audit the ledger or add `--release` to require complete evidence.
+
+"""
+parts=[header]
+for i,item in enumerate(items):
+    if i in groups:
+        title,path,action=groups[i]
+        parts.append(f"\n## {title}\n\n| ID | Scope | State | Requirement | Evidence or gap | Next check |\n|---|---|---|---|---|---|")
+    state='M' if i in missing else 'U' if i in unverified else 'P'
+    p,a=special.get(i,(path,action))
+    scope='optional' if i in (132,179) else 'mandatory'
+    parts.append(f'| H{i+1:03d} | {scope} | {state} | {item} | [Record]({p}) | {a} |')
+(root/'MASTER.md').write_text('\n'.join(parts)+'\n',encoding='utf8')
+print(len(items))

@@ -1,5 +1,9 @@
 # Independent numerical audit
 
+## Unreleased 0.5.0.dev0
+
+See [the native records](checkpoints/README.md) for 251 outcomes per target including the same five strict expected failures. The [selective-contact review](SelectiveReview.md) verifies the analytical solution and effective contact inference. The [new transfer-matrix comparisons](../validation/selective/results.json) fail physical AC and DC limits in every selective-contact case. Further checks include [dependent capture](CaptureReview.md), [multi-species optical balance](PhotoReview.md), [periodic response](Periodic.md), [voltage-driven maps](PortMaps.md) and [stage-6 reconstruction](Reconstruction.md). The controls below are retained.
+
 ## 0.4.0 review
 
 The [physical AC operator](Admittance.md) agrees with a separately assembled [mixed current and density reference](Flux.md) on all 84 small-signal samples. A [new set of black-box experiments](NativeAC.md) reproduces the orientation effect on constant-material films. The original six native AC and reflected comparisons remain mandatory. The diagnostic perturbation and signed impedance measurements are additional evidence. They never change the physical drive or substitute a new reference column in the acceptance run.

@@ -1,0 +1,108 @@
+from pathlib import Path
+import hashlib, json, shutil, subprocess, sys, tarfile, zipfile, xml.etree.ElementTree as ET, struct
+import numpy as np
+base=Path(__file__).resolve().parents[1]
+out=base/"outputs"
+repo=out/"HelioLoop-Device"
+out=out/"0.4.0"
+run=sys.argv[1]
+data=base/"work"/("run-"+run)
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+jobs=json.loads((data/"jobs.json").read_text())
+archives=json.loads((data/"artifacts.json").read_text())
+sha=jobs[0]["head_sha"]
+assert all(j['head_sha']==sha and j["conclusion"]=="success" for j in jobs)
+assert all(item["workflow_run"]["head_sha"]==sha for item in archives)
+local_wheel=next(out.glob("*.whl"))
+def code(p):
+    with zipfile.ZipFile(p) as z:
+        assert z.testzip() is None
+        return {k:z.read(k).replace(b'\r\n',b'\n') for k in z.namelist() if k.startswith("helioloop_device/")}
+source=code(local_wheel)
+assert len(source)>=19
+for filename,contents in source.items():
+    assert (repo/filename).read_bytes().replace(b'\r\n',b'\n')==contents,filename
+curve0=np.loadtxt(base/"work/wheel04-silicon/jv.csv",delimiter=",",skiprows=1)
+def failed(suite):
+    return sorted(t.get('name') for t in suite.findall(".//testcase") if t.find("skipped") is not None)
+local=ET.parse(base/"work/final04.xml").find(".//testsuite")
+total=int(local.get("tests"))
+assert total>190 and int(local.get("failures"))==0 and int(local.get("errors"))==0 and int(local.get("skipped"))==5
+assert failed(local)==sorted(["test_published_tandem_efficiency",
+    "test_experimental_limits[two_terminal-Voc_V]",
+    "test_experimental_limits[three_terminal-VA_rmse_V]",
+    "test_experimental_limits[four_terminal-max_Jsc_mA_cm2]",
+    "test_experimental_limits[four_terminal-PCE_pp]"]),failed(local)
+results={}
+for platform,archive,name in [
+        ("Windows-X64","HelioLoop-Device-Windows-x64.zip","windows-2022"),
+        ("Linux-X64","HelioLoop-Device-Linux-x64.tar.gz","ubuntu-22.04"),
+        ("macOS-ARM64","HelioLoop-Device-macOS-arm64.zip","macos-15")]:
+    bundle=data/("Desktop-"+platform)
+    proof=data/("Evidence-"+platform)
+    measured=data/("Measurements-"+platform)
+    report=ET.parse(next(proof.rglob("results.xml"))).find(".//testsuite")
+    counts={k:int(report.get(k)) for k in ["tests","skipped","errors","failures"]}
+    assert counts==dict(tests=total,skipped=5,errors=0,failures=0),counts
+    assert failed(report)==failed(local)
+    assert all(s.get("type")=="pytest.xfail" for s in report.findall(".//skipped"))
+    scope=json.loads((proof/"scope.json").read_text(encoding="utf-8-sig"))
+    assert scope["requirements"]==188 and scope["frozen_files"]==85
+    assert "test_published_tandem_efficiency" in [x.get("name") for x in report.findall(".//testcase") if x.find("skipped") is not None]
+    assert code(next(bundle.rglob("*.whl")))==source
+    curve=np.loadtxt(next(measured.rglob("jv.csv")),delimiter=",",skiprows=1)
+    assert curve.shape==(21,2)
+    np.testing.assert_allclose(curve[:,0],curve0[:,0],atol=1e-12,rtol=0)
+    np.testing.assert_allclose(curve[:,1],curve0[:,1],atol=1e-8,rtol=0)
+    audit=json.loads((proof/"native-audit.json").read_text())
+    assert not audit['gate_failures'] and len(audit["cases"])==14
+    assert audit["scaps_statistics"]=="legacy-25.9mV"
+    controls={k:dict(max_current_over_peak=row["errors"]["max_current_over_peak"],
+                     targets_missed=row["target_failures"]) for k,row in audit['cases'].items() if "max_current_over_peak" in row['errors']}
+    assert len(controls)==6 and all(all(t.startswith('native_') for t in row["targets_missed"]) for row in controls.values())
+    dc=json.loads((measured/"measurement"/"summary.json").read_text())
+    three=json.loads((measured/"shared"/"summary.json").read_text())
+    assert abs(three["PCE_percent"]-23.553863642133628)<1e-5
+    job=next(j for j in jobs if name in j["name"])
+    payload=next(bundle.rglob(archive))
+    if archive.endswith("zip"):
+        with zipfile.ZipFile(payload) as z:
+            assert not z.testzip()
+            names=z.namelist()
+            if platform.startswith("macOS"):
+                first=z.read("HelioLoop-Device.app/Contents/MacOS/HelioLoop-Device")[:8]
+                assert first==bytes.fromhex("cffaedfe0c000001"),first
+            else:
+                binary=z.read("HelioLoop-Device/HelioLoop-Device.exe")
+                assert binary[:2]==b"MZ" and binary[struct.unpack_from("<I",binary,60)[0]+4:][:2]==b"\x64\x86"
+    else:
+        with tarfile.open(payload) as t:
+            item=t.getmember("HelioLoop-Device/HelioLoop-Device")
+            assert item.mode&0o111
+            first=t.extractfile(item).read(20)
+            assert first[:4]==b"\x7fELF" and first[18:]==b"\x3e\x00"
+            names=t.getnames()
+    assert any(p.endswith("astmg173.csv") for p in names)
+    shutil.copyfile(payload,out/archive)
+    assert digest(out/archive)==digest(payload)
+    results[platform]=dict(job=job["html_url"],runner=name,archive=archive,sha256=digest(payload),size_bytes=payload.stat().st_size,
+        tests=counts,controls=controls,expected_failures=failed(report),max_jv_delta_A_cm2=float(np.max(abs(curve[:,1]-curve0[:,1]))),
+        wheel_sources_and_spectra_match=True,smoke=dc,shared=three,dependency_versions=next(proof.rglob("dependencies.txt")).read_text().splitlines())
+    print(platform,counts,results[platform]["max_jv_delta_A_cm2"],archive)
+doc=repo/"docs"
+(doc/"native-builds.json").write_text(json.dumps(dict(run=run,commit=sha,packages=results,artifacts={a["name"]:a["digest"] for a in archives}),indent=2)+"\n",encoding="utf-8")
+
+evidence=out/'HelioLoop-Device-0.4.0-verification.zip'
+with zipfile.ZipFile(evidence,'w',compression=zipfile.ZIP_DEFLATED) as z:
+    for path in data.rglob('*'):
+        if path.is_file() and path.suffix in ('.json','.csv','.xml','.txt') and not any(t.startswith('Desktop') for t in path.parts):
+            z.write(path,path.relative_to(data).as_posix())
+    for p in (repo/'validation').rglob('*'):
+        if p.is_file() and p.suffix in ('.json','.py','.npz','.csv','.md','.txt'):
+            z.write(p,p.relative_to(repo).as_posix())
+    for p in (repo/'docs').glob('*'):
+        if p.is_file() and p.suffix in ('.json','.md'):
+            z.write(p,p.relative_to(repo).as_posix())
+    for p in ('TANDEM.md','PARITY.md','README.md','MASTER.md','PHYSICS.md','MODEL.md','OPTICS.md','TRANSIENT.md','LICENSE'):
+        z.write(repo/p,p)

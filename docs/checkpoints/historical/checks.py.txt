@@ -1,0 +1,63 @@
+from validation.native import *
+from validation.compare import table
+exe = Path('EXTERNAL_SCAPS_EXECUTABLE')
+template=Path('EXTERNAL_SCAPS_TEMPLATE')
+root=Path('../../work/control-probes').resolve()
+root.mkdir(exist_ok=True)
+def run(name,configs):
+ base=root/name
+ base.mkdir()
+ for f in exe.parent.iterdir():
+    if f.is_file() and (f==exe or f.suffix.lower() in (".uir",".dll",".txt")): shutil.copy2(f,base/f.name)
+    if f.is_dir() and f.name not in ("results","license"):shutil.copytree(f,base/f.name)
+ (base/"results").mkdir()
+ body="""// SCAPS script
+set quitscript.quitSCAPS
+set script_display_mode.fully_suppressed
+"""
+ for label,p,temp,options in configs:
+    m=options.get("mirror",False)
+    bias=options.get("bias",1)
+    side=options.get("side","left")
+    if m: p=replace(p,layers=p.layers[::-1],left_contact=p.right_contact,right_contact=p.left_contact)
+    text=set_field(deck(p,template),"voltage V applied to",str(bias))
+    text=set_field(text,"illuminated from",side)
+    (base/f"def/{label}.def").write_text(text,'latin1')
+    body+=f"""load definitionfile {label}.def
+clear actions
+action workingpoint.temperature {temp}
+action workingpoint.voltage 0
+action workingpoint.frequency 100000
+"""
+    if p.spectrum:
+        wave,photons=p.spectrum[0];width=sum(l.width_um for l in p.layers)
+        alpha=p.layers[0].alpha
+        x=np.linspace(0,width,801)
+        gen=photons*alpha*np.exp(-alpha*x*1e-4)*1e6
+        np.savetxt(base/f'generation/{label}.gen',np.c_[x,gen[::-1] if m else gen],fmt=["%.11f","%.9E"],delimiter="\t",header="HelioLoop monochromatic generation\nx (um)\tGeh (#/m3.s)",comments="> ")
+        body+=f"action light\naction generationfile {label}.gen\naction generationfromfile.attenuation 100\n"
+    else: body+="action dark\n"
+    if options.get('thermal'):
+        body+=f"calculate equilibrium_only\nsave results.eb {label}.eb\n"
+    else:
+        body+=options.get("extra","")
+        body+=f"""action cv.docv
+action cv.startV -0.2
+action cv.stopV 0.0
+action cv.points 7
+calculate singleshot
+save results.cv {label}.cv
+"""
+        if options.get('ac'):body+=f"save results.ac {label}.ac\n"
+ (base/'script/check.script').write_text(body+"set quitscript.quitSCAPS\n",encoding="ascii")
+ result=subprocess.run([str(base/exe.name),'check.script'],cwd=base,timeout=150,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+ print('done',name,result.returncode,flush=True)
+ for p in sorted((base/'results').glob('*.cv')):
+    print(p.name,table(p,'v(V)')[2,:7],flush=True)
+ for p in sorted((base/'results').glob('*.eb')):
+    print(p.name,table(p,'i\t')[0,:10],flush=True)
+p=next(cases())[1]
+if __name__=='__main__':
+ run('temp',[(f'{key}{t}',replace(s,spectrum=()),t,dict(thermal=True)) for key,s in cases() if s.name!='Silicon' or key=='silicon' for t in [250,370]])
+ run('ac',[(f'{l}{m}{b}',replace(p,spectrum=p.spectrum if l else ()),300,dict(mirror=m,bias=b,ac=True)) for l in [0,1] for m in [0,1] for b in [1,-1]])
+

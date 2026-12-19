@@ -1,5 +1,7 @@
 # SCAPS-1D feature investigation and evidence
 
+The 0.5.0.dev0 [selective-contact controls](SelectiveReview.md) confirm an effective fixed right-hole drive under the stated exchange model at 1 MHz. All 12 native probes miss the physical complex-admittance limit. The six original targets stay open. Consult the [full task register](../MASTER_TASK_CHECKLIST.md) for implementation and validation boundaries.
+
 **Full parity remains open.** This review covers the requested capabilities against [Ghent University's feature list and dated release history](https://scaps.elis.ugent.be/), the publications linked below, independently implemented Python code, and controlled outputs of SCAPS 3.3.12. The website's introductory version label and release history differ. The executable's own result headers identify the reference run. Requirements in the tables include the engineering brief's extensions. They do not imply that every item belongs to SCAPS.
 
 We used only public model descriptions, input and output files and the normal external scripting interface. The [fresh silicon replay](Verification.md#fresh-external-black-box-replay) describes the authorized behavioral check, REA comparison and numerical evidence. The simulator and regression tests run independently of any external installation.
@@ -50,10 +52,10 @@ The [original SCAPS model paper](https://doi.org/10.1016/S0040-6090(99)00825-1) 
 | Multiple independent bulk levels | U | Sum separate charge and capture contributions. |
 | Divalent, amphoteric and custom multivalent centers | P | [Coupled charge ladders](Defects.md) with stationary and small-signal populations. [Independent master-equation checks](CrossReview.md). No correlated two-electron jumps or distributed multivalent interface levels. |
 | Gaussian, uniform, exponential and one-sided band tails | P | Finite energy quadrature of independent bulk levels. No distributed interface levels or universal tail calibration. |
-| Spatial defect concentration | P | A common depth multiplier for a layer's trap population. Independent spatial laws for each center remain open. |
-| Capture cross-sections varying with energy | P | Individual discrete lifetimes can differ. No cross-section table integrated over an ensemble. |
+| Spatial defect concentration | P | [Species-specific piecewise linear profiles](CaptureReview.md) for bulk centers, integrated over each cell. The common layer multiplier still uses midpoint values. |
+| Capture cross-sections varying with energy | P | [Tabulated electron and hole cross sections](CaptureReview.md) and explicit thermal speeds. Finite support and independent SRH levels. Material-specific calibration remains open. |
 | Occupations and charge states | P | Single-level and distributed bulk occupations, multivalent state probabilities, interface occupation and integrated charge. Limited to the specified transitions. |
-| Optical excitation of traps and impurity photovoltaic response | P | [DC subgap beam](Transport.md) with attenuation, two cross sections and occupation feedback. One charged level in one layer. No external impurity spectrum validation. |
+| Optical excitation of traps and impurity photovoltaic response | P | [Multiple competing discrete species](PhotoReview.md) under one subgap beam in a single layer. External impurity spectrum validation remains open. |
 | Structural metastability and state transitions | P | [Two-configuration kinetics](Transport.md) with a shared site inventory and activated carrier-dependent rates. Conversion fraction is uniform in one layer. |
 | Bias, thermal and illumination preconditioning of metastable defects | P | Timed stages produce a frozen project for subsequent measurement. No validated material-specific rate network. |
 | Interface SRH and capture from both materials | P | Neutral or charged sheet with four capture speeds. Legacy single-sided speed also available. The Saygili comparison checks a local rate only. |
@@ -87,7 +89,7 @@ Ghent's [generation note](https://scaps.elis.ugent.be/SCAPS%20Application%20Note
 | Donors and acceptors | U | Independent fully ionized concentration profiles. Net doping is their difference. |
 | Composition dependence | P | Tabulated y(x) and property versus y via [read_grd](../helioloop_device/interchange.py), plus [quadratic alloy bowing](Grading.md). No multicomponent phase model. |
 | Gap, affinity, mobility, permittivity, densities of states | U | Independent spatial profiles evaluated at mesh sites. |
-| Recombination coefficients and defect grading | P | Radiative and both Auger coefficients, common trap scaling. |
+| Recombination coefficients and defect grading | P | Radiative and both Auger coefficients, common and per-species trap scaling. |
 | Linear, exponential, Gaussian and file-based grading | P | Single-layer profiles include error and complementary error functions. No shared coordinates across several layers. |
 | Layer editing and reordering | P | Layer editor and ordered project tuple. Boundary-dependent data need review whenever geometry changes. |
 | Duplication and splitting | P | Desktop duplication and equal half-width splits. Splitting interpolates linear net doping. Spatial profiles require explicit subdivision. Check boundary data and any imported G(x) after a geometry change. |
@@ -143,7 +145,7 @@ The [analysis routines](../helioloop_device/analysis.py), [measurement functions
 | Joint thermionic discontinuity and two-sided trapped sheet capture | M | One solution satisfying all four carrier fluxes, sheet charging and detailed balance at the same boundary. |
 | Distributed or multivalent charged sheets | M | Simultaneous occupation and charge for multiple coupled interface transitions. |
 | Spatially varying metastable conversion inside one layer | M | Resolve local structural populations over a full bias and temperature history. |
-| Full optical transitions for several charged centers at once | M | Independent carrier and photon budgets including competing absorbers. |
+| Full optical transitions for several charged centers at once | P | [Photon and carrier controls](PhotoReview.md) pass in one layer. Independent coupled electrical solutions, distributed energies, multilayer competition and measurements remain open. |
 | Full SCAPS project, script and result interchange | M | Reproduce legacy session settings, action sequences and file semantics across versions. Only the documented subset is supported. |
 
 The current evidence cannot certify those subproblems. Further validation needs prospective reference decks and criteria for each declared operating range. No populated status in this table grants device-level predictive accuracy.

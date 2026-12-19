@@ -1,4 +1,8 @@
-# HelioLoop Device 0.4.0
+# HelioLoop Device 0.5.0.dev0
+
+**Development snapshot.** [Last published research preview 0.4.0](https://github.com/neomchain/HelioLoop-Device/releases/tag/v0.4.0) · [Development setup](docs/Development.md) · [Master handover](HELIOLOOP_MASTER_HANDOVER.txt) · [State](DEVELOPMENT_STATE.json) · [Task checklist](MASTER_TASK_CHECKLIST.md) · [Continuation prompt](NEXT_AGENT_PROMPT.txt)
+
+This branch adds [energy and depth dependent capture](docs/CaptureReview.md), [competing optical traps](docs/PhotoReview.md) and [measured tandem maps](docs/PortMaps.md). [Selective contacts](docs/SelectiveReview.md), [periodic transients](docs/Periodic.md) and [the source archive investigation](docs/Reconstruction.md) narrow the remaining discrepancies. [Three native builds](docs/checkpoints/README.md) reported 246 passes and five expected failures each.
 
 HelioLoop Device is a Python application for solving one-dimensional photovoltaic devices and comparing simulations with measurements. The desktop application, command line, batch protocols and agent API share the same NumPy/SciPy engine. They run offline. No SCAPS installation, HelioLoop campaign checkout, API key or proprietary runtime is required.
 

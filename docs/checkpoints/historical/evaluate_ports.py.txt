@@ -1,0 +1,35 @@
+import json
+import numpy as np
+from ports import PortMap
+from validation.experimental import check as lab
+
+def measure(device,diagonal):
+    va,vb,ja,jb=lab._maps(device,'J')
+    model=PortMap(va[:,0],vb[0],ja*.001,jb*.001,diagonal=diagonal)
+    ja,jb,va,vb=lab._maps(device,'V')
+    if device==lab.WB:
+        keep=(ja==-jb)&(jb>=0)&(va>=vb)&np.isfinite(va+vb)
+    else:
+        keep=(ja>=0)&(jb>=0)&(va<=0)&(vb<=0)
+    j=np.c_[ja[keep],jb[keep]]
+    v=np.c_[va[keep],vb[keep]]
+    solution=model.invert(j/1000)
+    ok=solution.covered
+    diff=solution.voltage-v
+    power=np.max(-np.sum(v*j,axis=1))
+    result={"ambiguous":int(sum(solution.ambiguous)),"covered":int(sum(ok)),"samples":int(len(ok))}
+    if device==lab.WB:
+        op=model.series_maximum()
+        err=diff[:,0]-diff[:,1]
+        interior=(j[:,1]>=.1*lab.two_terminal()["measured"]["Jsc_mA_cm2"])&(j[:,1]<=.9*lab.two_terminal()["measured"]["Jsc_mA_cm2"])
+        result.update(Voc_V=abs(err[(j==0).all(axis=1)].item()),voltage_rmse_V=lab._rmse(err[ok]),
+                     interior_voltage_rmse_V=lab._rmse(err[ok&interior]))
+    else:
+        op=model.maximum_power()
+        result.update(VA_rmse_V=lab._rmse(diff[ok,0]),VB_rmse_V=lab._rmse(diff[ok,1]))
+    result.update(PCE_pp=abs(op["Pmp_W_cm2"]*1000-power),measured=power,model=op["Pmp_W_cm2"]*1000)
+    return result
+
+for k in [lab.WB,lab.MS]:
+    for d in ["main","other"]:
+        print(k,d,measure(k,d))

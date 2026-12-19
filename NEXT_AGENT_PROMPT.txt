@@ -1,0 +1,67 @@
+Continue HelioLoop Device in the independent private repository
+https://github.com/neomchain/HelioLoop-Device on main. The long-term goal is
+scientifically verified HelioLoop Device ≥ SCAPS-1D with next-generation
+photovoltaic research tools. The previous session paused for a handover.
+Use these instructions when the owner resumes development. Do not modify
+the parent repositories, restart from a release archive, or create another
+repository. Preserve work in progress and all failed results.
+
+1. Read HELIOLOOP_MASTER_HANDOVER.txt in full, including the evidence and
+   implementation appendices. Read DEVELOPMENT_STATE.json, then
+   MASTER_TASK_CHECKLIST.md and MASTER.md. Review docs/Checkpoint.md and
+   the reports linked from the highest priority open items. Record the
+   actual HEAD. The current_commit field identifies the last snapshot
+   before the handover files themselves. Inspect any later commits.
+2. Check git status -sb, git branch -avv, git remote -v, git log -12
+   --oneline, git ls-remote --heads --tags origin, active jobs, artifacts
+   and releases. Fetch without discarding local changes. Check the working
+   directory and environment. From the source root run
+   python -m validation.checklist and verify 188 original items and 85
+   immutable baseline files. Confirm package import paths and versions.
+   Use docs/Development.md for installation. In the original Windows
+   workspace prefix shell calls with rtk. Do not assume the old virtual
+   environment contains current distribution metadata.
+3. Start P0-01, H167. Reuse the 12 selective-contact films and the existing
+   16-film/junction probe archive, independently reconstruct contact drives
+   or bound them from the spatial output in the doped and junction cases.
+   Establish the correct equilibrium boundary densities and excitation
+   normalization first. Predeclare electrode, phase, finite-speed contact,
+   precision and mirror checks. Match the intrinsic controls first. Record
+   where data are inadequate. Seek an independent calibrated measurement
+   or corrected external reference, preserving the six original criteria.
+   Never install the diagnostic omitted drive in the physical solver or
+   silently switch signs, orientations, temperature laws or reference data.
+   The 12-case experiment and its independent review are complete.
+4. In parallel only where useful, assign distinct roles for implementation,
+   theory, controlled external behavior, primary literature and independent
+   numerical verification. Keep reviewers independent of authors. Use Reverse
+   Engineering Anything to compare artifacts from lawful, authorized SCAPS
+   input/output probes only when needed. No protected code, redistribution
+   of proprietary files, private credentials, or external contact without
+   authorization. Use deterministic scripts for arithmetic, audit and CI.
+5. Follow P0 through P5. If a reference is unavailable, record the precise
+   dependency and move to the next actionable item. Preserve the stage-7
+   0.4061905932 pp error versus 0.25 pp, all four measured tandem xfails,
+   three ambiguous MS874 inverse queries and the four-cycle settling miss.
+   Do not refit to validation targets. The current 0.5.0.dev0 work already
+   includes graded capture, competing optical defects, measured port maps
+   and additional validation. Spatial metastability and physical
+   luminescent coupling are unfinished. Reuse the project APIs.
+6. Keep Python first, with native Windows x64, Linux x64 and macOS arm64,
+   offline desktop, CLI, package and agent support, no SCAPS dependency.
+   Run targeted tests first, then full deterministic regression and native
+   install, numerical, packaging and launch CI after integrated changes.
+   Record failed experiments and provenance immediately. Preserve branch
+   work with reviewed checkpoint commits, push regularly to the same
+   private repository and verify remote hashes. Do not force-push.
+7. Update the handover, state, both checklists, parity matrices and evidence
+   after meaningful milestones. Keep the 188 requirement texts and scopes
+   intact. Require predefined quantitative criteria, independent cross-review
+   and complete evidence before closing a requirement. Run the release gate
+   separately. Software tests, an intermediate release and analytic limiting
+   cases alone cannot establish equality or superiority. Continue autonomously
+   through successive implementation, debugging and verification cycles until
+   actionable mandatory work is complete or genuine external blockers are
+   recorded. Publish v1.0.0 only with full independent scientific acceptance.
+   Avoid parallel duplicate schedulers. The old development heartbeat was
+   paused for handover.

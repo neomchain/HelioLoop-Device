@@ -1,0 +1,24 @@
+from pathlib import Path
+import hashlib,subprocess,json
+out=Path(__file__).resolve().parents[1]/"outputs"/"0.3.0"
+sha="5743529f67e5c3e09c3a916c914ed5be8fd0136b"
+def call(*args):
+    return subprocess.check_output(["rtk","proxy","gh", *args],cwd=out.parent/"HelioLoop-Device")
+def certify():
+    r=json.loads(call("api","repos/neomchain/HelioLoop-Device/releases/487834735"))
+    assert r["tag_name"]=="v0.3.0" and r["target_commitish"]==sha and r["prerelease"]
+    assets={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()}
+    listed={entry.split()[1]:entry.split()[0] for entry in (out/"SHA256SUMS.txt").read_text().splitlines()}
+    assert listed=={k:v for k,v in assets.items() if k!="SHA256SUMS.txt"}
+    assert len(assets)==len(r["assets"])==7
+    for a in r["assets"]:
+        assert a["state"]=="uploaded" and a["digest"]=="sha256:"+assets[a["name"]]
+    print(len(assets),"verified against remote SHA-256 digests",r["html_url"],r["published_at"])
+    return r
+if certify()["draft"]:
+    call("release","edit","v0.3.0","--draft=false","--prerelease")
+r=certify()
+assert not r["draft"] and r["published_at"]
+tag=json.loads(call("api","repos/neomchain/HelioLoop-Device/commits/v0.3.0"))
+assert tag["sha"]==sha
+print(tag["sha"])

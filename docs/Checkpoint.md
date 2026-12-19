@@ -1,5 +1,13 @@
 # Development checkpoint
 
+## Handover at 0.5.0.dev0
+
+The tested source is `6ab0547`. [All three native jobs](checkpoints/README.md) passed with 246 passes and five expected failures each. The [master handover](../HELIOLOOP_MASTER_HANDOVER.txt), [structured state](../DEVELOPMENT_STATE.json), [task checklist](../MASTER_TASK_CHECKLIST.md) and [next agent prompt](../NEXT_AGENT_PROMPT.txt) take precedence over the earlier work list below. Development was suspended for transfer. Preserve the last published 0.4.0 tag.
+
+Begin with P0-01 on the archived spatial outputs. [Selective-contact inversion](SelectiveReview.md) resolved the effective drive in 12 intrinsic fixtures at 1 MHz. Doped films and actual junctions require separate normalization. [Reconstruction](Reconstruction.md) and [port maps](PortMaps.md) already tested series resistance and measured coupling. [Periodic checks](Periodic.md) already compared ionic and electronic transients. [Graded capture](CaptureReview.md) and [competing absorbers](PhotoReview.md) are implemented. H186 and H094 remain proposals.
+
+Reproduce the new positive checks with `python -m validation.capture.run`, `python -m validation.photoreview.run`, `python -m validation.periodic.run --extended` and `python -m validation.reconstruction.check`. Commands `python -m validation.selective.check`, `python -m validation.periodic.run` and `python -m validation.coupled.evaluate` report remaining failures and exit nonzero.
+
 The [master checklist](../MASTER.md) covers 166 items in the original brief and 22 additional acceptance, compatibility and physics requirements. The broader item stays open if a narrower limiting case passes. The 0.4.0 evidence is a research milestone. It is insufficient for v1.0.0.
 
 ## Resume

@@ -1,0 +1,94 @@
+{
+  "ac04.json": {
+    "original_sha256": "d3bb1bfad9fe009f0e9ddac835c3af308c05800c437eb5a44fef25527699422a",
+    "record": "docs/checkpoints/historical/ac04.json"
+  },
+  "audit-initial.json": {
+    "original_sha256": "62a21069dfa393da33cb7a796015b5c039aecae86fdc6f82c55abe634b8e2cdb",
+    "record": "docs/checkpoints/historical/audit-initial.json"
+  },
+  "final-audit-review.json": {
+    "original_sha256": "f805d2546a14a1c6b6c6acb922d9fce13c36d455cdd173824dfffe52e7001b91",
+    "record": "docs/checkpoints/historical/final-audit-review.json"
+  },
+  "flux-first.json": {
+    "original_sha256": "c5ad7c5f55afec41f8e5bdde64fdff2b7cc594972f410e234b726581192db255",
+    "record": "docs/checkpoints/historical/flux-first.json"
+  },
+  "paired03.json": {
+    "original_sha256": "b6575f05ca06bb74cc09565f782aaa907028efa33180d44611e48604675b7acf",
+    "record": "validation/conventions.json"
+  },
+  "strict03.json": {
+    "original_sha256": "4f24f720e49f864d11cd5e278bb1d29078be06f049ad2ac6a1385184df781d12",
+    "record": "docs/checkpoints/historical/strict03.json"
+  },
+  "coupled_limits.json": {
+    "original_sha256": "09705605449c5ef087d438fc12b97ca527eaf87a523748ea97558e82e6b34efb",
+    "record": "validation/coupled/criteria.json"
+  },
+  "analysis_tandem.py": {
+    "original_sha256": "5d020f7194e4193c746ec4c0074d43b31a565b898e57602b1aef4c963cda8d98",
+    "record": "docs/checkpoints/historical/analysis_tandem.py.txt"
+  },
+  "checkfreq.py": {
+    "original_sha256": "790db24dc01dacd94efbcd16db798f935e4b26cc1558591abad009be9610a2b5",
+    "record": "docs/checkpoints/historical/checkfreq.py.txt"
+  },
+  "checks.py": {
+    "original_sha256": "85a57c2022029f39ae7c6ba5b3f76ee2d462e69a2b9941650f9f819fdd69bbdd",
+    "record": "docs/checkpoints/historical/checks.py.txt"
+  },
+  "probemore.py": {
+    "original_sha256": "bc79177d70b1abb908df62a038f827ddf5ed2da516f0af5080259e5e093a16ac",
+    "record": "docs/checkpoints/historical/probemore.py.txt"
+  },
+  "collect03.py": {
+    "original_sha256": "1add0f1fe91a13d4834651ae9e5ea7f7ff939215af31ab96f6edc66959fcd051",
+    "record": "docs/checkpoints/historical/collect03.py.txt"
+  },
+  "certify03.py": {
+    "original_sha256": "2f70c4f66fb4c32f0705afcd5e793479162672d47e0831b7a9c50cbbc37707d2",
+    "record": "docs/checkpoints/historical/certify03.py.txt"
+  },
+  "verify_04.py": {
+    "original_sha256": "f7e74ec6293feea67b34bf743ccd4eb7326be595b7aee6d713adfd444947b2bf",
+    "record": "docs/checkpoints/historical/verify_04.py.txt"
+  },
+  "release04.py": {
+    "original_sha256": "9e607dece0e4e6a6b98f9bd0e36563750eba0188a16b6cc12a89a0c0e7f7c8c2",
+    "record": "docs/checkpoints/historical/release04.py.txt"
+  },
+  "verify_03.py": {
+    "original_sha256": "4fe495e8e8b678039405904db3000aa0350b8aff66969b795fdfb26e410d6be5",
+    "record": "docs/checkpoints/historical/verify_03.py.txt"
+  },
+  "verify_release.py": {
+    "original_sha256": "b2d9c28a2eab2370839138f13e27e9affe67843731404dc472c8bdfb9170027d",
+    "record": "docs/checkpoints/historical/verify_release.py.txt"
+  },
+  "nlr324.py": {
+    "original_sha256": "ac00d1452242c0c453958d4e5736a1572d8f57bfc7697d82bf6784163f6edfdb",
+    "record": "docs/checkpoints/historical/nlr324.py.txt"
+  },
+  "evaluate_ports.py": {
+    "original_sha256": "f6422452821744b7c2673a7a59985dc9b0be0c9cffa7c37034c1323e498a13c0",
+    "record": "docs/checkpoints/historical/evaluate_ports.py.txt"
+  },
+  "master04.py": {
+    "original_sha256": "7dfb1a87e04468bbc0f2575cb0a6fd9ea5035da7c400122c01ad82a18a3e8f30",
+    "record": "docs/checkpoints/historical/master04.py.txt"
+  },
+  "ports.py": {
+    "original_sha256": "593e308c36b93d1c9691f25d7444fa4ee303b0d7bd6f901141bb5d8ff448e3c2",
+    "record": "docs/checkpoints/historical/ports.py.txt"
+  },
+  "test_ports_review.py": {
+    "original_sha256": "e845634ad5c6c4f9a96d82ebe2504c9429c15f1706ec3da16b7ce7861ff557f2",
+    "record": "docs/checkpoints/historical/test_ports_review.py.txt"
+  },
+  "adopt_ports.py": {
+    "original_sha256": "b61e8b70439a543e43366989ece8ee7a9fc954d37db6ebcf78c6351a2e0c286e",
+    "record": "docs/checkpoints/historical/adopt_ports.py.txt"
+  }
+}

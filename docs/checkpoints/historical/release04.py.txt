@@ -1,0 +1,47 @@
+from pathlib import Path
+import hashlib,json,subprocess,zipfile
+root=Path(__file__).resolve().parents[1]
+out=root/"outputs"/"0.4.0"
+repo=out.parent/"HelioLoop-Device"
+def call(*cmd):
+    return subprocess.check_output(["rtk","proxy",*map(str,cmd)],cwd=repo)
+def gh(*args):
+    return call("gh",*args)
+def meta():
+    data=json.loads(gh("api","repos/neomchain/HelioLoop-Device/releases"))
+    return next((r for r in data if r["tag_name"]=="v0.4.0"),None)
+sha=call('git','rev-parse','HEAD').decode().strip()
+assert sha==json.loads(gh("api","repos/neomchain/HelioLoop-Device/commits/main"))["sha"]
+assert not call('git','diff','--name-only','aaa56be..HEAD','--','tests','validation','pyproject.toml','helioloop_device','.github')
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+source=out/"HelioLoop-Device-0.4.0-source.zip"
+assert source.is_file()
+with zipfile.ZipFile(source) as src, zipfile.ZipFile(next(out.glob("*.whl"))) as wheel:
+    assert not src.testzip() and not wheel.testzip()
+    assert not any(k.endswith(('.exe','.dll','.pyd','.so','.dylib')) for k in src.namelist())
+    assert all(wheel.read(k).replace(b'\r\n',b'\n')==src.read('HelioLoop-Device/'+k).replace(b'\r\n',b'\n') for k in wheel.namelist() if k.startswith('helioloop_device/'))
+    assert src.read("HelioLoop-Device/docs/native-builds.json")== (repo/'docs/native-builds.json').read_bytes()
+with zipfile.ZipFile(next(out.glob("*verification.zip"))) as v:
+    assert not v.testzip() and len([a for a in v.namelist() if a.endswith("results.xml")])==3
+    assert len([a for a in v.namelist() if a.endswith("LICENSE.txt")])>=2
+files=sorted(f for f in out.iterdir() if f.name!='SHA256SUMS.txt')
+assert len(files)==6
+sums=out/'SHA256SUMS.txt'
+sums.write_bytes(''.join(digest(f)+'  '+f.name+'\n' for f in files).encode())
+files.append(sums)
+print('Ready for upload',sha,flush=True)
+if not meta():
+    gh('release','create','v0.4.0','--target',sha,'--title','HelioLoop Device 0.4.0 research preview','--draft','--prerelease','--notes-file',root/'work'/'notes04.md',*files)
+def verify():
+    r=meta()
+    assert r and r["target_commitish"]==sha and r["prerelease"]
+    expected={p.name:"sha256:"+digest(p) for p in files}
+    assert {a['name']:a['digest'] for a in r['assets'] if a['state']=='uploaded'}==expected
+    print('All 7 remote digests match',r["html_url"],r["published_at"],flush=True)
+    return r
+if verify()['draft']:
+    gh("release","edit","v0.4.0","--draft=false","--prerelease")
+r=verify()
+assert not r['draft'] and r['published_at']
+assert json.loads(gh("api","repos/neomchain/HelioLoop-Device/commits/v0.4.0"))["sha"]==sha

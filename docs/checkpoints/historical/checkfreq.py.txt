@@ -1,0 +1,21 @@
+from checks import *
+code=Path('../../work/checks.py').read_text().split("if __name__")[0].replace("""action cv.docv
+action cv.startV -0.2
+action cv.stopV 0.0
+action cv.points 7""","""action cf.docf
+action cf.startf 1000
+action cf.stopf 100000
+action cf.points.per.decade 2""").replace("results.cv {label}.cv","results.cf {label}.cf")
+exec(code)
+orig=replace(p,spectrum=())
+def configs():
+ for l in [0,1]:
+    for m in [0,1]:
+        for b in [1,-1]:
+            yield f'case{l}{m}{b}',p if l else orig,300,dict(mirror=m,bias=b,ac=True)
+ for side in ['left','right']:
+    for c in ['n','p']:
+        for m in [0,1]:
+            dev=replace(orig,**{side+'_contact':(1e4,1e7) if c=='n' else (1e7,1e4)})
+            yield f'{side}{c}{m}',dev,300,dict(mirror=m,ac=True)
+run('freq',list(configs()))

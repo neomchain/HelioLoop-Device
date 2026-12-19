@@ -51,15 +51,15 @@ M means missing, P means partial, U means implemented with full independent evid
 | H019 | mandatory | P | Monovalent, divalent, amphoteric, and multivalent defects | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
 | H020 | mandatory | U | Multiple defect energy levels | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
 | H021 | mandatory | P | Gaussian, uniform, exponential, and band-tail defect distributions | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
-| H022 | mandatory | P | Spatially distributed defect concentrations | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
-| H023 | mandatory | P | Energy-dependent capture cross-sections | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
+| H022 | mandatory | P | Spatially distributed defect concentrations | [Record](docs/CaptureReview.md) | Check combined depth laws under local conversion and nonuniform refinement |
+| H023 | mandatory | P | Energy-dependent capture cross-sections | [Record](docs/CaptureReview.md) | Compare calibrated cross sections over temperature and excitation |
 | H024 | mandatory | P | Defect occupation and charge-state calculations | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
 
 ## Optical and structural conversion
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H025 | mandatory | P | Optically active defects and impurity photovoltaic effects | [Record](docs/Transport.md) | Acquire controlled subgap and temperature-history measurements |
+| H025 | mandatory | P | Optically active defects and impurity photovoltaic effects | [Record](docs/PhotoReview.md) | Acquire controlled subgap and temperature-history measurements |
 | H026 | mandatory | P | Metastable defect configurations and transitions | [Record](docs/Transport.md) | Acquire controlled subgap and temperature-history measurements |
 | H027 | mandatory | P | Defect preconditioning under illumination, temperature, and electrical bias | [Record](docs/Transport.md) | Acquire controlled subgap and temperature-history measurements |
 
@@ -164,7 +164,7 @@ M means missing, P means partial, U means implemented with full independent evid
 |---|---|---|---|---|---|
 | H083 | mandatory | P | Dedicated monolithic two-terminal tandem simulation | [Record](TANDEM.md) | Establish stage-7 inputs and validate physical 2T devices |
 | H084 | mandatory | P | Four-terminal tandem simulation | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
-| H085 | mandatory | P | Three-terminal tandem architectures | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
+| H085 | mandatory | P | Three-terminal tandem architectures | [Record](docs/PortMaps.md) | Test inverse branches against finer synchronized maps with instrument uncertainty |
 | H086 | mandatory | P | Triple-junction and higher multijunction structures | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
 | H087 | mandatory | P | Perovskite–silicon tandem devices | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
 | H088 | mandatory | U | All-perovskite tandem devices | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
@@ -182,7 +182,7 @@ M means missing, P means partial, U means implemented with full independent evid
 |---|---|---|---|---|---|
 | H096 | mandatory | P | Time-dependent ionic drift–diffusion | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H097 | mandatory | P | Multiple mobile-ion species | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
-| H098 | mandatory | P | Coupled ionic and electronic transport | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
+| H098 | mandatory | P | Coupled ionic and electronic transport | [Record](docs/Periodic.md) | Refine spatial mesh and compare phase and history to independent measurements |
 | H099 | mandatory | P | Ion accumulation at interfaces | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H100 | mandatory | P | Ion-induced electric-field redistribution | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H101 | mandatory | P | Ion–defect and ion–recombination coupling | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
@@ -291,8 +291,8 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H167 | mandatory | P | SCAPS physical AC, all six native orientations at the original limits | [Record](docs/Flux.md) | Obtain independent physically matched electrode response without replacing original controls |
-| H168 | mandatory | P | Reproduce the original series tandem efficiency with frozen stage-6 branches | [Record](TANDEM.md) | Obtain original branch construction and interpolation metadata |
+| H167 | mandatory | P | SCAPS physical AC, all six native orientations at the original limits | [Record](docs/SelectiveReview.md) | Test inferred drives on nonintrinsic fixtures and obtain independent calibrated electrode response |
+| H168 | mandatory | P | Reproduce the original series tandem efficiency with frozen stage-6 branches | [Record](docs/Reconstruction.md) | Obtain original branch construction and interpolation metadata |
 | H169 | mandatory | P | Independent experimental tandem prediction, including uncertainty | [Record](docs/Experimental.md) | Require genuinely independent device inputs and held-out terminal observations |
 | H170 | mandatory | P | Spatial and temporal convergence of every coupled model | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
 | H171 | mandatory | P | Carrier and charge conservation over bias, temperature and injection | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
@@ -321,5 +321,5 @@ M means missing, P means partial, U means implemented with full independent evid
 | H184 | mandatory | M | Joint thermionic transfer and charged boundary capture | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
 | H185 | mandatory | M | Multiple coupled interface states and their energy distributions | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
 | H186 | mandatory | M | Self-consistent spatial conversion of metastable centers | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
-| H187 | mandatory | M | Multiple competing optical impurity transitions | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
+| H187 | mandatory | P | Multiple competing optical impurity transitions | [Record](docs/PhotoReview.md) | Verify the full coupled field solution on independent multi-level subgap data |
 | H188 | mandatory | M | Lawfully documented SCAPS deck and session round trips | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
