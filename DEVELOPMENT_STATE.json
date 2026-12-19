@@ -1,0 +1,3543 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/neomchain/HelioLoop-Device",
+  "visibility": "private",
+  "current_version": "0.5.0.dev0",
+  "last_published": "v0.4.0",
+  "current_branch": "main",
+  "current_commit": "1b37d5d1b9b2bcb415b02d883820a0cd337cbdce",
+  "commit_semantics": "Last synchronized checkpoint before this self-describing handover. Obtain the containing revision with git log -1 --format=%H -- DEVELOPMENT_STATE.json and live HEAD with git rev-parse HEAD. They may differ.",
+  "tested_source_commit": "6ab0547330ef8a201c6644d80b4080c425dd8a1a",
+  "snapshot_date_utc": "2026-12-19",
+  "mode": "handover_development_suspended",
+  "previous_heartbeat": "paused",
+  "last_successfully_completed_task": "C09",
+  "current_unfinished_task": "P0-01",
+  "completed_task_identifiers": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09"
+  ],
+  "completed_work": {
+    "C01": "Extract standalone Python simulator and isolate parent API",
+    "C02": "Package 0.2.0 and preserve SI audit",
+    "C03": "Publish 0.3.0 and pair thermal conventions",
+    "C04": "Publish 0.4.0 and preserve independent AC and experimental evidence",
+    "C05": "Implement and cross-check graded capture and shared optical excitation",
+    "C06": "Review port interpolation and bound series reconstruction",
+    "C07": "Archive periodic transport and selective-contact diagnostics",
+    "C08": "Verify 0.5.0.dev0 native jobs and collect test and audit records",
+    "C09": "Synchronize checkpoint and write continuation artifacts"
+  },
+  "pending_task_identifiers": [
+    "P0-01",
+    "P0-02",
+    "P0-03",
+    "P0-04",
+    "P0-05",
+    "P1-01",
+    "P1-02",
+    "P1-03",
+    "P1-04",
+    "P1-05",
+    "P1-06",
+    "P1-07",
+    "P1-08",
+    "P1-09",
+    "P1-10",
+    "P1-11",
+    "P2-01",
+    "P2-02",
+    "P2-03",
+    "P2-04",
+    "P2-05",
+    "P3-01",
+    "P3-02",
+    "P3-03",
+    "P3-04",
+    "P3-05",
+    "P3-06",
+    "P3-07",
+    "P4-01",
+    "P5-01"
+  ],
+  "blocked_task_identifiers": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05"
+  ],
+  "blockers": {
+    "B01": "Independent calibrated electrode excitation or documented corrected native reference missing. H167 remains open. Archived analysis can proceed.",
+    "B02": "H168 exact matched stage-6 exports, top definition and stage-7 assembly script unavailable. Original data conflict under monotonicity and stated rounding.",
+    "B03": "H169 requires finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.",
+    "B04": "Material-specific defect rates, optical coupling, ionic history, thermal and degradation measurements and rights must be established per study.",
+    "B05": "Stable release depends on all mandatory scientific gates. Distribution signing credentials and Apple notarization are not supplied."
+  },
+  "pending_requirement_identifiers": [
+    "H001",
+    "H002",
+    "H003",
+    "H004",
+    "H005",
+    "H006",
+    "H007",
+    "H008",
+    "H009",
+    "H010",
+    "H011",
+    "H012",
+    "H013",
+    "H014",
+    "H015",
+    "H016",
+    "H017",
+    "H018",
+    "H019",
+    "H020",
+    "H021",
+    "H022",
+    "H023",
+    "H024",
+    "H025",
+    "H026",
+    "H027",
+    "H028",
+    "H029",
+    "H030",
+    "H031",
+    "H032",
+    "H033",
+    "H034",
+    "H035",
+    "H036",
+    "H037",
+    "H038",
+    "H039",
+    "H040",
+    "H041",
+    "H042",
+    "H043",
+    "H044",
+    "H045",
+    "H046",
+    "H047",
+    "H048",
+    "H049",
+    "H050",
+    "H051",
+    "H052",
+    "H053",
+    "H054",
+    "H055",
+    "H056",
+    "H057",
+    "H058",
+    "H059",
+    "H060",
+    "H061",
+    "H062",
+    "H063",
+    "H064",
+    "H065",
+    "H066",
+    "H067",
+    "H068",
+    "H069",
+    "H070",
+    "H071",
+    "H072",
+    "H073",
+    "H074",
+    "H075",
+    "H076",
+    "H077",
+    "H078",
+    "H079",
+    "H080",
+    "H081",
+    "H082",
+    "H083",
+    "H084",
+    "H085",
+    "H086",
+    "H087",
+    "H088",
+    "H089",
+    "H090",
+    "H091",
+    "H092",
+    "H093",
+    "H094",
+    "H095",
+    "H096",
+    "H097",
+    "H098",
+    "H099",
+    "H100",
+    "H101",
+    "H102",
+    "H103",
+    "H104",
+    "H105",
+    "H106",
+    "H107",
+    "H108",
+    "H109",
+    "H110",
+    "H111",
+    "H112",
+    "H113",
+    "H114",
+    "H115",
+    "H116",
+    "H117",
+    "H118",
+    "H119",
+    "H120",
+    "H121",
+    "H122",
+    "H123",
+    "H124",
+    "H125",
+    "H126",
+    "H127",
+    "H128",
+    "H129",
+    "H130",
+    "H131",
+    "H132",
+    "H134",
+    "H135",
+    "H136",
+    "H137",
+    "H138",
+    "H139",
+    "H140",
+    "H141",
+    "H142",
+    "H143",
+    "H144",
+    "H145",
+    "H146",
+    "H147",
+    "H148",
+    "H149",
+    "H150",
+    "H151",
+    "H152",
+    "H153",
+    "H154",
+    "H155",
+    "H156",
+    "H157",
+    "H158",
+    "H159",
+    "H160",
+    "H161",
+    "H162",
+    "H163",
+    "H164",
+    "H165",
+    "H166",
+    "H167",
+    "H168",
+    "H169",
+    "H170",
+    "H171",
+    "H172",
+    "H173",
+    "H174",
+    "H175",
+    "H176",
+    "H177",
+    "H178",
+    "H179",
+    "H181",
+    "H182",
+    "H183",
+    "H184",
+    "H185",
+    "H186",
+    "H187",
+    "H188"
+  ],
+  "optional_requirement_identifiers": [
+    "H133",
+    "H180"
+  ],
+  "failed_benchmark_identifiers": [
+    "TANDEM-PCE-STAGE7",
+    "MAP-MS874-COVERAGE",
+    "PERIODIC-4-CENTROID",
+    "REFLECTED-GF-FINE-SILICON",
+    "REFLECTED-GF-FINE-HALF",
+    "NATIVE-INTRINSIC-DC",
+    "NATIVE-INTRINSIC-AC",
+    "SELECTIVE-DC",
+    "SELECTIVE-AC",
+    "SELECTIVE-MIRROR",
+    "SELECTIVE-LOWF-DC",
+    "REF-silicon-native_Cv_nF_cm2",
+    "REF-silicon-native_Cf_nF_cm2",
+    "REF-silicon-native_Gv_S_cm2",
+    "REF-silicon-native_Gf_S_cm2",
+    "SI-silicon-max_current_over_peak",
+    "SI-silicon-native_Cv_nF_cm2",
+    "SI-silicon-native_Cf_nF_cm2",
+    "SI-silicon-native_Gv_S_cm2",
+    "SI-silicon-native_Gf_S_cm2",
+    "SI-silicon-reflected_Gv_S_cm2",
+    "REF-silicon-dark-native_Cv_nF_cm2",
+    "REF-silicon-dark-native_Cf_nF_cm2",
+    "REF-silicon-dark-native_Gv_S_cm2",
+    "SI-silicon-dark-max_current_over_peak",
+    "SI-silicon-dark-native_Cv_nF_cm2",
+    "SI-silicon-dark-native_Cf_nF_cm2",
+    "SI-silicon-dark-native_Gv_S_cm2",
+    "SI-silicon-dark-reflected_Gv_S_cm2",
+    "REF-silicon-half-flux-native_Cv_nF_cm2",
+    "REF-silicon-half-flux-native_Cf_nF_cm2",
+    "REF-silicon-half-flux-native_Gv_S_cm2",
+    "REF-silicon-half-flux-native_Gf_S_cm2",
+    "SI-silicon-half-flux-max_current_over_peak",
+    "SI-silicon-half-flux-native_Cv_nF_cm2",
+    "SI-silicon-half-flux-native_Cf_nF_cm2",
+    "SI-silicon-half-flux-native_Gv_S_cm2",
+    "SI-silicon-half-flux-native_Gf_S_cm2",
+    "SI-silicon-half-flux-reflected_Gv_S_cm2",
+    "REF-cdte-native_Cv_nF_cm2",
+    "REF-cdte-native_Cf_nF_cm2",
+    "REF-cdte-native_Gv_S_cm2",
+    "REF-cdte-native_Gf_S_cm2",
+    "SI-cdte-max_current_over_peak",
+    "SI-cdte-native_Cv_nF_cm2",
+    "SI-cdte-native_Cf_nF_cm2",
+    "SI-cdte-native_Gv_S_cm2",
+    "SI-cdte-native_Gf_S_cm2",
+    "REF-cigs-native_Cv_nF_cm2",
+    "REF-cigs-native_Cf_nF_cm2",
+    "REF-cigs-native_Gv_S_cm2",
+    "REF-cigs-native_Gf_S_cm2",
+    "SI-cigs-max_current_over_peak",
+    "SI-cigs-native_Cv_nF_cm2",
+    "SI-cigs-native_Cf_nF_cm2",
+    "SI-cigs-native_Gv_S_cm2",
+    "SI-cigs-native_Gf_S_cm2",
+    "REF-perovskite-native_Cv_nF_cm2",
+    "REF-perovskite-native_Cf_nF_cm2",
+    "REF-perovskite-native_Gv_S_cm2",
+    "REF-perovskite-native_Gf_S_cm2",
+    "SI-perovskite-max_current_over_peak",
+    "SI-perovskite-native_Cv_nF_cm2",
+    "SI-perovskite-native_Cf_nF_cm2",
+    "SI-perovskite-native_Gv_S_cm2",
+    "SI-perovskite-native_Gf_S_cm2",
+    "MEAS-two_terminal-Voc_V",
+    "MEAS-three_terminal-VA_rmse_V",
+    "MEAS-four_terminal-max_Jsc_mA_cm2",
+    "MEAS-four_terminal-PCE_pp"
+  ],
+  "passed_benchmark_identifiers": [
+    "REG-LEGACY-40",
+    "AC-FLUX-84",
+    "AC-SLAB-ANALYTIC",
+    "AC-SELECTIVE-ANALYTIC",
+    "AC-SELECTIVE-DIAGNOSTIC",
+    "AC-SPECTROSCOPY-SYNTHETIC",
+    "TANDEM-CIRCUITS",
+    "MAP-WB417-50mV",
+    "SESAME-CDS-CDTE",
+    "SANDIA-EXTRACTION-18",
+    "CAPTURE-15",
+    "PHOTOREVIEW-11",
+    "PERIODIC-EXTENDED",
+    "ION-AC",
+    "EXTENSION-LIMITS",
+    "CROSS-REVIEW-LIMITS",
+    "COST-04",
+    "FROZEN-85",
+    "NATIVE-INSTALL-3",
+    "REF-silicon-max_current_over_peak",
+    "REF-silicon-reflected_Gv_S_cm2",
+    "REF-silicon-reflected_Gf_S_cm2",
+    "REF-silicon-dark-max_current_over_peak",
+    "REF-silicon-dark-native_Gf_S_cm2",
+    "REF-silicon-dark-reflected_Gv_S_cm2",
+    "REF-silicon-dark-reflected_Gf_S_cm2",
+    "REF-silicon-half-flux-max_current_over_peak",
+    "REF-silicon-half-flux-reflected_Gv_S_cm2",
+    "REF-silicon-half-flux-reflected_Gf_S_cm2",
+    "REF-cdte-max_current_over_peak",
+    "REF-cdte-reflected_Gv_S_cm2",
+    "REF-cdte-reflected_Gf_S_cm2",
+    "REF-cigs-max_current_over_peak",
+    "REF-cigs-reflected_Gv_S_cm2",
+    "REF-cigs-reflected_Gf_S_cm2",
+    "REF-perovskite-max_current_over_peak",
+    "REF-perovskite-reflected_Gv_S_cm2",
+    "REF-perovskite-reflected_Gf_S_cm2",
+    "MEAS-two_terminal-Jsc_mA_cm2",
+    "MEAS-two_terminal-FF_pp",
+    "MEAS-two_terminal-PCE_pp",
+    "MEAS-two_terminal-voltage_rmse_V",
+    "MEAS-three_terminal-PCE_pp",
+    "MEAS-three_terminal-VB_rmse_V",
+    "MEAS-four_terminal-max_Voc_V",
+    "MEAS-four_terminal-max_FF_pp",
+    "MEAS-four_terminal-max_spectral_Jsc_mA_cm2",
+    "TANDEM-STAGE7-Voc_V",
+    "TANDEM-STAGE7-Jsc_mA_cm2",
+    "TANDEM-STAGE7-FF_percent",
+    "TANDEM-STAGE7-V_RMSE_10_90_V"
+  ],
+  "scientific_validation_status": {
+    "full_parity": false,
+    "v1_ready": false,
+    "strict_native_failed": [
+      "silicon",
+      "silicon-dark",
+      "silicon-half-flux",
+      "cdte",
+      "cigs",
+      "perovskite"
+    ],
+    "release_gate": "OPEN",
+    "mandatory_open": 186,
+    "original_requirements": 188,
+    "frozen_files": 85,
+    "master_counts": {
+      "P": 123,
+      "U": 41,
+      "M": 24
+    },
+    "status_note": "Positive benchmark identifiers cover restricted tests only. A full H requirement needs original criteria and independent review."
+  },
+  "cross_platform_build_status": {
+    "workflow": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986",
+    "source": "6ab0547330ef8a201c6644d80b4080c425dd8a1a",
+    "manifest": "docs/checkpoints/50448312986/manifest.json",
+    "targets": {
+      "Linux-X64": {
+        "os": "ubuntu-22.04",
+        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986/job/155660421457",
+        "conclusion": "success",
+        "tests": 251,
+        "passed": 246,
+        "unexpected_failures": 0,
+        "errors": 0,
+        "expected_failures": [
+          "test_experimental_limits[two_terminal-Voc_V]",
+          "test_experimental_limits[three_terminal-VA_rmse_V]",
+          "test_experimental_limits[four_terminal-max_Jsc_mA_cm2]",
+          "test_experimental_limits[four_terminal-PCE_pp]",
+          "test_published_tandem_efficiency"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "Windows-X64": {
+        "os": "windows-2022",
+        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986/job/155660421299",
+        "conclusion": "success",
+        "tests": 251,
+        "passed": 246,
+        "unexpected_failures": 0,
+        "errors": 0,
+        "expected_failures": [
+          "test_experimental_limits[two_terminal-Voc_V]",
+          "test_experimental_limits[three_terminal-VA_rmse_V]",
+          "test_experimental_limits[four_terminal-max_Jsc_mA_cm2]",
+          "test_experimental_limits[four_terminal-PCE_pp]",
+          "test_published_tandem_efficiency"
+        ],
+        "versions": {
+          "python": "3.12.10",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "macOS-ARM64": {
+        "os": "macos-15",
+        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986/job/155660421531",
+        "conclusion": "success",
+        "tests": 251,
+        "passed": 246,
+        "unexpected_failures": 0,
+        "errors": 0,
+        "expected_failures": [
+          "test_experimental_limits[two_terminal-Voc_V]",
+          "test_experimental_limits[three_terminal-VA_rmse_V]",
+          "test_experimental_limits[four_terminal-max_Jsc_mA_cm2]",
+          "test_experimental_limits[four_terminal-PCE_pp]",
+          "test_published_tandem_efficiency"
+        ],
+        "versions": {
+          "python": "3.12.10",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    "publication": "Unreleased CI artifacts. Published binaries at v0.4.0 are unsigned."
+  },
+  "outstanding_dependencies": [
+    "Independent calibrated electrode excitation or documented corrected native reference missing. H167 remains open. Archived analysis can proceed.",
+    "H168 exact matched stage-6 exports, top definition and stage-7 assembly script unavailable. Original data conflict under monotonicity and stated rounding.",
+    "H169 requires finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.",
+    "Material-specific defect rates, optical coupling, ionic history, thermal and degradation measurements and rights must be established per study.",
+    "Stable release depends on all mandatory scientific gates. Distribution signing credentials and Apple notarization are not supplied."
+  ],
+  "recommended_next_action": "P0-01 / H167. Predeclare and independently derive contact-drive inversion for doped films and junctions using archived spatial outputs. Check carrier normalization and incomplete observations before another authorized native run.",
+  "continuation_instructions": [
+    "Resume only in the independent checkout after handover. Read NEXT_AGENT_PROMPT.txt and all of HELIOLOOP_MASTER_HANDOVER.txt.",
+    "Inspect git status, HEAD, branches, prior artifacts, installed imports and MASTER_TASK_CHECKLIST.md. Run python -m validation.checklist.",
+    "Keep original raw inputs, acceptance limits and negative results. Coordinate independent implementation and verification. Use authorized external artifacts only.",
+    "Use focused deterministic checks first. Update both registers, evidence and this snapshot for each milestone. Push reviewed changes without rewriting history.",
+    "Keep native packaging and numerical checks independent of scientific approval. The gate python -m validation.checklist --release must reject any incomplete candidate."
+  ],
+  "roadmap": [
+    {
+      "id": "P0-01",
+      "items": [
+        "H061",
+        "H062",
+        "H063",
+        "H167"
+      ],
+      "name": "Identify the contact excitation in the remaining archived fixtures",
+      "owner": "AC and independent boundary reviewer",
+      "src": "ac analysis engine validation/selective/check.py validation/acprobe/probe.py validation/flux/run.py",
+      "tests": "selective selective_review ac04 native_ac flux",
+      "deps": "Existing 12 films, 16 original probes, per-face signs and thermal convention. External calibration needed for physical closure.",
+      "model": "Complex Jacobian plus storage, explicit defect modes, conduction plus displacement and parallel G+iωC. The 12-film transfer and boundary solutions agree. The right hole reservoir appears fixed.",
+      "work": "Predeclare an endpoint inversion for nonintrinsic films. Derive equilibrium exchange densities from the actual contacts. Recompute fractional electrochemical drives from archived spatial Jn,Jp,Fn,Fp with rounding bounds. Compare native and reflected geometries before attempting a new authorized probe. Keep the split drive in validation only. Check conditioning, both contacts, illumination and temperature on held-out fixtures.",
+      "gate": "All original native C errors ≤0.30 nF/cm² and G errors ≤0.0001 S/cm² under physical excitation. Retain reflected regression and strict G criteria. Require conserved complex current, symmetry and a calibrated independently matched electrode experiment.",
+      "source_paths": [
+        "helioloop_device/ac.py",
+        "helioloop_device/analysis.py",
+        "helioloop_device/engine.py",
+        "validation/selective/check.py",
+        "validation/acprobe/probe.py",
+        "validation/flux/run.py"
+      ],
+      "test_paths": [
+        "tests/test_selective.py",
+        "tests/test_selective_review.py",
+        "tests/test_ac04.py",
+        "tests/test_native_ac.py",
+        "tests/test_flux.py"
+      ]
+    },
+    {
+      "id": "P0-02",
+      "items": [
+        "H051",
+        "H052",
+        "H171",
+        "H173"
+      ],
+      "name": "Separate thermal statistics from DC discretization",
+      "owner": "semiconductor physics and numerical analysis",
+      "src": "engine analysis model validation/audit.py validation/conventions.py",
+      "tests": "regression conventions physics",
+      "deps": "P0-01 normalization, existing six reference projects, independent junction inputs",
+      "model": "Boltzmann carrier populations, half-cell fluxes and external series/shunt transformation. Compatibility VT meets the six 1% gates at the recorded grid. SI misses them. Fine-grid reflected G is nonmonotone.",
+      "work": "Retain paired SI and legacy runs. Locate the voltage with worst normalized error. Split high injection, generating and dark branches. Refine emitter, bulk and bias independently. Test both reported voltage axes, current signs, SRH temperature scaling and variable permittivity. Do not infer material constants by fitting reference outputs.",
+      "gate": "Use every applicable validation/criteria.json gate, including 1% peak-normalized current and full conservation checks. Record grid changes and isolated parameter sensitivity separately.",
+      "source_paths": [
+        "helioloop_device/engine.py",
+        "helioloop_device/analysis.py",
+        "helioloop_device/model.py",
+        "validation/audit.py",
+        "validation/conventions.py"
+      ],
+      "test_paths": [
+        "tests/test_regression.py",
+        "tests/test_conventions.py",
+        "tests/test_physics.py"
+      ]
+    },
+    {
+      "id": "P0-03",
+      "items": [
+        "H083",
+        "H168"
+      ],
+      "name": "Recover the exact published series construction",
+      "owner": "tandem physics and data provenance",
+      "src": "tandem validation/tandem/diagnose.py validation/reconstruction/check.py",
+      "tests": "tandem_reference reconstruction tandem_independent",
+      "deps": "Exact matched subcell exports, interpolation script and voltage convention remain unavailable",
+      "model": "Current matching by summing subcell voltages at fixed delivered current. The source tables and unit conversions are pinned. Constant series adjustment fails interval bounds.",
+      "work": "Retain original 30 points and all branch knots. Search only for additional matched records. Verify their provenance, treatment of series loss and sample grid before opening a separate comparison. Require distinct measured and internally reconstructed powers. New data cannot replace the original.",
+      "gate": "Keep all five validation/tandem/criteria.json quantities, especially |ΔPCE| ≤0.25 percentage point. Reproduce measured branch and junction voltage loss independently. Leave the original discrepancy open if inconsistent.",
+      "source_paths": [
+        "helioloop_device/tandem.py",
+        "validation/tandem/diagnose.py",
+        "validation/reconstruction/check.py"
+      ],
+      "test_paths": [
+        "tests/test_tandem_reference.py",
+        "tests/test_reconstruction.py",
+        "tests/test_tandem_independent.py"
+      ]
+    },
+    {
+      "id": "P0-04",
+      "items": [
+        "H084",
+        "H085",
+        "H169"
+      ],
+      "name": "Resolve measured load and state discrepancies",
+      "owner": "experimental tandem and independent instruments",
+      "src": "ports tandem validation/coupled/evaluate.py validation/experimental/check.py",
+      "tests": "experimental ports port_protocol",
+      "deps": "Independently matched IV, STC and spectrum, calibration and current-source branch information",
+      "model": "Separate branch replay and bivariate piecewise affine interpolation are different hypotheses. WB417 shifts Voc. MS874 has nonunique roots. MR281 bottom current differs directly between tables.",
+      "work": "Request no outside communication without permission. Check sample identity, wiring, active area, acquisition time, polarity and environment. Estimate uncertainty from repeats and hold out an independent device. Preserve ambiguity masks. Do not pick the inverse closest to the answer. Test a physical coupling law out of sample.",
+      "gate": "All 13 existing experimental limits and full unique coverage for the map protocol. Keep all four xfails visible. Report uncertainty, unsampled maxima and all rejected queries.",
+      "source_paths": [
+        "helioloop_device/ports.py",
+        "helioloop_device/tandem.py",
+        "validation/coupled/evaluate.py",
+        "validation/experimental/check.py"
+      ],
+      "test_paths": [
+        "tests/test_experimental.py",
+        "tests/test_ports.py",
+        "tests/test_port_protocol.py"
+      ]
+    },
+    {
+      "id": "P0-05",
+      "items": [
+        "H098",
+        "H107",
+        "H132"
+      ],
+      "name": "Verify phase, conditioning and settling",
+      "owner": "ionic and frequency analysis",
+      "src": "transient impedance spectroscopy analysis validation/periodic/run.py",
+      "tests": "periodic ionic_response spectroscopy",
+      "deps": "P0-01 signs and independent measured relaxation sequences",
+      "model": "Coupled backward Euler and frequency-domain linearization agree in selected limits. Four cycles miss one ion-centroid criterion.",
+      "work": "Refine mesh and time separately, retain four-cycle miss, compare Fourier amplitude and phase of both contacts and internal states. Vary prior poling, step size, amplitude, ion density and diffusivity. Test identical relaxation modes and correlated noise.",
+      "gate": "Keep validation/periodic, ions and spectroscopy criteria. Demand periodic internal state and terminal settling, conservation and a separately calibrated response. No microscopic identification from a spectrum alone.",
+      "source_paths": [
+        "helioloop_device/transient.py",
+        "helioloop_device/impedance.py",
+        "helioloop_device/spectroscopy.py",
+        "helioloop_device/analysis.py",
+        "validation/periodic/run.py"
+      ],
+      "test_paths": [
+        "tests/test_periodic.py",
+        "tests/test_ionic_response.py",
+        "tests/test_spectroscopy.py"
+      ]
+    },
+    {
+      "id": "P1-01",
+      "items": [
+        "H001",
+        "H002",
+        "H003",
+        "H008",
+        "H009",
+        "H010",
+        "H011",
+        "H012",
+        "H013",
+        "H014",
+        "H015",
+        "H124",
+        "H125",
+        "H126"
+      ],
+      "name": "Close heterostructure transport limits",
+      "owner": "transport physicist",
+      "src": "model engine analysis",
+      "tests": "device physics transport03 grading03",
+      "deps": "P0-02, independent material and surface data",
+      "model": "1D Poisson and two continuity balances use thermal-potential variables and drift resistances. Ohmic, finite exchange, work function, saturation and temperature scaling are selectable.",
+      "work": "Create a discontinuous equilibrium test with exact displacement, followed by independent current-driven heterojunction calculations. Separate surface barriers from series loss, verify gauge invariance, mobility versus field, temperature and high-injection limits. Reject unsupported degenerate regimes.",
+      "gate": "Preserve DC, stress and mesh gates. Check zero equilibrium current, contact sign, normal displacement jump, analytic low-field limit, convergence of resolved profiles and independent barrier IV.",
+      "source_paths": [
+        "helioloop_device/model.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/analysis.py"
+      ],
+      "test_paths": [
+        "tests/test_device.py",
+        "tests/test_physics.py",
+        "tests/test_transport03.py",
+        "tests/test_grading03.py"
+      ]
+    },
+    {
+      "id": "P1-02",
+      "items": [
+        "H004",
+        "H018",
+        "H028",
+        "H184"
+      ],
+      "name": "Combine transfer and two-sided charged capture",
+      "owner": "interface physics",
+      "src": "engine defects model analysis",
+      "tests": "defects evolution04 transport03",
+      "deps": "P1-01, P0-01, resolved interface state and normal flux conventions",
+      "model": "Richardson exchange and a shared charged sheet exist separately. The current project guard rejects simultaneous discontinuity and capture.",
+      "work": "Introduce two face electrochemical potentials per carrier, shared surface potential and occupancy. Solve the four flux balances, emission, exchange and sheet jump together. Differentiate the implicit local equations into DC and dynamic storage. Test singular one-sided limits before removing the guard.",
+      "gate": "Recover both separate models and detailed balance. Match independent two-reservoir master equations, momentum flux and terminal AC. Verify recombination consumes one particle of each sign.",
+      "source_paths": [
+        "helioloop_device/engine.py",
+        "helioloop_device/defects.py",
+        "helioloop_device/model.py",
+        "helioloop_device/analysis.py"
+      ],
+      "test_paths": [
+        "tests/test_defects.py",
+        "tests/test_evolution04.py",
+        "tests/test_transport03.py"
+      ]
+    },
+    {
+      "id": "P1-03",
+      "items": [
+        "H005",
+        "H006",
+        "H007",
+        "H183"
+      ],
+      "name": "Resolve nonlocal barriers",
+      "owner": "tunneling and numerical analysis",
+      "src": "tunneling engine model",
+      "tests": "transport03 extension_limits",
+      "deps": "P1-01 and P1-02 for sheet paths, barrier mass and band offsets",
+      "model": "WKB exponential action and thermal averaging operate on prescribed paths with optional local field tilt.",
+      "work": "Locate all classically forbidden segments on solved band edges. Integrate action at turning points with controlled quadrature. Couple forward and return fluxes to the same reservoirs. Treat normal energy, mass changes, multiple barriers and reflection explicitly. Distinguish supply-limited transfer from capture.",
+      "gate": "Compare rectangular and triangular analytical actions and independent transmission over multiple fields. Require zero net equilibrium transfer, current continuity, grid and energy convergence. Quantify limits near resonance.",
+      "source_paths": [
+        "helioloop_device/tunneling.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/model.py"
+      ],
+      "test_paths": [
+        "tests/test_transport03.py",
+        "tests/test_extension_limits.py"
+      ]
+    },
+    {
+      "id": "P1-04",
+      "items": [
+        "H016",
+        "H017",
+        "H019",
+        "H020",
+        "H021",
+        "H022",
+        "H023",
+        "H024",
+        "H029",
+        "H058",
+        "H185"
+      ],
+      "name": "Resolve distributed capture and correlated traps",
+      "owner": "defect kinetics",
+      "src": "model engine defects analysis",
+      "tests": "defects capture_inputs capture_review extended",
+      "deps": "P1-02 for coupled sheets, independent capture spectra and transient data",
+      "model": "Independent energy quadrature and correlated charge ladders implement different state counts. Local profiles multiply site density. SRH, radiative and Auger terms contribute to the source.",
+      "work": "Extend sheet populations with normalized transition-specific paths and occupancy feedback. Integrate energy-dependent capture across each kink. Include finite-rate transient populations without double counting charge. Test zero-density, narrow distribution, unequal degeneracy and deep-tail limits.",
+      "gate": "Keep all 15 capture limits, state sums, independent full-generator comparison, equal carrier losses in steady state, equilibrium balance and distributed mesh convergence. Obtain spectroscopic constraints before material claims.",
+      "source_paths": [
+        "helioloop_device/model.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/defects.py",
+        "helioloop_device/analysis.py"
+      ],
+      "test_paths": [
+        "tests/test_defects.py",
+        "tests/test_capture_inputs.py",
+        "tests/test_capture_review.py",
+        "tests/test_extended.py"
+      ]
+    },
+    {
+      "id": "P1-05",
+      "items": [
+        "H025",
+        "H187"
+      ],
+      "name": "Verify competing optical impurity transitions",
+      "owner": "optical defect physics",
+      "src": "photoionization engine experiment",
+      "tests": "photo_review transport03 capture_inputs",
+      "deps": "P1-04, traceable subgap photon flux and absorption cross sections",
+      "model": "One shared subgap beam interacts with multiple discrete charged levels in one layer. Threshold masks and occupation feed back on attenuation.",
+      "work": "Extend photon propagation across material boundaries and distributed energies. Couple layer-resolved optical absorption to charge without counting a photon twice. Compare the complete electrical state with an independent nonlinear solution. Stress nearly zero attenuation and deep penetration.",
+      "gate": "Retain 11 photoreview limits. Close budgets per wavelength, account separately for conduction and valence excitation, and test ordered, permuted, duplicate and disabled species. Require independent subgap spectra.",
+      "source_paths": [
+        "helioloop_device/photoionization.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/experiment.py"
+      ],
+      "test_paths": [
+        "tests/test_photo_review.py",
+        "tests/test_transport03.py",
+        "tests/test_capture_inputs.py"
+      ]
+    },
+    {
+      "id": "P1-06",
+      "items": [
+        "H026",
+        "H027",
+        "H186"
+      ],
+      "name": "Resolve local metastable conversion",
+      "owner": "structural defect dynamics",
+      "src": "metastable engine model experiment",
+      "tests": "transport03 extension_limits",
+      "deps": "P1-04 and existing per-species scale, kinetic measurements",
+      "model": "Current two-configuration conversion uses one population fraction and site-weighted mean rates. Electrical feedback is quasi-steady.",
+      "work": "Propagate df/dt=k_forward(1-f)-k_reverse f per cell. Use stable exponential updates with refined or implicit carrier feedback. Preserve piecewise constant cell fractions in a frozen project and conservatively remap the graded inventory. Expose snapshots and bias, light and temperature history. Global mean remains a compatibility mode.",
+      "gate": "Recover exact uniform Arrhenius solution and original project round trip. Bound f in [0,1], conserve each cell inventory and contact charge, and verify local trajectories by independent integration under temporal and spatial refinement.",
+      "source_paths": [
+        "helioloop_device/metastable.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/model.py",
+        "helioloop_device/experiment.py"
+      ],
+      "test_paths": [
+        "tests/test_transport03.py",
+        "tests/test_extension_limits.py"
+      ]
+    },
+    {
+      "id": "P1-07",
+      "items": [
+        "H030",
+        "H031",
+        "H032",
+        "H033",
+        "H034",
+        "H035",
+        "H036",
+        "H037",
+        "H038",
+        "H039",
+        "H040",
+        "H041",
+        "H121"
+      ],
+      "name": "Validate illumination, generation and energy balance",
+      "owner": "optical physics",
+      "src": "optics interchange io model",
+      "tests": "optics grading03 interchange",
+      "deps": "Traceable spectra, refractive indices, absorption and generation coordinates",
+      "model": "Tabulated standard spectra, custom flux, analytical and graded absorption, filters, bidirectional illumination and multiple paths generate cell averages.",
+      "work": "Check spectral binning, cutoff interpolation, pass order and reflection conventions against independent analytic slabs. Compare external G(x) to integrated generation, reverse illumination, lossy filters and multiple sources. Separate optical, carrier and thermal energy ledgers.",
+      "gate": "Require nonnegative flux, layer-resolved photon closure, exact analytical limits and applicable 1e-11 relative balance gates. Test wavelength and depth refinement plus measured front and rear spectra.",
+      "source_paths": [
+        "helioloop_device/optics.py",
+        "helioloop_device/interchange.py",
+        "helioloop_device/io.py",
+        "helioloop_device/model.py"
+      ],
+      "test_paths": [
+        "tests/test_optics.py",
+        "tests/test_grading03.py",
+        "tests/test_interchange.py"
+      ]
+    },
+    {
+      "id": "P1-08",
+      "items": [
+        "H042",
+        "H043",
+        "H044",
+        "H045",
+        "H046",
+        "H047",
+        "H048",
+        "H049",
+        "H050"
+      ],
+      "name": "Preserve material definitions and editing semantics",
+      "owner": "materials and desktop",
+      "src": "model desktop io interchange scaps_input",
+      "tests": "grading03 interchange extended",
+      "deps": "Validated property units, sources and operating ranges",
+      "model": "Layer dataclasses, profiles and JSON editors support several analytic laws. Arbitrary property laws, automatic split and full UI coverage are limited.",
+      "work": "Track provenance and uncertainty per coefficient. Preserve integrals when splitting profiles, duplicate mesh and interface arrays consistently, reject invalid joins, test contacts and reversible conversion of each input unit. Verify saved layer, grid and project equivalence.",
+      "gate": "Round-trip every supported property with documented precision. Report every unsupported field. Equal-material split must converge to the original solution without losing centers or layers.",
+      "source_paths": [
+        "helioloop_device/model.py",
+        "helioloop_device/desktop.py",
+        "helioloop_device/io.py",
+        "helioloop_device/interchange.py",
+        "helioloop_device/scaps_input.py"
+      ],
+      "test_paths": [
+        "tests/test_grading03.py",
+        "tests/test_interchange.py",
+        "tests/test_extended.py"
+      ]
+    },
+    {
+      "id": "P1-09",
+      "items": [
+        "H053",
+        "H054",
+        "H055",
+        "H056",
+        "H057",
+        "H059",
+        "H060",
+        "H064",
+        "H065",
+        "H066",
+        "H067",
+        "H068"
+      ],
+      "name": "Verify spatial and extracted observables",
+      "owner": "measurement and calibration",
+      "src": "measurements analysis engine spectroscopy experiment",
+      "tests": "physics experiments spectroscopy sandia",
+      "deps": "P0-01/02 and calibrated spectral, capacitance and profile data",
+      "model": "Node potentials, band edges and populations differ in location from face fields and currents. Perturbative EQE, apparent doping and limit analyses rely on explicit conventions.",
+      "work": "Verify each export coordinate, bias and sign against independent profiles. Sweep probe amplitude to establish a linear range. Propagate uncertainty through 1/C² derivatives and finite-frequency fits. Flag nondepletion, negative or poorly resolved capacitance. Compare radiative and spectral limits at matched spectra.",
+      "gate": "Use existing spatial and EQE thresholds plus independently set derivative and bias-light limits. Reproduce Sandia extraction. Retain raw signed values, units and warnings.",
+      "source_paths": [
+        "helioloop_device/measurements.py",
+        "helioloop_device/analysis.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/spectroscopy.py",
+        "helioloop_device/experiment.py"
+      ],
+      "test_paths": [
+        "tests/test_physics.py",
+        "tests/test_experiments.py",
+        "tests/test_spectroscopy.py",
+        "tests/test_sandia.py"
+      ]
+    },
+    {
+      "id": "P1-10",
+      "items": [
+        "H069",
+        "H070",
+        "H071",
+        "H072",
+        "H073",
+        "H074",
+        "H075",
+        "H076",
+        "H080",
+        "H081",
+        "H082"
+      ],
+      "name": "Make measurements reproducible through all interfaces",
+      "owner": "research automation and desktop",
+      "src": "experiment research agent cli workbench desktop analysis",
+      "tests": "agent research experiments port_protocol",
+      "deps": "Validated underlying measurements and serialized project schema",
+      "model": "Data-only protocols drive CLI, Tk workbench and Python. SQLite queues, sweep modes, fitting, comparisons and exports are available.",
+      "work": "Map each visible action to a reproducible protocol and schema. Exercise interruption, duplicate tasks, output conflicts, failed optimization, stale sessions and unsupported options. Preserve raw and processed data with seeds, units, histories and errors.",
+      "gate": "Require equivalent numerical results and failure labels across API, CLI, saved replay and desktop. Test deterministic queue recovery and accessible plots on all three platforms.",
+      "source_paths": [
+        "helioloop_device/experiment.py",
+        "helioloop_device/research.py",
+        "helioloop_device/agent.py",
+        "helioloop_device/cli.py",
+        "helioloop_device/workbench.py",
+        "helioloop_device/desktop.py",
+        "helioloop_device/analysis.py"
+      ],
+      "test_paths": [
+        "tests/test_agent.py",
+        "tests/test_research.py",
+        "tests/test_experiments.py",
+        "tests/test_port_protocol.py"
+      ]
+    },
+    {
+      "id": "P1-11",
+      "items": [
+        "H077",
+        "H078",
+        "H079",
+        "H188"
+      ],
+      "name": "Extend documented interchange safely",
+      "owner": "compatibility and external behavior",
+      "src": "scaps_input interchange io model",
+      "tests": "interchange extended",
+      "deps": "Published field definitions, permitted synthetic decks, version metadata",
+      "model": "Limited electrical definition and spectral, absorption, grading and generation readers enforce supported semantics.",
+      "work": "Implement a versioned field map using documented quantities only. Inventory unit defaults, flags, scripts and result metadata. Reject unsupported active physics rather than dropping it. Compare separately created synthetic input-output pairs.",
+      "gate": "Require semantic round trips for documented supported decks and explicit diagnostics for every omission. Never embed an executable, restricted input, proprietary source or runtime requirement.",
+      "source_paths": [
+        "helioloop_device/scaps_input.py",
+        "helioloop_device/interchange.py",
+        "helioloop_device/io.py",
+        "helioloop_device/model.py"
+      ],
+      "test_paths": [
+        "tests/test_interchange.py",
+        "tests/test_extended.py"
+      ]
+    },
+    {
+      "id": "P2-01",
+      "items": [
+        "H086",
+        "H087",
+        "H088",
+        "H089",
+        "H090",
+        "H092",
+        "H093"
+      ],
+      "name": "Validate multijunction stacks and subcell response",
+      "owner": "tandem and optical physics",
+      "src": "tandem optics ports measurements",
+      "tests": "tandem tandem_independent experimental ports",
+      "deps": "P0-03/04, P1-07, independent stack data including spectra and illuminated areas",
+      "model": "Series and independent networks support N subcells. A common return model and interpolated port maps cover different 3T assumptions. Perovskite/silicon is illustrative.",
+      "work": "Track power, currents and loss in every port. Test mismatch, unequal polarity, series voltage, shared return and blocking limits. Build referenced material cards and hold out spectra for each material pair. Check EQE perturbations on each subcell.",
+      "gate": "Recover closed-form networks, match independent J–V and maximum-power measurements and predeclare uncertainty for each architecture. Separate full-device prediction from terminal reconstruction.",
+      "source_paths": [
+        "helioloop_device/tandem.py",
+        "helioloop_device/optics.py",
+        "helioloop_device/ports.py",
+        "helioloop_device/measurements.py"
+      ],
+      "test_paths": [
+        "tests/test_tandem.py",
+        "tests/test_tandem_independent.py",
+        "tests/test_experimental.py",
+        "tests/test_ports.py"
+      ]
+    },
+    {
+      "id": "P2-02",
+      "items": [
+        "H096",
+        "H097",
+        "H099",
+        "H100",
+        "H101",
+        "H102",
+        "H103",
+        "H104",
+        "H105",
+        "H106",
+        "H107",
+        "H131"
+      ],
+      "name": "Verify electronic storage, mobile ions and histories",
+      "owner": "transients and dynamic measurements",
+      "src": "transient impedance engine experiment",
+      "tests": "transient ionic_response periodic evolution04",
+      "deps": "P0-05, P1-04, independently known ion concentrations and bias waveforms",
+      "model": "Blocking Nernst–Planck ion flux, Poisson feedback and optional electronic storage. Indirect carrier feedback differs from a direct reaction. Time-varying voltage and light are accepted.",
+      "work": "Check multi-species charge cancellation and field screening. Add conservative local reaction terms and consistent trap storage, explicit open-circuit and extraction constraints. Vary step ratios, poling and scan rates. Compare profiles as well as current.",
+      "gate": "Require species inventory or explicit reaction ledger, total current including ionic and displacement terms, and convergence to independent diffusion and periodic controls. Test published history-dependent sequences without refitting.",
+      "source_paths": [
+        "helioloop_device/transient.py",
+        "helioloop_device/impedance.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/experiment.py"
+      ],
+      "test_paths": [
+        "tests/test_transient.py",
+        "tests/test_ionic_response.py",
+        "tests/test_periodic.py",
+        "tests/test_evolution04.py"
+      ]
+    },
+    {
+      "id": "P2-03",
+      "items": [
+        "H110",
+        "H111",
+        "H112",
+        "H113",
+        "H116",
+        "H117"
+      ],
+      "name": "Validate optical interference and layer losses",
+      "owner": "wave optics",
+      "src": "optics model",
+      "tests": "optics cross_review extension_limits",
+      "deps": "P1-07 and independent complex indices, geometry and polarization",
+      "model": "Coherent thin films, incoherent propagation and layer absorption have limited analytical and independent controls.",
+      "work": "Cross-check s and p fields, energy-flux normalization, grazing incidence, absorbing contacts and thick lossy layers against independent scattering matrices. Distinguish parasitic absorption from collected carriers. Handle coherent and incoherent mixtures explicitly.",
+      "gate": "Obtain independent R,T,A by layer and polarization. Require passive energy closure, no growing-wave instability and spectral, angle and depth refinement including fringe locations.",
+      "source_paths": [
+        "helioloop_device/optics.py",
+        "helioloop_device/model.py"
+      ],
+      "test_paths": [
+        "tests/test_optics.py",
+        "tests/test_cross_review.py",
+        "tests/test_extension_limits.py"
+      ]
+    },
+    {
+      "id": "P2-04",
+      "items": [
+        "H144",
+        "H145",
+        "H146",
+        "H147",
+        "H148",
+        "H174"
+      ],
+      "name": "Identify recoverable parameters and quantify uncertainty",
+      "owner": "statistics and inverse methods",
+      "src": "research variance spectroscopy analysis",
+      "tests": "sensitivity research cross_review spectroscopy",
+      "deps": "Independent measured replicates with noise and held-out regimes",
+      "model": "Bounded fitting, power searches, Sobol indices, Monte Carlo and spectral inversion exist. Small residuals may conceal rank loss.",
+      "work": "Compare multiple seeds to exhaustive small references. Compute weighted singular values, profile likelihoods and correlated residuals. Include nonidentifiable controls, repeated noisy synthetic recovery and a frozen held-out experimental series. Track failed simulations.",
+      "gate": "Keep existing review and spectroscopy gates. Predeclare parameter interval coverage and out-of-sample errors. Reject false uniqueness. Report uncertainty on held-out power and sensitivity indices.",
+      "source_paths": [
+        "helioloop_device/research.py",
+        "helioloop_device/variance.py",
+        "helioloop_device/spectroscopy.py",
+        "helioloop_device/analysis.py"
+      ],
+      "test_paths": [
+        "tests/test_sensitivity.py",
+        "tests/test_research.py",
+        "tests/test_cross_review.py",
+        "tests/test_spectroscopy.py"
+      ]
+    },
+    {
+      "id": "P2-05",
+      "items": [
+        "H170",
+        "H171",
+        "H172"
+      ],
+      "name": "Close model-wide conservation and convergence",
+      "owner": "independent numerical verification",
+      "src": "analysis engine optics transient validation/mesh.py validation/performance.py",
+      "tests": "regression flux evolution04 cross_review",
+      "deps": "P0-02, P1-07 and each new coupled model",
+      "model": "Existing regression and convergence records cover selected meshes, not every coupled operating regime.",
+      "work": "Run matched discretizations and refine space, time, bias, spectral and angular grids one at a time. Sum charge and each energy term including boundary work, heat, emission and storage. Record both absolute and scaled errors and observed orders.",
+      "gate": "Require original gates plus prospective full balances. Reject stagnation, sign-dependent cancellation and changes caused by a drifting physical domain. Archive refined trajectories and residual ledgers.",
+      "source_paths": [
+        "helioloop_device/analysis.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/optics.py",
+        "helioloop_device/transient.py",
+        "validation/mesh.py",
+        "validation/performance.py"
+      ],
+      "test_paths": [
+        "tests/test_regression.py",
+        "tests/test_flux.py",
+        "tests/test_evolution04.py",
+        "tests/test_cross_review.py"
+      ]
+    },
+    {
+      "id": "P3-01",
+      "items": [
+        "H091",
+        "H094",
+        "H095",
+        "H119",
+        "H120"
+      ],
+      "name": "Develop physical interconnects and emission transport",
+      "owner": "radiative coupling and tandem circuits",
+      "src": "tandem optics ports engine",
+      "tests": "tandem ports experimental",
+      "deps": "P2-01/03, optical transfer probabilities and calibrated luminescent coupling data",
+      "model": "Existing transmitted illumination and effective series loss do not model emitted photons or a microscopic interlayer junction.",
+      "work": "Derive spectral emission under quasi-Fermi splitting and reciprocal transfer probabilities. Account for escape, parasitic absorption, recycling and intercell generation. Solve iteratively with electrical continuity. Check detailed balance before optimizing interconnect losses.",
+      "gate": "Require no spurious dark generation, exact decoupled limit, charge and photon closure, measured cross-port response and independent finite-current losses. Do not infer microscopic causality from interpolation.",
+      "source_paths": [
+        "helioloop_device/tandem.py",
+        "helioloop_device/optics.py",
+        "helioloop_device/ports.py",
+        "helioloop_device/engine.py"
+      ],
+      "test_paths": [
+        "tests/test_tandem.py",
+        "tests/test_ports.py",
+        "tests/test_experimental.py"
+      ]
+    },
+    {
+      "id": "P3-02",
+      "items": [
+        "H108",
+        "H109",
+        "H141"
+      ],
+      "name": "Develop stability and phase evolution",
+      "owner": "materials kinetics",
+      "src": "transient model research",
+      "tests": "transient research",
+      "deps": "P2-02, composition-resolved experimental histories and source rates",
+      "model": "Duration integration and electrical memory omit calibrated irreversible degradation and phase evolution.",
+      "work": "Define identifiable stress-dependent rate laws with independent diagnostics. For segregation use conservative composition transport and measured free-energy or rate parameters. Bound states and separate reversible ionic memory from irreversible drift.",
+      "gate": "Recover zero-stress and mass-conserving limits. Validate against time-separated held-out aging and recovery data with uncertainty. Do not extrapolate short scans to lifetime.",
+      "source_paths": [
+        "helioloop_device/transient.py",
+        "helioloop_device/model.py",
+        "helioloop_device/research.py"
+      ],
+      "test_paths": [
+        "tests/test_transient.py",
+        "tests/test_research.py"
+      ]
+    },
+    {
+      "id": "P3-03",
+      "items": [
+        "H114",
+        "H115",
+        "H118"
+      ],
+      "name": "Resolve scattering, textured surfaces and trapping",
+      "owner": "optical transport",
+      "src": "optics model",
+      "tests": "optics",
+      "deps": "P2-03, angular scattering kernels and measured geometry",
+      "model": "Specular returns do not resolve texture or diffuse transport.",
+      "work": "Implement normalized bidirectional kernels or a seeded ray interface. Couple incoherent paths to film absorption once per encounter. Record escape and terminate paths by a bounded-energy criterion.",
+      "gate": "Recover planar and Lambertian controls, conserve energy and report angle, ray count, wavelength and seed uncertainty against measured reflectance.",
+      "source_paths": [
+        "helioloop_device/optics.py",
+        "helioloop_device/model.py"
+      ],
+      "test_paths": [
+        "tests/test_optics.py"
+      ]
+    },
+    {
+      "id": "P3-04",
+      "items": [
+        "H122",
+        "H123"
+      ],
+      "name": "Add degenerate carriers and incomplete ionization",
+      "owner": "carrier statistics",
+      "src": "engine model analysis defects",
+      "tests": "physics defects regression",
+      "deps": "P1-01, independently sourced dopant energies and densities of states",
+      "model": "Boltzmann densities and prescribed ionized dopant profiles currently set neutrality.",
+      "work": "Implement normalized Fermi integrals and stable derivatives with consistent diffusion and contact chemical potentials. Couple occupancy-dependent ionization to neutrality, Poisson, traps and small signals. Prevent mixing incompatible transport laws.",
+      "gate": "Check analytic dilute and freeze-out limits, monotone derivatives against quadrature, intrinsic neutrality and measured high-doping transport. Keep Boltzmann compatibility tests intact.",
+      "source_paths": [
+        "helioloop_device/engine.py",
+        "helioloop_device/model.py",
+        "helioloop_device/analysis.py",
+        "helioloop_device/defects.py"
+      ],
+      "test_paths": [
+        "tests/test_physics.py",
+        "tests/test_defects.py",
+        "tests/test_regression.py"
+      ]
+    },
+    {
+      "id": "P3-05",
+      "items": [
+        "H127",
+        "H128",
+        "H129",
+        "H130",
+        "H133"
+      ],
+      "name": "Complete heat accounting and optional dimensional extensions",
+      "owner": "thermal transport",
+      "src": "engine optics transient model",
+      "tests": "physics transient optics",
+      "deps": "P2-05, thermal data and energy boundary conditions. H133 optional.",
+      "model": "Global temperature and recombination channels do not solve heat flow. Physical geometry is one dimensional.",
+      "work": "Define heat capacity and conductivity, divergence of heat flux, Joule and nonradiative sources and thermal boundary exchange. Avoid counting recombination energy twice. Couple carrier and temperature iterations. Consider multidimensional fluxes only after 1D closure.",
+      "gate": "Verify analytical heat slab and adiabatic integral limits and independent spatial temperatures. Require current and energy convergence. Recover the 1D solution in any optional extension.",
+      "source_paths": [
+        "helioloop_device/engine.py",
+        "helioloop_device/optics.py",
+        "helioloop_device/transient.py",
+        "helioloop_device/model.py"
+      ],
+      "test_paths": [
+        "tests/test_physics.py",
+        "tests/test_transient.py",
+        "tests/test_optics.py"
+      ]
+    },
+    {
+      "id": "P3-06",
+      "items": [
+        "H134",
+        "H135",
+        "H136",
+        "H137",
+        "H138",
+        "H139",
+        "H140"
+      ],
+      "name": "Validate operational conditions and tracking",
+      "owner": "system simulation",
+      "src": "research transient tandem experiment",
+      "tests": "research experiments tandem",
+      "deps": "P2-01/02, timestamped irradiance, temperature, shading and measured tracker output",
+      "model": "Energy yield sums prescribed intervals. A sequence of static maxima does not represent a dynamic controller.",
+      "work": "Verify spectral normalization, timestamps, temperature and units. Add area-resolved mismatch networks and controller states. Resolve electrical and environmental time scales, ramp limits and skipped intervals. Test daily and annual integrations against logged values.",
+      "gate": "Recover steady-state energy exactly, distinguish ideal from tracked yield, bound time-step error, and meet independent predeclared yield, shading and tracking tolerances.",
+      "source_paths": [
+        "helioloop_device/research.py",
+        "helioloop_device/transient.py",
+        "helioloop_device/tandem.py",
+        "helioloop_device/experiment.py"
+      ],
+      "test_paths": [
+        "tests/test_research.py",
+        "tests/test_experiments.py",
+        "tests/test_tandem.py"
+      ]
+    },
+    {
+      "id": "P3-07",
+      "items": [
+        "H142",
+        "H143",
+        "H149",
+        "H152",
+        "H153"
+      ],
+      "name": "Build research extensions and simulator adapters",
+      "owner": "scientific computing and provenance",
+      "src": "research variance agent validation/sesame_tutorial.py",
+      "tests": "research agent sensitivity",
+      "deps": "P2-04, independent data rights, fixed interfaces and external version metadata",
+      "model": "Existing deterministic searches and offline comparison data do not provide general live simulator integration or surrogate certification.",
+      "work": "Define constrained objective vectors and Pareto dominance, seeded acquisition under noise, provenance fields and an abstaining surrogate. Gate literature parameters by primary-source unit review. Add opt-in adapters with separate environments and exchange files. Keep external simulators optional.",
+      "gate": "Check known Pareto fronts, fixed-budget baselines, held-out physics and surrogate conservation. Verify every adapter against canonical unit and sign fixtures, with explicit unsupported physics and version hashes.",
+      "source_paths": [
+        "helioloop_device/research.py",
+        "helioloop_device/variance.py",
+        "helioloop_device/agent.py",
+        "validation/sesame_tutorial.py"
+      ],
+      "test_paths": [
+        "tests/test_research.py",
+        "tests/test_agent.py",
+        "tests/test_sensitivity.py"
+      ]
+    },
+    {
+      "id": "P4-01",
+      "items": [
+        "H150",
+        "H151",
+        "H154",
+        "H176",
+        "H177",
+        "H178",
+        "H181",
+        "H182"
+      ],
+      "name": "Harden runtime, deterministic protocols and resource controls",
+      "owner": "runtime and reproducibility",
+      "src": "agent research engine analysis validation/agent_compat.py validation/performance.py",
+      "tests": "agent regression scope",
+      "deps": "Recorded API fixtures, 2 logical CPUs, 8 GB RAM and isolated processes",
+      "model": "The independent adapter and validation scripts exist. Cost measurements cover selected problems and the model may fail on extreme input.",
+      "work": "Preserve serialized request and response contracts, random states and thread controls. Stress large offsets, saturation, thin cells, reverse voltage, extreme capture and ill-conditioned matrices. Measure resident memory and representative throughput. Checkpoint sweeps with atomic result writes.",
+      "gate": "Keep strict stress and resource limits. Reproduce seeded runs and independent adapter comparisons. Every divergence must surface a diagnostic. No quiet fallbacks, clipping into a pass or parent migration.",
+      "source_paths": [
+        "helioloop_device/agent.py",
+        "helioloop_device/research.py",
+        "helioloop_device/engine.py",
+        "helioloop_device/analysis.py",
+        "validation/agent_compat.py",
+        "validation/performance.py"
+      ],
+      "test_paths": [
+        "tests/test_agent.py",
+        "tests/test_regression.py",
+        "tests/test_scope.py"
+      ]
+    },
+    {
+      "id": "P5-01",
+      "items": [
+        "H155",
+        "H156",
+        "H157",
+        "H158",
+        "H159",
+        "H160",
+        "H161",
+        "H162",
+        "H163",
+        "H164",
+        "H165",
+        "H166",
+        "H175",
+        "H179",
+        "H180"
+      ],
+      "name": "Verify release evidence, interfaces and delivery",
+      "owner": "release engineering plus independent critic",
+      "src": ".github/workflows/native.yml pyproject.toml launch.py cli desktop workbench validation/checklist.py",
+      "tests": "scope experiments agent",
+      "deps": "All mandatory science tasks and separate reviewers. Intel macOS optional.",
+      "model": "Three native targets have install and launch evidence at the tested revision. The full independent release review is pending.",
+      "work": "Regenerate evidence on a clean candidate commit. Compare installed package CLI, GUI and numerical outputs across all architectures. Check licenses and reproducible source, wheel, standalone archives, verification data, dependency and SHA-256 manifests. Update docs, tag the tested source and verify remote assets.",
+      "gate": "Require individual release proof for every mandatory H row, successful strict comparisons and independent review, clean installs and launch after extraction. Keep unavailable signing and optional targets explicit. No v1.0.0 until all release conditions hold.",
+      "source_paths": [
+        ".github/workflows/native.yml",
+        "pyproject.toml",
+        "launch.py",
+        "helioloop_device/cli.py",
+        "helioloop_device/desktop.py",
+        "helioloop_device/workbench.py",
+        "validation/checklist.py"
+      ],
+      "test_paths": [
+        "tests/test_scope.py",
+        "tests/test_experiments.py",
+        "tests/test_agent.py"
+      ]
+    }
+  ],
+  "requirements": {
+    "H001": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Poisson equation and self-consistent electrostatic calculations",
+      "record": "PHYSICS.md",
+      "next_check": "Check device profiles, current continuity and independent parameter sweeps",
+      "packet": "P1-01"
+    },
+    "H002": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Electron and hole continuity equations",
+      "record": "PHYSICS.md",
+      "next_check": "Check device profiles, current continuity and independent parameter sweeps",
+      "packet": "P1-01"
+    },
+    "H003": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Drift–diffusion transport",
+      "record": "PHYSICS.md",
+      "next_check": "Check device profiles, current continuity and independent parameter sweeps",
+      "packet": "P1-01"
+    },
+    "H004": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Thermionic emission across heterojunctions",
+      "record": "docs/Defects.md",
+      "next_check": "Benchmark activated and reflected transport over offsets and temperatures",
+      "packet": "P1-02"
+    },
+    "H005": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Intra-band tunneling",
+      "record": "docs/Transport.md",
+      "next_check": "Compare flux spectra and turning points to nonlocal reference",
+      "packet": "P1-03"
+    },
+    "H006": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Contact tunneling",
+      "record": "docs/Transport.md",
+      "next_check": "Compare flux spectra and turning points to nonlocal reference",
+      "packet": "P1-03"
+    },
+    "H007": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Tunneling through interface states",
+      "record": "docs/Transport.md",
+      "next_check": "Compare flux spectra and turning points to nonlocal reference",
+      "packet": "P1-03"
+    },
+    "H008": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Field-dependent transport mechanisms where supported",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H009": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Advanced heterojunction boundary conditions",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H010": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Ohmic and Schottky contacts",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H011": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Contact work functions and surface recombination velocities",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H012": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Series resistance and shunt conductance",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H013": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Temperature-dependent carrier statistics, density of states, and thermal velocities",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H014": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Comprehensive semiconductor material parameter grading",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H015": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Accurate interface charge and carrier transport models",
+      "record": "docs/SCAPS.md",
+      "next_check": "Separate field, barrier, contact and high-injection effects in calibrated structures",
+      "packet": "P1-01"
+    },
+    "H016": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Bulk and interface defects",
+      "record": "docs/Defects.md",
+      "next_check": "Resolve charge populations and verify independent finite-rate transients",
+      "packet": "P1-04"
+    },
+    "H017": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Neutral, donor, and acceptor defects",
+      "record": "docs/Defects.md",
+      "next_check": "Resolve charge populations and verify independent finite-rate transients",
+      "packet": "P1-04"
+    },
+    "H018": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Charged interface defects",
+      "record": "docs/Defects.md",
+      "next_check": "Resolve charge populations and verify independent finite-rate transients",
+      "packet": "P1-02"
+    },
+    "H019": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Monovalent, divalent, amphoteric, and multivalent defects",
+      "record": "docs/Defects.md",
+      "next_check": "Resolve charge populations and verify independent finite-rate transients",
+      "packet": "P1-04"
+    },
+    "H020": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Multiple defect energy levels",
+      "record": "docs/Defects.md",
+      "next_check": "Resolve charge populations and verify independent finite-rate transients",
+      "packet": "P1-04"
+    },
+    "H021": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Gaussian, uniform, exponential, and band-tail defect distributions",
+      "record": "docs/Defects.md",
+      "next_check": "Resolve charge populations and verify independent finite-rate transients",
+      "packet": "P1-04"
+    },
+    "H022": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Spatially distributed defect concentrations",
+      "record": "docs/CaptureReview.md",
+      "next_check": "Check combined depth laws under local conversion and nonuniform refinement",
+      "packet": "P1-04"
+    },
+    "H023": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Energy-dependent capture cross-sections",
+      "record": "docs/CaptureReview.md",
+      "next_check": "Compare calibrated cross sections over temperature and excitation",
+      "packet": "P1-04"
+    },
+    "H024": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Defect occupation and charge-state calculations",
+      "record": "docs/Defects.md",
+      "next_check": "Resolve charge populations and verify independent finite-rate transients",
+      "packet": "P1-04"
+    },
+    "H025": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Optically active defects and impurity photovoltaic effects",
+      "record": "docs/PhotoReview.md",
+      "next_check": "Acquire controlled subgap and temperature-history measurements",
+      "packet": "P1-05"
+    },
+    "H026": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Metastable defect configurations and transitions",
+      "record": "docs/Transport.md",
+      "next_check": "Acquire controlled subgap and temperature-history measurements",
+      "packet": "P1-06"
+    },
+    "H027": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Defect preconditioning under illumination, temperature, and electrical bias",
+      "record": "docs/Transport.md",
+      "next_check": "Acquire controlled subgap and temperature-history measurements",
+      "packet": "P1-06"
+    },
+    "H028": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Interface-specific recombination and carrier capture from both neighboring semiconductor layers",
+      "record": "docs/Defects.md",
+      "next_check": "Verify integrated and spatial sinks independently at both interfaces",
+      "packet": "P1-02"
+    },
+    "H029": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Full SRH, radiative, and Auger recombination analysis",
+      "record": "docs/Defects.md",
+      "next_check": "Verify integrated and spatial sinks independently at both interfaces",
+      "packet": "P1-04"
+    },
+    "H030": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Built-in standard solar spectra, including AM0, AM1.5G, and AM1.5D",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H031": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Custom and analytical illumination spectra",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H032": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Front-contact transmission and optical filtering",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H033": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Rear-contact reflection",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H034": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Internal reflections and multiple optical passes",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H035": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Front-side and rear-side illumination",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H036": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Spectral cutoff and attenuation",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H037": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Wavelength-dependent and position-dependent absorption coefficients",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H038": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Analytical absorption models",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H039": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "External generation-profile import",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H040": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Optical generation and absorption visualization",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H041": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Consistent photon and energy conservation",
+      "record": "OPTICS.md",
+      "next_check": "Check absolute calibration, spectral boundaries and measured absorption",
+      "packet": "P1-07"
+    },
+    "H042": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Extend the existing semiconductor material library",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H043": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Independent donor and acceptor concentration profiles",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H044": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Composition-dependent material properties",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H045": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Spatial grading of band gaps, electron affinities, mobility, permittivity, defect concentrations, and recombination coefficients",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H046": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Linear, exponential, Gaussian, and file-based grading",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H047": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Layer duplication, splitting, editing, and reordering",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H048": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Reusable material definition files",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H049": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Comprehensive contact and interface editors",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H050": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Clearly documented physical units and automatic unit conversion",
+      "record": "docs/Grading.md",
+      "next_check": "Test device and material round trips including graded edges and units",
+      "packet": "P1-08"
+    },
+    "H051": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Dark and illuminated J–V characteristics",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P0-02"
+    },
+    "H052": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Voc, Jsc, FF, PCE, and maximum power point",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P0-02"
+    },
+    "H053": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Energy-band and quasi-Fermi-level diagrams",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-09"
+    },
+    "H054": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Electron and hole concentration profiles",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-09"
+    },
+    "H055": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Electric-field and potential distributions",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-09"
+    },
+    "H056": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Individual electron and hole current densities",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-09"
+    },
+    "H057": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Detailed recombination-component analysis",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-09"
+    },
+    "H058": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Defect occupation profiles",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-04"
+    },
+    "H059": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "EQE and spectral responsivity",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-09"
+    },
+    "H060": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Voltage-biased and light-biased EQE",
+      "record": "docs/Verification.md",
+      "next_check": "Check full sweeps and spatial observables across independent heterostructures",
+      "packet": "P1-09"
+    },
+    "H061": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "C–V and C–f characteristics",
+      "record": "docs/Flux.md",
+      "next_check": "Retain original C targets. Reconcile independent electrode excitation and measured current",
+      "packet": "P0-01"
+    },
+    "H062": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "G–V and G–f characteristics",
+      "record": "docs/Flux.md",
+      "next_check": "Compare signed impedance with exported G and test gain and phase calibration",
+      "packet": "P0-01"
+    },
+    "H063": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "Complex admittance analysis",
+      "record": "docs/Flux.md",
+      "next_check": "Compare physical complex currents and calibrated terminal conditions",
+      "packet": "P0-01"
+    },
+    "H064": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Admittance spectroscopy",
+      "record": "docs/Flux.md",
+      "next_check": "Compare physical complex currents and calibrated terminal conditions",
+      "packet": "P1-09"
+    },
+    "H065": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Mott–Schottky analysis",
+      "record": "docs/Methods.md",
+      "next_check": "Use independently calibrated observations with uncertainty",
+      "packet": "P1-09"
+    },
+    "H066": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Apparent doping profile extraction",
+      "record": "docs/Methods.md",
+      "next_check": "Use independently calibrated observations with uncertainty",
+      "packet": "P1-09"
+    },
+    "H067": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Shockley–Queisser efficiency-limit calculations",
+      "record": "docs/Methods.md",
+      "next_check": "Use independently calibrated observations with uncertainty",
+      "packet": "P1-09"
+    },
+    "H068": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Measurement comparison and experimental data overlays",
+      "record": "docs/Methods.md",
+      "next_check": "Use independently calibrated observations with uncertainty",
+      "packet": "P1-09"
+    },
+    "H069": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Multi-parameter batch simulations",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H070": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Nested and simultaneous parameter sweeps",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H071": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Automated measurement recording",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H072": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Experimental curve fitting",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H073": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Multi-parameter optimization",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H074": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Measurement session management",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H075": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Persistent simulation queues",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H076": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Advanced plotting and scientific data export",
+      "record": "docs/Methods.md",
+      "next_check": "Replay through Python, CLI and desktop including interruption and export",
+      "packet": "P1-10"
+    },
+    "H077": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Comprehensive SCAPS definition-file compatibility, where lawfully documented",
+      "record": "docs/SCAPS.md",
+      "next_check": "Verify documented interchange and explicitly reject unsupported settings",
+      "packet": "P1-11"
+    },
+    "H078": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Import of supported SCAPS spectra, absorption, grading, and generation files",
+      "record": "docs/SCAPS.md",
+      "next_check": "Verify documented interchange and explicitly reject unsupported settings",
+      "packet": "P1-11"
+    },
+    "H079": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Validation of imported parameters and explicit reporting of unsupported features",
+      "record": "docs/SCAPS.md",
+      "next_check": "Verify documented interchange and explicitly reject unsupported settings",
+      "packet": "P1-11"
+    },
+    "H080": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Script-based and headless execution",
+      "record": "docs/SCAPS.md",
+      "next_check": "Verify documented interchange and explicitly reject unsupported settings",
+      "packet": "P1-10"
+    },
+    "H081": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Native Python API",
+      "record": "docs/SCAPS.md",
+      "next_check": "Verify documented interchange and explicitly reject unsupported settings",
+      "packet": "P1-10"
+    },
+    "H082": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "GUI access to every implemented user-facing scientific capability",
+      "record": "docs/SCAPS.md",
+      "next_check": "Verify documented interchange and explicitly reject unsupported settings",
+      "packet": "P1-10"
+    },
+    "H083": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "Dedicated monolithic two-terminal tandem simulation",
+      "record": "TANDEM.md",
+      "next_check": "Establish stage-7 inputs and validate physical 2T devices",
+      "packet": "P0-03"
+    },
+    "H084": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "Four-terminal tandem simulation",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P0-04"
+    },
+    "H085": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "Three-terminal tandem architectures",
+      "record": "docs/PortMaps.md",
+      "next_check": "Test inverse branches against finer synchronized maps with instrument uncertainty",
+      "packet": "P0-04"
+    },
+    "H086": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Triple-junction and higher multijunction structures",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P2-01"
+    },
+    "H087": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Perovskite–silicon tandem devices",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P2-01"
+    },
+    "H088": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "All-perovskite tandem devices",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P2-01"
+    },
+    "H089": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Perovskite–CIGS tandem devices",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P2-01"
+    },
+    "H090": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Spectral splitting and current matching",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P2-01"
+    },
+    "H091": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Tunnel and recombination junctions",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P3-01"
+    },
+    "H092": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Electrical and optical coupling between subcells",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P2-01"
+    },
+    "H093": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Subcell-resolved J–V and EQE",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P2-01"
+    },
+    "H094": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Luminescent coupling",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P3-01"
+    },
+    "H095": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Interconnect optimization",
+      "record": "TANDEM.md",
+      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "packet": "P3-01"
+    },
+    "H096": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Time-dependent ionic drift–diffusion",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H097": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Multiple mobile-ion species",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H098": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Coupled ionic and electronic transport",
+      "record": "docs/Periodic.md",
+      "next_check": "Refine spatial mesh and compare phase and history to independent measurements",
+      "packet": "P0-05"
+    },
+    "H099": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Ion accumulation at interfaces",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H100": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Ion-induced electric-field redistribution",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H101": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Ion–defect and ion–recombination coupling",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H102": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Forward and reverse J–V hysteresis",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H103": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Scan-rate-dependent measurements",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H104": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Transient photocurrent and photovoltage",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H105": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Illumination history and temporal memory",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H106": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Light soaking and bias preconditioning",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H107": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Ion relaxation and recovery dynamics",
+      "record": "TRANSIENT.md",
+      "next_check": "Verify time refinement and bias history against independent measurements",
+      "packet": "P2-02"
+    },
+    "H108": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Time-dependent degradation models",
+      "record": "PARITY.md",
+      "next_check": "Acquire rate data and blind lifetime sequences",
+      "packet": "P3-02"
+    },
+    "H109": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Composition-dependent phase segregation models where supported by scientific evidence",
+      "record": "PARITY.md",
+      "next_check": "Acquire rate data and blind lifetime sequences",
+      "packet": "P3-02"
+    },
+    "H110": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Coherent and incoherent transfer matrix methods",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P2-03"
+    },
+    "H111": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Thin-film optical interference",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P2-03"
+    },
+    "H112": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Wavelength-dependent complex refractive indices",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P2-03"
+    },
+    "H113": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Layer-resolved parasitic absorption",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P2-03"
+    },
+    "H114": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Textured surfaces and optical scattering",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P3-03"
+    },
+    "H115": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Light trapping",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P3-03"
+    },
+    "H116": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Angular-dependent illumination",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P2-03"
+    },
+    "H117": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Polarization-dependent optical response",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P2-03"
+    },
+    "H118": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Ray-tracing integration",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P3-03"
+    },
+    "H119": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Photon recycling",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P3-01"
+    },
+    "H120": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Luminescence transport",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P3-01"
+    },
+    "H121": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Bifacial photovoltaic simulation",
+      "record": "docs/CrossReview.md",
+      "next_check": "Compare spectral fields and energy closure against independent optical solutions",
+      "packet": "P1-07"
+    },
+    "H122": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Fermi–Dirac carrier statistics",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P3-04"
+    },
+    "H123": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Incomplete dopant ionization",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P3-04"
+    },
+    "H124": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Field-dependent mobility",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P1-01"
+    },
+    "H125": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Temperature-dependent material properties",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P1-01"
+    },
+    "H126": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "High-injection transport",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P1-01"
+    },
+    "H127": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Electrothermal coupling",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P3-05"
+    },
+    "H128": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Spatially varying temperature",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P3-05"
+    },
+    "H129": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Joule heating",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P3-05"
+    },
+    "H130": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Nonradiative energy losses",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P3-05"
+    },
+    "H131": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Transient charge extraction",
+      "record": "PARITY.md",
+      "next_check": "Implement missing physics and check analytic and experimental limits",
+      "packet": "P2-02"
+    },
+    "H132": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Advanced impedance spectroscopy",
+      "record": "docs/IonicAC.md",
+      "next_check": "Compare measured mobile-ion impedance trajectories and unsteady initial states",
+      "packet": "P0-05"
+    },
+    "H133": {
+      "scope": "optional",
+      "status": "NOT_IMPLEMENTED",
+      "master": "P",
+      "title": "Optional multidimensional simulation extensions",
+      "record": "docs/IonicAC.md",
+      "next_check": "Check low and high frequency limits, independently measured phase and bias",
+      "packet": "P3-05"
+    },
+    "H134": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Dynamic sunlight and changing irradiance",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-06"
+    },
+    "H135": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Time-dependent spectral variation",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-06"
+    },
+    "H136": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Daily and annual energy-yield simulation",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-06"
+    },
+    "H137": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Temperature and environmental profiles",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-06"
+    },
+    "H138": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Partial shading and current mismatch",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-06"
+    },
+    "H139": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Dynamic maximum power point tracking",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-06"
+    },
+    "H140": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Experimental illumination sequence reproduction",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-06"
+    },
+    "H141": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Operational stability and degradation studies",
+      "record": "docs/Methods.md",
+      "next_check": "Replay calibrated weather and electrical tracking sequences",
+      "packet": "P3-02"
+    },
+    "H142": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Multi-objective optimization",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P3-07"
+    },
+    "H143": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Bayesian optimization",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P3-07"
+    },
+    "H144": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Global sensitivity analysis",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P2-04"
+    },
+    "H145": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Parameter identifiability analysis",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P2-04"
+    },
+    "H146": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Uncertainty quantification",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P2-04"
+    },
+    "H147": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Monte Carlo simulation",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P2-04"
+    },
+    "H148": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Inverse parameter extraction from experimental measurements",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P2-04"
+    },
+    "H149": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Automated literature-parameter ingestion with source provenance",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P3-07"
+    },
+    "H150": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Reproducible research protocols",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P4-01"
+    },
+    "H151": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Automated benchmark reproduction",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P4-01"
+    },
+    "H152": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Physics-constrained surrogate models",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P3-07"
+    },
+    "H153": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Integration with Solcore, SIMsalabim, Sesame, and other scientifically relevant tools",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P3-07"
+    },
+    "H154": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Agent-compatible simulation and analysis APIs",
+      "record": "PARITY.md",
+      "next_check": "Verify identifiability, synthetic recovery, hold-out accuracy and uncertainty",
+      "packet": "P4-01"
+    },
+    "H155": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Complete source code",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H156": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Independent repository structure",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H157": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "SCAPS-1D feature-parity report",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H158": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Advanced-feature implementation report",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H159": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Scientific equations and model documentation",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H160": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Reproducible benchmark results",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H161": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Automated test suite",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H162": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Performance and convergence reports",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H163": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Desktop application and command-line tools",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H164": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Python API documentation",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H165": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Cross-platform installation instructions",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H166": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Explicit list of remaining scientific and technical limitations",
+      "record": "docs/Release.md",
+      "next_check": "Confirm coverage and reproducibility from release archives",
+      "packet": "P5-01"
+    },
+    "H167": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "SCAPS physical AC, all six native orientations at the original limits",
+      "record": "docs/SelectiveReview.md",
+      "next_check": "Test inferred drives on nonintrinsic fixtures and obtain independent calibrated electrode response",
+      "packet": "P0-01"
+    },
+    "H168": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "Reproduce the original series tandem efficiency with frozen stage-6 branches",
+      "record": "docs/Reconstruction.md",
+      "next_check": "Obtain original branch construction and interpolation metadata",
+      "packet": "P0-03"
+    },
+    "H169": {
+      "scope": "mandatory",
+      "status": "REFERENCE_DISCREPANCY",
+      "master": "P",
+      "title": "Independent experimental tandem prediction, including uncertainty",
+      "record": "docs/Experimental.md",
+      "next_check": "Require genuinely independent device inputs and held-out terminal observations",
+      "packet": "P0-04"
+    },
+    "H170": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Spatial and temporal convergence of every coupled model",
+      "record": "docs/Verification.md",
+      "next_check": "Require independent results within prespecified bounds and retain every miss",
+      "packet": "P2-05"
+    },
+    "H171": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Carrier and charge conservation over bias, temperature and injection",
+      "record": "docs/Verification.md",
+      "next_check": "Require independent results within prespecified bounds and retain every miss",
+      "packet": "P2-05"
+    },
+    "H172": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Photon and full device energy closure",
+      "record": "docs/Verification.md",
+      "next_check": "Require independent results within prespecified bounds and retain every miss",
+      "packet": "P2-05"
+    },
+    "H173": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Independent silicon, CdTe, CIGS, perovskite and heterojunction controls",
+      "record": "docs/Verification.md",
+      "next_check": "Require independent results within prespecified bounds and retain every miss",
+      "packet": "P0-02"
+    },
+    "H174": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Operator independence, identifiability and experimental uncertainties",
+      "record": "docs/Verification.md",
+      "next_check": "Require independent results within prespecified bounds and retain every miss",
+      "packet": "P2-04"
+    },
+    "H175": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Windows x64, Linux x64 and macOS arm64 clean install and launch",
+      "record": "docs/Release.md",
+      "next_check": "Verify target hardware and trace the exact tested revision",
+      "packet": "P5-01"
+    },
+    "H176": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Two CPU and 8 GB resource envelope",
+      "record": "docs/Performance.md",
+      "next_check": "Recheck peak RSS and elapsed time on representative coupled workloads",
+      "packet": "P4-01"
+    },
+    "H177": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Pure Python public interfaces and freedom from proprietary runtime",
+      "record": "docs/Release.md",
+      "next_check": "Verify target hardware and trace the exact tested revision",
+      "packet": "P4-01"
+    },
+    "H178": {
+      "scope": "mandatory",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "master": "U",
+      "title": "Stable parent simulation adapter and no migration of parent campaigns",
+      "record": "docs/Agent.md",
+      "next_check": "Replay the parent compatibility fixtures with fresh projects",
+      "packet": "P4-01"
+    },
+    "H179": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Independent review and reproducibility of every positive scientific claim",
+      "record": "docs/Release.md",
+      "next_check": "Verify target hardware and trace the exact tested revision",
+      "packet": "P5-01"
+    },
+    "H180": {
+      "scope": "optional",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Optional Intel macOS Monterey compatibility",
+      "record": "docs/Release.md",
+      "next_check": "Verify target hardware and trace the exact tested revision",
+      "packet": "P5-01"
+    },
+    "H181": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Conditioning, reproducible random states and numerical failure diagnostics",
+      "record": "docs/Release.md",
+      "next_check": "Verify target hardware and trace the exact tested revision",
+      "packet": "P4-01"
+    },
+    "H182": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Extreme traps, high injection, offsets, temperature and reverse bias",
+      "record": "docs/Release.md",
+      "next_check": "Verify target hardware and trace the exact tested revision",
+      "packet": "P4-01"
+    },
+    "H183": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Nonlocal tunneling on the resolved device potential",
+      "record": "docs/SCAPS.md",
+      "next_check": "Require an independent full-problem reference and verify limiting behavior",
+      "packet": "P1-03"
+    },
+    "H184": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Joint thermionic transfer and charged boundary capture",
+      "record": "docs/SCAPS.md",
+      "next_check": "Require an independent full-problem reference and verify limiting behavior",
+      "packet": "P1-02"
+    },
+    "H185": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Multiple coupled interface states and their energy distributions",
+      "record": "docs/SCAPS.md",
+      "next_check": "Require an independent full-problem reference and verify limiting behavior",
+      "packet": "P1-04"
+    },
+    "H186": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Self-consistent spatial conversion of metastable centers",
+      "record": "docs/SCAPS.md",
+      "next_check": "Require an independent full-problem reference and verify limiting behavior",
+      "packet": "P1-06"
+    },
+    "H187": {
+      "scope": "mandatory",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
+      "title": "Multiple competing optical impurity transitions",
+      "record": "docs/PhotoReview.md",
+      "next_check": "Verify the full coupled field solution on independent multi-level subgap data",
+      "packet": "P1-05"
+    },
+    "H188": {
+      "scope": "mandatory",
+      "status": "NOT_IMPLEMENTED",
+      "master": "M",
+      "title": "Lawfully documented SCAPS deck and session round trips",
+      "record": "docs/SCAPS.md",
+      "next_check": "Require an independent full-problem reference and verify limiting behavior",
+      "packet": "P1-11"
+    }
+  },
+  "detailed_features": {
+    "H002.1": {
+      "requirement": "H002",
+      "title": "Steady electron balance",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H002.2": {
+      "requirement": "H002",
+      "title": "Electron storage and finite-time conservation",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H003.1": {
+      "requirement": "H003",
+      "title": "Electron drift and diffusion",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H003.2": {
+      "requirement": "H003",
+      "title": "Hole drift and diffusion",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H010.1": {
+      "requirement": "H010",
+      "title": "Ohmic reservoirs",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H010.2": {
+      "requirement": "H010",
+      "title": "Schottky work-function boundaries",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H012.1": {
+      "requirement": "H012",
+      "title": "Series resistance",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H012.2": {
+      "requirement": "H012",
+      "title": "Shunt conductance",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H016.1": {
+      "requirement": "H016",
+      "title": "Bulk capture centers",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H016.2": {
+      "requirement": "H016",
+      "title": "Interface capture centers",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H017.1": {
+      "requirement": "H017",
+      "title": "Effective neutral lifetime centers",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H017.2": {
+      "requirement": "H017",
+      "title": "Donor charge and occupancy",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H017.3": {
+      "requirement": "H017",
+      "title": "Acceptor charge and occupancy",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H019.1": {
+      "requirement": "H019",
+      "title": "Divalent transitions",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H019.2": {
+      "requirement": "H019",
+      "title": "Amphoteric charge ladders",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H019.3": {
+      "requirement": "H019",
+      "title": "Multivalent transitions",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H021.1": {
+      "requirement": "H021",
+      "title": "Gaussian distribution",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H021.2": {
+      "requirement": "H021",
+      "title": "Uniform distribution",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H021.3": {
+      "requirement": "H021",
+      "title": "Symmetric exponential distribution",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H021.4": {
+      "requirement": "H021",
+      "title": "Downward band tail",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H021.5": {
+      "requirement": "H021",
+      "title": "Upward band tail",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H029.1": {
+      "requirement": "H029",
+      "title": "Shockley–Read–Hall recombination",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H029.2": {
+      "requirement": "H029",
+      "title": "Radiative recombination",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H029.3": {
+      "requirement": "H029",
+      "title": "Electron and hole Auger channels",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H030.1": {
+      "requirement": "H030",
+      "title": "AM0",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H030.2": {
+      "requirement": "H030",
+      "title": "AM1.5 global",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H030.3": {
+      "requirement": "H030",
+      "title": "AM1.5 direct",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H035.1": {
+      "requirement": "H035",
+      "title": "Front illumination",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H035.2": {
+      "requirement": "H035",
+      "title": "Rear illumination",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H043.1": {
+      "requirement": "H043",
+      "title": "Donor profiles",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    "H043.2": {
+      "requirement": "H043",
+      "title": "Acceptor profiles",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    "H052.1": {
+      "requirement": "H052",
+      "title": "Open-circuit voltage",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H052.2": {
+      "requirement": "H052",
+      "title": "Short-circuit current",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H052.3": {
+      "requirement": "H052",
+      "title": "Fill factor",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H052.4": {
+      "requirement": "H052",
+      "title": "Efficiency",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H052.5": {
+      "requirement": "H052",
+      "title": "Maximum power",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H053.1": {
+      "requirement": "H053",
+      "title": "Conduction and valence edges",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H053.2": {
+      "requirement": "H053",
+      "title": "Electron and hole quasi-Fermi levels",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H054.1": {
+      "requirement": "H054",
+      "title": "Electron concentration",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H054.2": {
+      "requirement": "H054",
+      "title": "Hole concentration",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H055.1": {
+      "requirement": "H055",
+      "title": "Electric field",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H055.2": {
+      "requirement": "H055",
+      "title": "Electrostatic potential",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H059.1": {
+      "requirement": "H059",
+      "title": "Differential external quantum efficiency",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H059.2": {
+      "requirement": "H059",
+      "title": "Spectral responsivity",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H060.1": {
+      "requirement": "H060",
+      "title": "Voltage-biased EQE",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H060.2": {
+      "requirement": "H060",
+      "title": "Light-biased EQE",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H061.1": {
+      "requirement": "H061",
+      "title": "C–V",
+      "status": "REFERENCE_DISCREPANCY"
+    },
+    "H061.2": {
+      "requirement": "H061",
+      "title": "C–f",
+      "status": "REFERENCE_DISCREPANCY"
+    },
+    "H062.1": {
+      "requirement": "H062",
+      "title": "G–V",
+      "status": "REFERENCE_DISCREPANCY"
+    },
+    "H062.2": {
+      "requirement": "H062",
+      "title": "G–f",
+      "status": "REFERENCE_DISCREPANCY"
+    },
+    "H078.1": {
+      "requirement": "H078",
+      "title": "SCAPS spectrum import",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H078.2": {
+      "requirement": "H078",
+      "title": "Absorption import",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H078.3": {
+      "requirement": "H078",
+      "title": "Grading import",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H078.4": {
+      "requirement": "H078",
+      "title": "Generation profile import",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H090.1": {
+      "requirement": "H090",
+      "title": "Spectral splitting",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H090.2": {
+      "requirement": "H090",
+      "title": "Current matching",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H091.1": {
+      "requirement": "H091",
+      "title": "Microscopic tunnel junction",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H091.2": {
+      "requirement": "H091",
+      "title": "Effective recombination junction and interconnect loss",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H092.1": {
+      "requirement": "H092",
+      "title": "Electrical port coupling",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H092.2": {
+      "requirement": "H092",
+      "title": "Optical transmission coupling",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H101.1": {
+      "requirement": "H101",
+      "title": "Direct ion–defect chemistry",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H101.2": {
+      "requirement": "H101",
+      "title": "Ion feedback through carrier recombination",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H104.1": {
+      "requirement": "H104",
+      "title": "Transient photocurrent",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H104.2": {
+      "requirement": "H104",
+      "title": "Self-consistent open-circuit photovoltage",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H106.1": {
+      "requirement": "H106",
+      "title": "Light soaking",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H106.2": {
+      "requirement": "H106",
+      "title": "Bias preconditioning",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H110.1": {
+      "requirement": "H110",
+      "title": "Coherent transfer matrices",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H110.2": {
+      "requirement": "H110",
+      "title": "Incoherent intensity propagation",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H114.1": {
+      "requirement": "H114",
+      "title": "Textured surfaces",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H114.2": {
+      "requirement": "H114",
+      "title": "Diffuse optical scattering",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H136.1": {
+      "requirement": "H136",
+      "title": "Daily yield",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    "H136.2": {
+      "requirement": "H136",
+      "title": "Annual yield",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    "H138.1": {
+      "requirement": "H138",
+      "title": "Partial shading",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H138.2": {
+      "requirement": "H138",
+      "title": "Subcell current mismatch",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H149.1": {
+      "requirement": "H149",
+      "title": "Literature parameter ingestion",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H149.2": {
+      "requirement": "H149",
+      "title": "Manual source provenance",
+      "status": "PARTIALLY_IMPLEMENTED"
+    },
+    "H153.1": {
+      "requirement": "H153",
+      "title": "Live Solcore adapter",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H153.2": {
+      "requirement": "H153",
+      "title": "Live SIMsalabim adapter",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H153.3": {
+      "requirement": "H153",
+      "title": "Live Sesame adapter",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H153.4": {
+      "requirement": "H153",
+      "title": "Offline Sesame CdS/CdTe IV fixture",
+      "status": "BENCHMARK_VALIDATED"
+    },
+    "H153.5": {
+      "requirement": "H153",
+      "title": "General additional simulator plug-in interface",
+      "status": "NOT_IMPLEMENTED"
+    },
+    "H163.1": {
+      "requirement": "H163",
+      "title": "Native desktop",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    "H163.2": {
+      "requirement": "H163",
+      "title": "Command line",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    }
+  }
+}
