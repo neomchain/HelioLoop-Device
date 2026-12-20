@@ -1,6 +1,6 @@
 # Development installation and recovery
 
-Use [the private main branch](https://github.com/neomchain/HelioLoop-Device) for 0.5.0.dev0. Use [v0.4.0](https://github.com/neomchain/HelioLoop-Device/releases/tag/v0.4.0) for the last published standalone apps and wheel. These identify different snapshots.
+Use [the main branch](https://github.com/neomchain/HelioLoop-Device) for 0.5.0.dev0. Use [v0.4.0](https://github.com/neomchain/HelioLoop-Device/releases/tag/v0.4.0) for the last published standalone apps and wheel. These identify different snapshots. The repository was public at the 20 December 2026 handover check. Confirm visibility and distribution rights before pushing.
 
 ## Clean source installation
 

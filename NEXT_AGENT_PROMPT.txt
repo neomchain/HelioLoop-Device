@@ -1,4 +1,4 @@
-Continue HelioLoop Device in the independent private repository
+Continue HelioLoop Device in the independent repository
 https://github.com/neomchain/HelioLoop-Device on main. The long-term goal is
 scientifically verified HelioLoop Device ≥ SCAPS-1D with next-generation
 photovoltaic research tools. The previous session paused for a handover.
@@ -53,7 +53,9 @@ repository. Preserve work in progress and all failed results.
    install, numerical, packaging and launch CI after integrated changes.
    Record failed experiments and provenance immediately. Preserve branch
    work with reviewed checkpoint commits, push regularly to the same
-   private repository and verify remote hashes. Do not force-push.
+   repository and verify remote hashes. Do not force-push. GitHub reported
+   public visibility at handover. Recheck visibility before each push
+   and never upload restricted inputs, proprietary files or credentials.
 7. Update the handover, state, both checklists, parity matrices and evidence
    after meaningful milestones. Keep the 188 requirement texts and scopes
    intact. Require predefined quantitative criteria, independent cross-review

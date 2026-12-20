@@ -1,5 +1,7 @@
 # Preserved evidence
 
+From the handover revision, run `python docs/checkpoints/verify_handover.py` in the repository root to check the two task registers, evidence paths, archived outcomes and tested source identity without rerunning simulations. A later source revision is expected to differ. For this check use a full clone with the tested commit in history.
+
 [Native run 50448312986](https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986) tested source revision `6ab0547330ef8a201c6644d80b4080c425dd8a1a` on all three targets. The [manifest](50448312986/manifest.json) includes job outcomes, Actions archive digests and expiry dates supplied by GitHub. The desktop downloads were not re-fetched for handover. Use the release page for durable 0.4.0 builds.
 
 The Evidence and Measurements artifacts were downloaded. Each runner reported 246 passes, zero unexpected failures and the same five pytest.xfail results. The installed CLI silicon curves agree byte for byte after newline normalization. Each audit reports zero regression gate failures and six strict-target failures. The recorded scope precedes the post-review H187 update. GitHub Actions checks and the scientific release gate are independent.

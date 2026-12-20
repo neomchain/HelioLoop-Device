@@ -61,7 +61,7 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 
 **Owner** tandem physics and data provenance. **Dependencies** Exact matched subcell exports, interpolation script and voltage convention remain unavailable
 
-**Acceptance** Keep all five validation/tandem/criteria.json quantities, especially |ΔPCE| ≤0.25 percentage point. Reproduce measured branch and junction voltage loss independently. Leave the original discrepancy open if inconsistent.
+**Acceptance** Keep all five original validation/tandem/check.py quantities, especially |ΔPCE| ≤0.25 percentage point. Reproduce measured branch and junction voltage loss independently. Leave the original discrepancy open if inconsistent.
 
 - [ ] H083 Dedicated monolithic two-terminal tandem simulation · mandatory · REFERENCE_DISCREPANCY · [Evidence](TANDEM.md) · Establish stage-7 inputs and validate physical 2T devices
 - [ ] H168 Reproduce the original series tandem efficiency with frozen stage-6 branches · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Reconstruction.md) · Obtain original branch construction and interpolation metadata
@@ -341,7 +341,7 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 - [ ] H106 Light soaking and bias preconditioning · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](TRANSIENT.md) · Verify time refinement and bias history against independent measurements
   - [ ] H106.1 Light soaking · PARTIALLY_IMPLEMENTED
   - [ ] H106.2 Bias preconditioning · PARTIALLY_IMPLEMENTED
-- [ ] H107 Ion relaxation and recovery dynamics · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](TRANSIENT.md) · Verify time refinement and bias history against independent measurements
+- Shared dependency H107 · Ion relaxation and recovery dynamics · tracked under P0-05
 - [ ] H131 Transient charge extraction · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](PARITY.md) · Implement missing physics and check analytic and experimental limits
 
 ### P2-03 Validate optical interference and layer losses
@@ -379,7 +379,7 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 **Acceptance** Require original gates plus prospective full balances. Reject stagnation, sign-dependent cancellation and changes caused by a drifting physical domain. Archive refined trajectories and residual ledgers.
 
 - [ ] H170 Spatial and temporal convergence of every coupled model · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Require independent results within prespecified bounds and retain every miss
-- [ ] H171 Carrier and charge conservation over bias, temperature and injection · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Require independent results within prespecified bounds and retain every miss
+- Shared dependency H171 · Carrier and charge conservation over bias, temperature and injection · tracked under P0-02
 - [ ] H172 Photon and full device energy closure · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Require independent results within prespecified bounds and retain every miss
 
 

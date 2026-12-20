@@ -1,14 +1,16 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/neomchain/HelioLoop-Device",
-  "visibility": "private",
+  "visibility": "public",
+  "visibility_checked_utc": "2026-12-20",
+  "visibility_source": "GitHub repository API and CLI",
   "current_version": "0.5.0.dev0",
   "last_published": "v0.4.0",
   "current_branch": "main",
-  "current_commit": "1b37d5d1b9b2bcb415b02d883820a0cd337cbdce",
-  "commit_semantics": "Last synchronized checkpoint before this self-describing handover. Obtain the containing revision with git log -1 --format=%H -- DEVELOPMENT_STATE.json and live HEAD with git rev-parse HEAD. They may differ.",
+  "current_commit": "dc839a7896ff7826ec0bb9df7f17a6d58a737241",
+  "commit_semantics": "Last synchronized state checkpoint before the final handover files. Obtain the containing revision with git log -1 --format=%H -- DEVELOPMENT_STATE.json and live HEAD with git rev-parse HEAD. They may differ.",
   "tested_source_commit": "6ab0547330ef8a201c6644d80b4080c425dd8a1a",
-  "snapshot_date_utc": "2026-12-19",
+  "snapshot_date_utc": "2026-12-20",
   "mode": "handover_development_suspended",
   "previous_heartbeat": "paused",
   "last_successfully_completed_task": "C09",
@@ -581,7 +583,7 @@
       "deps": "Exact matched subcell exports, interpolation script and voltage convention remain unavailable",
       "model": "Current matching by summing subcell voltages at fixed delivered current. The source tables and unit conversions are pinned. Constant series adjustment fails interval bounds.",
       "work": "Retain original 30 points and all branch knots. Search only for additional matched records. Verify their provenance, treatment of series loss and sample grid before opening a separate comparison. Require distinct measured and internally reconstructed powers. New data cannot replace the original.",
-      "gate": "Keep all five validation/tandem/criteria.json quantities, especially |ΔPCE| ≤0.25 percentage point. Reproduce measured branch and junction voltage loss independently. Leave the original discrepancy open if inconsistent.",
+      "gate": "Keep all five original validation/tandem/check.py quantities, especially |ΔPCE| ≤0.25 percentage point. Reproduce measured branch and junction voltage loss independently. Leave the original discrepancy open if inconsistent.",
       "source_paths": [
         "helioloop_device/tandem.py",
         "validation/tandem/diagnose.py",
@@ -2391,7 +2393,7 @@
       "title": "Ion relaxation and recovery dynamics",
       "record": "TRANSIENT.md",
       "next_check": "Verify time refinement and bias history against independent measurements",
-      "packet": "P2-02"
+      "packet": "P0-05"
     },
     "H108": {
       "scope": "mandatory",
@@ -2967,7 +2969,7 @@
       "title": "Carrier and charge conservation over bias, temperature and injection",
       "record": "docs/Verification.md",
       "next_check": "Require independent results within prespecified bounds and retain every miss",
-      "packet": "P2-05"
+      "packet": "P0-02"
     },
     "H172": {
       "scope": "mandatory",
