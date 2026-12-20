@@ -1,0 +1,14 @@
+{
+  "scope": "Prospective controlled native silicon experiment after the 28-profile observation. Only external inputs and numerical results. Zero DC bias, 300 K, 100 kHz. All 16 combinations of fixed or adaptive mesh setting, physical reflection, bias reference selector and full or one-eighth incident flux. No comparison will replace a frozen fixture.",
+  "relative_Y_limit": 0.0001,
+  "relative_spatial_and_aggregate_limit": 0.000001,
+  "dc_sign_pair_relative_limit": 0.000001,
+  "hypotheses": [
+    "Node-mean total divided by 1000 VT matches 1/Z at all 16 points.",
+    "Changing the bias selector reverses the DC current reference while leaving the signed AC admittance unchanged within relative tolerance.",
+    "Changing the mesh setting preserves signed admittance within relative tolerance at fixed physical inputs.",
+    "All physical mirror pairs meet the original complex symmetry criterion.",
+    "Every total current is consistent with 1/Z on every mesh."
+  ],
+  "notes": "A mesh setting need not vary the first cell. Report both terminal widths, node counts and relative changes using the larger magnitude as denominator. Preserve the all-row and pairwise spread reports independently. A different node count alone does not imply a better mesh. A changed mean does not isolate a unique mechanism."
+}

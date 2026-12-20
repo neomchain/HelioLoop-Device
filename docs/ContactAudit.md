@@ -49,4 +49,4 @@ python -m validation.doped.probe --exe <local-exe> --template <local-def> --rea 
 python -m validation.doped.holdout --exe <local-exe> --template <local-def> --output <new-folder>/dark_native.json
 ```
 
-Next vary the first mesh interval separately from the contact speed and illumination. Obtain a calibrated two-terminal measurement or corrected reference with known electrode excitation, current location and sign. Retain the six original AC failures, the fine-grid reflected conductance failures and strict SI checks.
+The [16-case mesh and selector experiment](MeshReview.md) changed node count but left the first interval fixed. This still leaves the first-interval dependence unknown. Obtain a calibrated two-terminal measurement or corrected reference with known electrode excitation, current location and sign. Retain the six original AC failures, the fine-grid reflected conductance failures and strict SI checks.

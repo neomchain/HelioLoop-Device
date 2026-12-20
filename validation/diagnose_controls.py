@@ -92,7 +92,7 @@ def frequency_jobs():
                 yield f"{side}{carrier}{mirror}", project, 300, mirror, 1
 
 
-def native_batch(base, exe, template, jobs, thermal, *, save_dc=False):
+def native_batch(base, exe, template, jobs, thermal, *, save_dc=False, fixed_mesh=()):
     base.mkdir()
     for f in exe.parent.iterdir():
         if f.is_file() and (f == exe or f.suffix.lower() in (".uir", ".dll", ".txt")):
@@ -123,6 +123,8 @@ def native_batch(base, exe, template, jobs, thermal, *, save_dc=False):
                 right_contact=p.left_contact,
             )
         text = set_field(deck(p, template), "voltage V applied to", str(bias))
+        if label in fixed_mesh:
+            text = set_field(text, "recalculate mesh", "0")
         text = set_field(text, "illuminated from", "left")
         (base / f"def/{label}.def").write_text(text, "latin1")
         body += f"""load definitionfile {label}.def

@@ -34,7 +34,7 @@ def capture(base, name, job):
         s = f.read_text("latin1")
         if k == "cf":
             s = s.split("Simulation of C-f curves")[-1]
-        side = "left" if mirror else "right"
+        side = "left" if bias == -1 else "right"
         fields = {
             "Temperature": temp,
             "Frequency": FREQUENCY,
