@@ -635,10 +635,6 @@ class Project:
             finite(value, "sheet_charge")
         if self.thermionic and self.richardson_masses:
             raise ValueError("Select either transfer speeds or Richardson masses")
-        if (self.thermionic or self.richardson_masses) and self.interface_traps:
-            raise ValueError(
-                "Two-sided trap capture requires continuous interface quasi-Fermi levels"
-            )
         for mn, mp in self.richardson_masses:
             finite(mn, "electron mass")
             finite(mp, "hole mass")
@@ -654,6 +650,12 @@ class Project:
             or not all(isinstance(t, InterfaceTrap) for t in self.interface_traps)
         ):
             raise ValueError("Supply one interface trap per internal boundary")
+        if (self.thermionic or self.richardson_masses) and any(
+            t.density <= 0 for t in self.interface_traps
+        ):
+            raise ValueError(
+                "Joint transfer and capture require a charged sheet at each boundary"
+            )
         for s in self.interface_s:
             finite(s, "interface_s")
             if s < 0:

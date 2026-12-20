@@ -1,5 +1,7 @@
 # Independent numerical audit
 
+**After the handover.** The [spatial comparison](ContactAudit.md) identifies a node average consistent with the external impedance while 11 profiles fail current consistency. [DC collocation](DCStudy.md) confirms the thermal discrepancy across six controls. [MR281](Pairing.md) rules out simple branch reassignment. [Ionic settling](IonStudy.md) retains four-period failures. [Joint transport](Joint.md) includes both raw and refined numerical checks. These studies leave the original thresholds intact.
+
 ## Unreleased 0.5.0.dev0
 
 See [the native records](checkpoints/README.md) for 251 outcomes per target including the same five strict expected failures. The [selective-contact review](SelectiveReview.md) verifies the analytical solution and effective contact inference. The [new transfer-matrix comparisons](../validation/selective/results.json) fail physical AC and DC limits in every selective-contact case. Further checks include [dependent capture](CaptureReview.md), [multi-species optical balance](PhotoReview.md), [periodic response](Periodic.md), [voltage-driven maps](PortMaps.md) and [stage-6 reconstruction](Reconstruction.md). The controls below are retained.

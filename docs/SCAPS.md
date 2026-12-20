@@ -1,5 +1,7 @@
 # SCAPS-1D feature investigation and evidence
 
+The [contact study](ContactAudit.md) reproduced the exported admittance convention across 28 profiles. Eleven fail spatial current consistency. The [paired DC study](DCStudy.md) isolates thermal effects. All six strict physical AC comparisons remain open.
+
 The 0.5.0.dev0 [selective-contact controls](SelectiveReview.md) confirm an effective fixed right-hole drive under the stated exchange model at 1 MHz. All 12 native probes miss the physical complex-admittance limit. The six original targets stay open. Consult the [full task register](../MASTER_TASK_CHECKLIST.md) for implementation and validation boundaries.
 
 **Full parity remains open.** This review covers the requested capabilities against [Ghent University's feature list and dated release history](https://scaps.elis.ugent.be/), the publications linked below, independently implemented Python code, and controlled outputs of SCAPS 3.3.12. The website's introductory version label and release history differ. The executable's own result headers identify the reference run. Requirements in the tables include the engineering brief's extensions. They do not imply that every item belongs to SCAPS.
@@ -39,7 +41,7 @@ The [original SCAPS model paper](https://doi.org/10.1016/S0040-6090(99)00825-1) 
 | Area-normalized series resistance and shunt conductance | V | DC and complex small-signal terminal relations, analytical resistor check. |
 | Temperature-dependent statistics, densities of states and thermal speeds | P | Boltzmann statistics. Optional reference-temperature scaling of densities and capture rates. Missing material-specific calibration and degenerate statistics. |
 | Semiconductor grading | P | Parameter-by-parameter coverage in section 4. |
-| Interface charge and transport | P | Fixed charge, charged two-sided capture, DC electrostatics and AC relaxation. Explicit thermionic transfer and two-sided sheet capture cannot be combined. |
+| Interface charge and transport | P | Fixed charge, charged two-sided capture, DC electrostatics and AC relaxation. [Joint transfer and capture](Joint.md) supports one charged population per boundary. |
 
 ## 2. Defects and recombination
 
@@ -142,7 +144,7 @@ The [analysis routines](../helioloop_device/analysis.py), [measurement functions
 | Subproblem | Status | Required evidence |
 |---|---|---|
 | General nonlocal tunneling through a resolved multilayer potential | M | Compare turning points, both directional fluxes and field derivatives with an independent nonlocal transport solver. |
-| Joint thermionic discontinuity and two-sided trapped sheet capture | M | One solution satisfying all four carrier fluxes, sheet charging and detailed balance at the same boundary. |
+| Joint thermionic discontinuity and two-sided trapped sheet capture | P | [Independent local and device checks](JointReview.md) for one level. Need microscopic transport, high injection and calibrated experiments. |
 | Distributed or multivalent charged sheets | M | Simultaneous occupation and charge for multiple coupled interface transitions. |
 | Spatially varying metastable conversion inside one layer | M | Resolve local structural populations over a full bias and temperature history. |
 | Full optical transitions for several charged centers at once | P | [Photon and carrier controls](PhotoReview.md) pass in one layer. Independent coupled electrical solutions, distributed energies, multilayer competition and measurements remain open. |

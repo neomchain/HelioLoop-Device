@@ -10,6 +10,7 @@ from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import MatrixRankWarning, spsolve
 
 from .defects import Center, ChargedSheet
+from .joint import TransferSheet
 
 EPS = epsilon_0 / 100  # F/cm
 HC = h * c * 1e9  # J nm
@@ -241,8 +242,13 @@ class Device:
             self.sheet[faces + 1] = (
                 np.asarray(project.interface_s) * thermal / self.width[faces + 1]
             )
+        sheet_type = (
+            TransferSheet
+            if project.thermionic or project.richardson_masses
+            else ChargedSheet
+        )
         self.charged_interfaces = [
-            ChargedSheet(self, k, Q)
+            sheet_type(self, k, Q)
             for k, trap in enumerate(project.interface_traps)
             if trap.density
         ]
@@ -420,11 +426,14 @@ class Device:
                 interface_charge = np.zeros_like(n)
             for trap in self.charged_interfaces:
                 left, k = trap.i, trap.k
-                f, sheet[k], wn[k], wp[k], rn_face, rp_face = trap.solve(
-                    y.reshape(-1, 3)[left : left + 2]
-                )
-                jn[left] = Q * self.vt * np.expm1(df[left]) / rn_face
-                jp[left] = -Q * self.vt * np.expm1(-dh[left]) / rp_face
+                local = y.reshape(-1, 3)[left : left + 2]
+                if isinstance(trap, TransferSheet):
+                    f, sheet[k], wn[k], wp[k], jn_face, jp_face = trap.solve(local)
+                    jn[left], jp[left] = Q * jn_face, Q * jp_face
+                else:
+                    f, sheet[k], wn[k], wp[k], rn_face, rp_face = trap.solve(local)
+                    jn[left] = Q * self.vt * np.expm1(df[left]) / rn_face
+                    jp[left] = -Q * self.vt * np.expm1(-dh[left]) / rp_face
                 if components is not None:
                     occupation[k] = f
                     ns = trap.density * (trap.donor - f)
@@ -645,6 +654,51 @@ class Device:
             raise ValueError("State belongs to another device")
         _, _, jn, jp, _ = self.fields(state.variables)
         return -(jn + jp) + self.project.shunt_conductance * state.internal_v
+
+    def current_precision(self, state):
+        """Compare three DC current evaluations in A/cm² at fixed internal bias.
+
+        For a converged steady state, compute one further Newton step. On
+        very conductive faces adding that step to stored quasi-Fermi levels
+        can lose the entire change in a small voltage drop. Also propagate
+        the step directly through the face laws as a directional derivative.
+        This is an optional first-order diagnostic. It never changes the
+        state, default terminal current, or convergence decision.
+        """
+        raw = self.currents(state)
+        y = state.variables
+        args = (state.internal_v, self.generation * state.light)
+        residual = self.residual(y, *args)
+        jac = self.jacobian(y, *args)
+        scale = np.asarray(abs(jac).sum(axis=1)).ravel()
+        if not np.isfinite(scale).all() or np.any(scale <= 0):
+            raise ConvergenceError("Singular DC derivative")
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", MatrixRankWarning)
+            try:
+                delta = spsolve(diags(1 / scale) @ jac, -residual / scale)
+            except (MatrixRankWarning, RuntimeError) as exc:
+                raise ConvergenceError("DC precision solve failed") from exc
+        size = float(np.max(abs(delta)))
+        if (
+            not np.isfinite(size)
+            or max(size, np.max(abs(residual / scale))) >= self.project.tolerance
+        ):
+            raise ConvergenceError("A converged steady state is required")
+        eps = 1e-20
+        _, _, dn, dp, _ = self.fields(y.astype(complex) + 1j * eps * delta)
+        refined = raw - (dn.imag + dp.imag) / eps
+        rounded = self.currents(replace(state, variables=y + delta))
+        remaining = float(np.max(abs((residual + jac @ delta) / scale)))
+        if not all(np.isfinite(x).all() for x in (raw, rounded, refined, remaining)):
+            raise ConvergenceError("Nonfinite DC precision estimate")
+        return {
+            "raw_A_cm2": raw,
+            "rounded_A_cm2": rounded,
+            "linearized_A_cm2": refined,
+            "step_thermal": size,
+            "scaled_linear_residual": remaining,
+        }
 
     def terminal(self, state):
         current = float(np.mean(self.currents(state)))

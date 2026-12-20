@@ -1,0 +1,6 @@
+{
+ "scope": "Prospective roundoff test after the right-contact finite differences missed. Keep raw and original misses. Evaluate one extra residual-based Newton step, retaining its directional flux contribution separately before adding the step to rounded state variables. No fitting, change to reference or default current substitution.",
+ "meshes":[40,80,160,320],
+ "required": "All three previously specified voltage steps and every face must meet the same 1e-5 relative zero-frequency derivative limit after iterative refinement. Compare raw, rounded step and separate directional update. Require the largest DC change below the original 1e-7 A/cm2 continuity limit. Check step magnitude and predicted residual, charge and both carrier balances. Report actual failed cases.",
+ "maximum_linearized_residual_over_row_norm":1e-12
+}

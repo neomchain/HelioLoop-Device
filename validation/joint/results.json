@@ -1,0 +1,182 @@
+{
+  "grids": {
+    "10": {
+      "J_A_cm2": -0.008952285452985938,
+      "loss_cm2_s": 8172008387891.35,
+      "equilibrium_loss_cm2_s": 0.0,
+      "occupation": 0.9999980941817678,
+      "net_gauss_C_cm2": 4.897113288852886e-22,
+      "current_error_A_cm2": 2.7641806215911863e-13,
+      "reflected_J_error_A_cm2": 4.273396567167076e-11,
+      "reflected_Y_limit_ratio": 3.0786988099830817e-07,
+      "Y_left_right_limit_ratio": 3.06336664459472e-07,
+      "slope_relative": 2.7330943762670906e-07,
+      "Y_S_cm2": [
+        [
+          0.000607142236613544,
+          0.0
+        ],
+        [
+          0.0006071445421123032,
+          0.0021500370382690364
+        ],
+        [
+          0.0029126042002058667,
+          2.150034276540914
+        ]
+      ],
+      "tests": {
+        "dark": true,
+        "charge": true,
+        "continuity": true,
+        "occupation": true,
+        "reflection": true,
+        "terminals": true,
+        "derivative": true
+      }
+    },
+    "20": {
+      "J_A_cm2": -0.008938755326140264,
+      "loss_cm2_s": 8145169349302.572,
+      "equilibrium_loss_cm2_s": 0.0,
+      "occupation": 0.999997799593681,
+      "net_gauss_C_cm2": 1.4708207984631691e-21,
+      "current_error_A_cm2": 1.847374089166136e-12,
+      "reflected_J_error_A_cm2": 1.9810528738284372e-10,
+      "reflected_Y_limit_ratio": 2.56416187271486e-07,
+      "Y_left_right_limit_ratio": 1.675181660527453e-07,
+      "slope_relative": 4.048334995790039e-06,
+      "Y_S_cm2": [
+        [
+          0.0006365278782638605,
+          0.0
+        ],
+        [
+          0.000636530127470216,
+          0.0021339158048486063
+        ],
+        [
+          0.002885675036509489,
+          2.133913108930657
+        ]
+      ],
+      "tests": {
+        "dark": true,
+        "charge": true,
+        "continuity": true,
+        "occupation": true,
+        "reflection": true,
+        "terminals": true,
+        "derivative": true
+      }
+    },
+    "40": {
+      "J_A_cm2": -0.008922520857965376,
+      "loss_cm2_s": 8140685772184.699,
+      "equilibrium_loss_cm2_s": 0.0,
+      "occupation": 0.9999977735274861,
+      "net_gauss_C_cm2": 6.189583295734136e-22,
+      "current_error_A_cm2": 3.6711484546758655e-12,
+      "reflected_J_error_A_cm2": 4.293871820604256e-10,
+      "reflected_Y_limit_ratio": 1.9994484975995154e-06,
+      "Y_left_right_limit_ratio": 2.0840928064098674e-06,
+      "slope_relative": 1.2875966112641884e-06,
+      "Y_S_cm2": [
+        [
+          0.000594243459183726,
+          0.0
+        ],
+        [
+          0.0005942457147757698,
+          0.002150243695166676
+        ],
+        [
+          0.00284977583529283,
+          2.1502410096257356
+        ]
+      ],
+      "tests": {
+        "dark": true,
+        "charge": true,
+        "continuity": true,
+        "occupation": true,
+        "reflection": true,
+        "terminals": true,
+        "derivative": true
+      }
+    },
+    "80": {
+      "J_A_cm2": -0.008919112028540026,
+      "loss_cm2_s": 8149646822829.188,
+      "equilibrium_loss_cm2_s": 0.0,
+      "occupation": 0.9999977364543429,
+      "net_gauss_C_cm2": 4.327876813226177e-22,
+      "current_error_A_cm2": 8.65919662362824e-12,
+      "reflected_J_error_A_cm2": 1.5419875168398711e-09,
+      "reflected_Y_limit_ratio": 9.46339938372413e-07,
+      "Y_left_right_limit_ratio": 3.5242908632004375e-06,
+      "slope_relative": 1.5230412685920112e-05,
+      "Y_S_cm2": [
+        [
+          0.0005827387337752303,
+          0.0
+        ],
+        [
+          0.0005827409930745822,
+          0.0021541094168295504
+        ],
+        [
+          0.00284197599058873,
+          2.154106725684831
+        ]
+      ],
+      "tests": {
+        "dark": true,
+        "charge": true,
+        "continuity": true,
+        "occupation": true,
+        "reflection": true,
+        "terminals": true,
+        "derivative": false
+      }
+    }
+  },
+  "fine_step_max_relative": 0.01974251022231385,
+  "minimum_ratio": 0.6949520009870976,
+  "step_absolute_J_and_Y": [
+    [
+      1.3530126845674034e-05,
+      2.9385641650316475e-05,
+      3.351726113248474e-05,
+      0.016121190101783787
+    ],
+    [
+      1.6234468174888134e-05,
+      4.228441908013449e-05,
+      4.532738200197708e-05,
+      0.016327940159768867
+    ],
+    [
+      3.408829425349466e-06,
+      1.1504725408495713e-05,
+      1.2136821058110468e-05,
+      0.0038657239279499974
+    ]
+  ],
+  "limits": {
+    "dilute": {
+      "max_limit_ratio": 3.129913301634497e-08,
+      "passed": true
+    },
+    "transparent": {
+      "max_limit_ratio": 2.0839326418082974e-05,
+      "passed": true
+    }
+  },
+  "tests": {
+    "all_grids": false,
+    "limits": true,
+    "step": false,
+    "ratio": false
+  }
+}

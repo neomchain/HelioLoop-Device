@@ -7,13 +7,13 @@
   "current_version": "0.5.0.dev0",
   "last_published": "v0.4.0",
   "current_branch": "main",
-  "current_commit": "dc839a7896ff7826ec0bb9df7f17a6d58a737241",
-  "commit_semantics": "Last synchronized state checkpoint before the final handover files. Obtain the containing revision with git log -1 --format=%H -- DEVELOPMENT_STATE.json and live HEAD with git rev-parse HEAD. They may differ.",
+  "current_commit": "6500b552fac303b2a14356ad06b94a95d28556aa",
+  "commit_semantics": "Last pushed code checkpoint before this update. Inspect git HEAD and later work. The build record is pinned independently.",
   "tested_source_commit": "6ab0547330ef8a201c6644d80b4080c425dd8a1a",
   "snapshot_date_utc": "2026-12-20",
-  "mode": "handover_development_suspended",
+  "mode": "active_development",
   "previous_heartbeat": "paused",
-  "last_successfully_completed_task": "C09",
+  "last_successfully_completed_task": "C14",
   "current_unfinished_task": "P0-01",
   "completed_task_identifiers": [
     "C01",
@@ -24,7 +24,12 @@
     "C06",
     "C07",
     "C08",
-    "C09"
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14"
   ],
   "completed_work": {
     "C01": "Extract standalone Python simulator and isolate parent API",
@@ -35,7 +40,12 @@
     "C06": "Review port interpolation and bound series reconstruction",
     "C07": "Archive periodic transport and selective-contact diagnostics",
     "C08": "Verify 0.5.0.dev0 native jobs and collect test and audit records",
-    "C09": "Synchronize checkpoint and write continuation artifacts"
+    "C09": "Synchronize checkpoint and write continuation artifacts",
+    "C10": "Repeat paired DC and AC controls and independently identify the spatial current average on 28 profiles",
+    "C11": "Compare 48 DC sweeps with two-layer continuous collocation and record grid and convention effects",
+    "C12": "Audit MR281 workbook and bound 56 pairings without changing the measured benchmark",
+    "C13": "Resolve the four-cycle ionic miss with independent continuous and sampled transient solutions",
+    "C14": "Implement joint charged capture and thermionic transport and test steady and dynamic limits and current precision"
   },
   "pending_task_identifiers": [
     "P0-01",
@@ -345,7 +355,17 @@
     "MEAS-two_terminal-Voc_V",
     "MEAS-three_terminal-VA_rmse_V",
     "MEAS-four_terminal-max_Jsc_mA_cm2",
-    "MEAS-four_terminal-PCE_pp"
+    "MEAS-four_terminal-PCE_pp",
+    "DOPED-PHYSICAL-16",
+    "DOPED-80-160-STEP",
+    "PAIRED-REFLECTION-6",
+    "SPATIAL-CONSERVATION-11",
+    "DC-INITIAL-DOUBLING",
+    "DC-PEROVSKITE-COLLOCATION-REPEAT",
+    "ION-FOUR-PERIOD-6",
+    "JOINT-FIRST-MESH",
+    "JOINT-RAW-SLOPE",
+    "JOINT-ROUNDED-SLOPE"
   ],
   "passed_benchmark_identifiers": [
     "REG-LEGACY-40",
@@ -398,7 +418,16 @@
     "TANDEM-STAGE7-Voc_V",
     "TANDEM-STAGE7-Jsc_mA_cm2",
     "TANDEM-STAGE7-FF_percent",
-    "TANDEM-STAGE7-V_RMSE_10_90_V"
+    "TANDEM-STAGE7-V_RMSE_10_90_V",
+    "SPATIAL-AGGREGATE-28",
+    "DC-COLLOCATION-ENDPOINTS",
+    "MR281-WORKBOOK-3343",
+    "ION-BLOCKING-CONTINUUM",
+    "ION-MIXED-SIX-PERIOD",
+    "JOINT-RESERVOIRS",
+    "JOINT-DEVICE-AC-12",
+    "JOINT-FINE-MESH",
+    "JOINT-DIRECTIONAL-SLOPES"
   ],
   "scientific_validation_status": {
     "full_parity": false,
@@ -416,9 +445,9 @@
     "original_requirements": 188,
     "frozen_files": 85,
     "master_counts": {
-      "P": 123,
+      "P": 124,
       "U": 41,
-      "M": 24
+      "M": 23
     },
     "status_note": "Positive benchmark identifiers cover restricted tests only. A full H requirement needs original criteria and independent review."
   },
@@ -500,7 +529,7 @@
     "Material-specific defect rates, optical coupling, ionic history, thermal and degradation measurements and rights must be established per study.",
     "Stable release depends on all mandatory scientific gates. Distribution signing credentials and Apple notarization are not supplied."
   ],
-  "recommended_next_action": "P0-01 / H167. Predeclare and independently derive contact-drive inversion for doped films and junctions using archived spatial outputs. Check carrier normalization and incomplete observations before another authorized native run.",
+  "recommended_next_action": "P0-01 / H167. Vary the native mesh policy independently of the bias reference and illumination. Measure contact sign, first-face sensitivity, spatial spread and the aggregate. Keep physical excitation and calibrated evidence mandatory.",
   "continuation_instructions": [
     "Resume only in the independent checkout after handover. Read NEXT_AGENT_PROMPT.txt and all of HELIOLOOP_MASTER_HANDOVER.txt.",
     "Inspect git status, HEAD, branches, prior artifacts, installed imports and MASTER_TASK_CHECKLIST.md. Run python -m validation.checklist.",
@@ -519,11 +548,11 @@
       ],
       "name": "Identify the contact excitation in the remaining archived fixtures",
       "owner": "AC and independent boundary reviewer",
-      "src": "ac analysis engine validation/selective/check.py validation/acprobe/probe.py validation/flux/run.py",
-      "tests": "selective selective_review ac04 native_ac flux",
+      "src": "ac analysis engine validation/selective/check.py validation/acprobe/probe.py validation/flux/run.py validation/doped/illuminated.py validation/doped/spatial.py",
+      "tests": "selective selective_review ac04 native_ac flux doped doped_review illuminated_review",
       "deps": "Existing 12 films, 16 original probes, per-face signs and thermal convention. External calibration needed for physical closure.",
-      "model": "Complex Jacobian plus storage, explicit defect modes, conduction plus displacement and parallel G+iωC. The 12-film transfer and boundary solutions agree. The right hole reservoir appears fixed.",
-      "work": "Predeclare an endpoint inversion for nonintrinsic films. Derive equilibrium exchange densities from the actual contacts. Recompute fractional electrochemical drives from archived spatial Jn,Jp,Fn,Fp with rounding bounds. Compare native and reflected geometries before attempting a new authorized probe. Keep the split drive in validation only. Check conditioning, both contacts, illumination and temperature on held-out fixtures.",
+      "model": "Complex Jacobian plus storage, explicit defect modes, conduction plus displacement and parallel G+iωC. The 12-film transfer and boundary solutions agree. The right hole reservoir appears fixed. See docs/ContactAudit.md for the subsequent cycle.",
+      "work": "P0-01 / H167. Vary the native mesh policy independently of the bias reference and illumination. Measure contact sign, first-face sensitivity, spatial spread and the aggregate. Keep physical excitation and calibrated evidence mandatory.",
       "gate": "All original native C errors ≤0.30 nF/cm² and G errors ≤0.0001 S/cm² under physical excitation. Retain reflected regression and strict G criteria. Require conserved complex current, symmetry and a calibrated independently matched electrode experiment.",
       "source_paths": [
         "helioloop_device/ac.py",
@@ -531,14 +560,19 @@
         "helioloop_device/engine.py",
         "validation/selective/check.py",
         "validation/acprobe/probe.py",
-        "validation/flux/run.py"
+        "validation/flux/run.py",
+        "validation/doped/illuminated.py",
+        "validation/doped/spatial.py"
       ],
       "test_paths": [
         "tests/test_selective.py",
         "tests/test_selective_review.py",
         "tests/test_ac04.py",
         "tests/test_native_ac.py",
-        "tests/test_flux.py"
+        "tests/test_flux.py",
+        "tests/test_doped.py",
+        "tests/test_doped_review.py",
+        "tests/test_illuminated_review.py"
       ]
     },
     {
@@ -551,23 +585,25 @@
       ],
       "name": "Separate thermal statistics from DC discretization",
       "owner": "semiconductor physics and numerical analysis",
-      "src": "engine analysis model validation/audit.py validation/conventions.py",
-      "tests": "regression conventions physics",
+      "src": "engine analysis model validation/audit.py validation/conventions.py validation/dcstudy/collocation.py",
+      "tests": "regression conventions physics dcstudy",
       "deps": "P0-01 normalization, existing six reference projects, independent junction inputs",
-      "model": "Boltzmann carrier populations, half-cell fluxes and external series/shunt transformation. Compatibility VT meets the six 1% gates at the recorded grid. SI misses them. Fine-grid reflected G is nonmonotone.",
-      "work": "Retain paired SI and legacy runs. Locate the voltage with worst normalized error. Split high injection, generating and dark branches. Refine emitter, bulk and bias independently. Test both reported voltage axes, current signs, SRH temperature scaling and variable permittivity. Do not infer material constants by fitting reference outputs.",
+      "model": "Boltzmann carrier populations, half-cell fluxes and external series/shunt transformation. Compatibility VT meets the six 1% gates at the recorded grid. SI misses them. Fine-grid reflected G is nonmonotone. See docs/DCStudy.md for the subsequent cycle.",
+      "work": "Separate residual material and boundary assumptions using independent heterostructures. Retain all earlier coarse-grid and SI misses.",
       "gate": "Use every applicable validation/criteria.json gate, including 1% peak-normalized current and full conservation checks. Record grid changes and isolated parameter sensitivity separately.",
       "source_paths": [
         "helioloop_device/engine.py",
         "helioloop_device/analysis.py",
         "helioloop_device/model.py",
         "validation/audit.py",
-        "validation/conventions.py"
+        "validation/conventions.py",
+        "validation/dcstudy/collocation.py"
       ],
       "test_paths": [
         "tests/test_regression.py",
         "tests/test_conventions.py",
-        "tests/test_physics.py"
+        "tests/test_physics.py",
+        "tests/test_dcstudy.py"
       ]
     },
     {
@@ -604,22 +640,24 @@
       ],
       "name": "Resolve measured load and state discrepancies",
       "owner": "experimental tandem and independent instruments",
-      "src": "ports tandem validation/coupled/evaluate.py validation/experimental/check.py",
-      "tests": "experimental ports port_protocol",
+      "src": "ports tandem validation/coupled/evaluate.py validation/experimental/check.py validation/pairing/check.py",
+      "tests": "experimental ports port_protocol pairing",
       "deps": "Independently matched IV, STC and spectrum, calibration and current-source branch information",
-      "model": "Separate branch replay and bivariate piecewise affine interpolation are different hypotheses. WB417 shifts Voc. MS874 has nonunique roots. MR281 bottom current differs directly between tables.",
-      "work": "Request no outside communication without permission. Check sample identity, wiring, active area, acquisition time, polarity and environment. Estimate uncertainty from repeats and hold out an independent device. Preserve ambiguity masks. Do not pick the inverse closest to the answer. Test a physical coupling law out of sample.",
+      "model": "Separate branch replay and bivariate piecewise affine interpolation are different hypotheses. WB417 shifts Voc. MS874 has nonunique roots. MR281 bottom current differs directly between tables. See docs/Pairing.md for the subsequent cycle.",
+      "work": "Seek matching aperture, time and device state for MR281. The pairing and common normalization tests are complete.",
       "gate": "All 13 existing experimental limits and full unique coverage for the map protocol. Keep all four xfails visible. Report uncertainty, unsampled maxima and all rejected queries.",
       "source_paths": [
         "helioloop_device/ports.py",
         "helioloop_device/tandem.py",
         "validation/coupled/evaluate.py",
-        "validation/experimental/check.py"
+        "validation/experimental/check.py",
+        "validation/pairing/check.py"
       ],
       "test_paths": [
         "tests/test_experimental.py",
         "tests/test_ports.py",
-        "tests/test_port_protocol.py"
+        "tests/test_port_protocol.py",
+        "tests/test_pairing.py"
       ]
     },
     {
@@ -631,23 +669,25 @@
       ],
       "name": "Verify phase, conditioning and settling",
       "owner": "ionic and frequency analysis",
-      "src": "transient impedance spectroscopy analysis validation/periodic/run.py",
-      "tests": "periodic ionic_response spectroscopy",
+      "src": "transient impedance spectroscopy analysis validation/periodic/run.py validation/ionstudy/run.py",
+      "tests": "periodic ionic_response spectroscopy ionstudy",
       "deps": "P0-01 signs and independent measured relaxation sequences",
-      "model": "Coupled backward Euler and frequency-domain linearization agree in selected limits. Four cycles miss one ion-centroid criterion.",
-      "work": "Refine mesh and time separately, retain four-cycle miss, compare Fourier amplitude and phase of both contacts and internal states. Vary prior poling, step size, amplitude, ion density and diffusivity. Test identical relaxation modes and correlated noise.",
+      "model": "Coupled backward Euler and frequency-domain linearization agree in selected limits. Four cycles miss one ion-centroid criterion. See docs/IonStudy.md for the subsequent cycle.",
+      "work": "Move beyond the constant-temperature blocking slab to illuminated response and calibrated history. Keep the initial four-period miss.",
       "gate": "Keep validation/periodic, ions and spectroscopy criteria. Demand periodic internal state and terminal settling, conservation and a separately calibrated response. No microscopic identification from a spectrum alone.",
       "source_paths": [
         "helioloop_device/transient.py",
         "helioloop_device/impedance.py",
         "helioloop_device/spectroscopy.py",
         "helioloop_device/analysis.py",
-        "validation/periodic/run.py"
+        "validation/periodic/run.py",
+        "validation/ionstudy/run.py"
       ],
       "test_paths": [
         "tests/test_periodic.py",
         "tests/test_ionic_response.py",
-        "tests/test_spectroscopy.py"
+        "tests/test_spectroscopy.py",
+        "tests/test_ionstudy.py"
       ]
     },
     {
@@ -698,22 +738,27 @@
       ],
       "name": "Combine transfer and two-sided charged capture",
       "owner": "interface physics",
-      "src": "engine defects model analysis",
-      "tests": "defects evolution04 transport03",
+      "src": "engine defects model analysis helioloop_device/joint.py validation/joint/precision.py",
+      "tests": "defects evolution04 transport03 joint joint_review precision_review",
       "deps": "P1-01, P0-01, resolved interface state and normal flux conventions",
-      "model": "Richardson exchange and a shared charged sheet exist separately. The current project guard rejects simultaneous discontinuity and capture.",
-      "work": "Introduce two face electrochemical potentials per carrier, shared surface potential and occupancy. Solve the four flux balances, emission, exchange and sheet jump together. Differentiate the implicit local equations into DC and dynamic storage. Test singular one-sided limits before removing the guard.",
+      "model": "Richardson exchange and a shared charged sheet exist separately. The current project guard rejects simultaneous discontinuity and capture. See docs/Joint.md for the subsequent cycle.",
+      "work": "Extend finite-rate two-sided capture to wider offsets and compare against microscopic momentum and material data. Preserve the raw slope failures.",
       "gate": "Recover both separate models and detailed balance. Match independent two-reservoir master equations, momentum flux and terminal AC. Verify recombination consumes one particle of each sign.",
       "source_paths": [
         "helioloop_device/engine.py",
         "helioloop_device/defects.py",
         "helioloop_device/model.py",
-        "helioloop_device/analysis.py"
+        "helioloop_device/analysis.py",
+        "helioloop_device/joint.py",
+        "validation/joint/precision.py"
       ],
       "test_paths": [
         "tests/test_defects.py",
         "tests/test_evolution04.py",
-        "tests/test_transport03.py"
+        "tests/test_transport03.py",
+        "tests/test_joint.py",
+        "tests/test_joint_review.py",
+        "tests/test_precision_review.py"
       ]
     },
     {
@@ -1464,7 +1509,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Thermionic emission across heterojunctions",
-      "record": "docs/Defects.md",
+      "record": "docs/Joint.md",
       "next_check": "Benchmark activated and reflected transport over offsets and temperatures",
       "packet": "P1-02"
     },
@@ -1590,7 +1635,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Charged interface defects",
-      "record": "docs/Defects.md",
+      "record": "docs/Joint.md",
       "next_check": "Resolve charge populations and verify independent finite-rate transients",
       "packet": "P1-02"
     },
@@ -1680,7 +1725,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Interface-specific recombination and carrier capture from both neighboring semiconductor layers",
-      "record": "docs/Defects.md",
+      "record": "docs/Joint.md",
       "next_check": "Verify integrated and spatial sinks independently at both interfaces",
       "packet": "P1-02"
     },
@@ -1887,7 +1932,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Dark and illuminated J–V characteristics",
-      "record": "docs/Verification.md",
+      "record": "docs/DCStudy.md",
       "next_check": "Check full sweeps and spatial observables across independent heterostructures",
       "packet": "P0-02"
     },
@@ -1896,7 +1941,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Voc, Jsc, FF, PCE, and maximum power point",
-      "record": "docs/Verification.md",
+      "record": "docs/DCStudy.md",
       "next_check": "Check full sweeps and spatial observables across independent heterostructures",
       "packet": "P0-02"
     },
@@ -1977,7 +2022,7 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "C–V and C–f characteristics",
-      "record": "docs/Flux.md",
+      "record": "docs/ContactAudit.md",
       "next_check": "Retain original C targets. Reconcile independent electrode excitation and measured current",
       "packet": "P0-01"
     },
@@ -1986,7 +2031,7 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "G–V and G–f characteristics",
-      "record": "docs/Flux.md",
+      "record": "docs/ContactAudit.md",
       "next_check": "Compare signed impedance with exported G and test gain and phase calibration",
       "packet": "P0-01"
     },
@@ -1995,7 +2040,7 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "Complex admittance analysis",
-      "record": "docs/Flux.md",
+      "record": "docs/ContactAudit.md",
       "next_check": "Compare physical complex currents and calibrated terminal conditions",
       "packet": "P0-01"
     },
@@ -2184,7 +2229,7 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "Four-terminal tandem simulation",
-      "record": "TANDEM.md",
+      "record": "docs/Pairing.md",
       "next_check": "Test independent instruments and matched spectra, areas and temperature",
       "packet": "P0-04"
     },
@@ -2310,7 +2355,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Coupled ionic and electronic transport",
-      "record": "docs/Periodic.md",
+      "record": "docs/IonStudy.md",
       "next_check": "Refine spatial mesh and compare phase and history to independent measurements",
       "packet": "P0-05"
     },
@@ -2391,7 +2436,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Ion relaxation and recovery dynamics",
-      "record": "TRANSIENT.md",
+      "record": "docs/IonStudy.md",
       "next_check": "Verify time refinement and bias history against independent measurements",
       "packet": "P0-05"
     },
@@ -2616,7 +2661,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Advanced impedance spectroscopy",
-      "record": "docs/IonicAC.md",
+      "record": "docs/IonStudy.md",
       "next_check": "Compare measured mobile-ion impedance trajectories and unsteady initial states",
       "packet": "P0-05"
     },
@@ -2931,8 +2976,8 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "SCAPS physical AC, all six native orientations at the original limits",
-      "record": "docs/SelectiveReview.md",
-      "next_check": "Test inferred drives on nonintrinsic fixtures and obtain independent calibrated electrode response",
+      "record": "docs/ContactAudit.md",
+      "next_check": "Vary grid construction, bias reference and illumination independently. Require calibrated electrode evidence",
       "packet": "P0-01"
     },
     "H168": {
@@ -2949,8 +2994,8 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "Independent experimental tandem prediction, including uncertainty",
-      "record": "docs/Experimental.md",
-      "next_check": "Require genuinely independent device inputs and held-out terminal observations",
+      "record": "docs/Pairing.md",
+      "next_check": "Obtain time-matched subcell traces with separate aperture, spectrum and calibration records",
       "packet": "P0-04"
     },
     "H170": {
@@ -2967,7 +3012,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Carrier and charge conservation over bias, temperature and injection",
-      "record": "docs/Verification.md",
+      "record": "docs/DCStudy.md",
       "next_check": "Require independent results within prespecified bounds and retain every miss",
       "packet": "P0-02"
     },
@@ -2985,7 +3030,7 @@
       "status": "PARTIALLY_IMPLEMENTED",
       "master": "P",
       "title": "Independent silicon, CdTe, CIGS, perovskite and heterojunction controls",
-      "record": "docs/Verification.md",
+      "record": "docs/DCStudy.md",
       "next_check": "Require independent results within prespecified bounds and retain every miss",
       "packet": "P0-02"
     },
@@ -3081,11 +3126,11 @@
     },
     "H184": {
       "scope": "mandatory",
-      "status": "NOT_IMPLEMENTED",
-      "master": "M",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "master": "P",
       "title": "Joint thermionic transfer and charged boundary capture",
-      "record": "docs/SCAPS.md",
-      "next_check": "Require an independent full-problem reference and verify limiting behavior",
+      "record": "docs/Joint.md",
+      "next_check": "Check momentum selection, stronger offsets and measured interface spectra",
       "packet": "P1-02"
     },
     "H185": {

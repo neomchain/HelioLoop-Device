@@ -1,0 +1,6 @@
+{
+ "scope":"Refinement after the first sweep missed spatial order and the 80-cell right-terminal derivative. Retain the initial run. Test finer grids under original limits, and compare the four-point derivative of the full conserved current at the material interface with the two terminal derivatives. The 0.5 mV step is unchanged. Also test 1 and 2 mV for cancellation. The terminal and interior observations stay separate.",
+ "mesh":[40,80,160,320],
+ "step_V":[0.0005,0.001,0.002],
+ "required":"Keep the full grid tests including the original right contact. Independently require the interface derivative at every step size within the original criterion, along with convergence and conservation. Report the endpoint spread divided by the perturbation scale. No passing substitute for a failed observation."
+}

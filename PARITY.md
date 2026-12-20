@@ -1,5 +1,7 @@
 # Verification status and advanced features
 
+**Current development evidence.** [Thermionic transfer and charged interface capture](docs/Joint.md) now work together for one discrete population. [Spatial AC](docs/ContactAudit.md), [independent DC](docs/DCStudy.md), [ionic settling](docs/IonStudy.md) and [MR281 source checks](docs/Pairing.md) retain their failures. No full-scope requirement has passed independent review.
+
 **Development changes after 0.4.0.** [Measured tandem voltage maps](docs/PortMaps.md) meet the WB417 interpolation criteria. MS874 has 761 unique solutions among 764 generating current pairs. [Archive inspection](docs/Reconstruction.md) rules out a common series adjustment. [Periodic AC](docs/Periodic.md) exposed a four-cycle settling miss and a successful six-cycle follow-up. The [selective-contact tests](docs/SelectiveReview.md), [capture review](docs/CaptureReview.md) and [shared-beam tests](docs/PhotoReview.md) cover limited model problems. No new device-level scientific parity is claimed.
 
 **Version 0.4.0 is a research preview.** See the [detailed SCAPS-1D feature matrix](docs/SCAPS.md) for electrical transport, defects, optics, material editing, measurement and scripting support. Each entry distinguishes missing capability, partial implementation, unverified implementation and validation for a stated case. The [independent audit](docs/Verification.md) reports both regression bounds and stricter scientific criteria. A passing build does not grant scientific equivalence.

@@ -1,0 +1,310 @@
+{
+  "40": [
+    {
+      "step_V": 0.0005,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 3.2036286502501454e-06,
+          "right_relative": 1.2875944606083323e-06
+        },
+        "rounded_A_cm2": {
+          "max_relative": 3.203571764420765e-06,
+          "right_relative": 1.2874472739010656e-06
+        },
+        "linearized_A_cm2": {
+          "max_relative": 6.84319267918454e-12,
+          "right_relative": 3.853917185381306e-12
+        }
+      },
+      "max_linear_residual": 2.74162434843092e-26,
+      "max_change_A_cm2": 1.9151208396905872e-12,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 9.123263899309323e-21,
+      "raw_perturbed_electron_A_cm2": 5.722736195513944e-13,
+      "raw_perturbed_hole_A_cm2": 3.2149000385870894e-12,
+      "max_step_thermal": 2.277074178628455e-10,
+      "passed": true
+    },
+    {
+      "step_V": 0.001,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 2.0398554947398395e-06,
+          "right_relative": 1.287527609861172e-06
+        },
+        "rounded_A_cm2": {
+          "max_relative": 2.0398264797272248e-06,
+          "right_relative": 1.2875438639703418e-06
+        },
+        "linearized_A_cm2": {
+          "max_relative": 2.508893093278175e-11,
+          "right_relative": 2.148281552649678e-11
+        }
+      },
+      "max_linear_residual": 1.4610722304867172e-30,
+      "max_change_A_cm2": 3.0564110270470124e-12,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 7.026818208736913e-22,
+      "raw_perturbed_electron_A_cm2": 1.0488300766081649e-16,
+      "raw_perturbed_hole_A_cm2": 4.4176334174138385e-12,
+      "max_step_thermal": 9.055862411248426e-15,
+      "passed": true
+    },
+    {
+      "step_V": 0.002,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 2.2318640470198048e-06,
+          "right_relative": 2.2318640470198048e-06
+        },
+        "rounded_A_cm2": {
+          "max_relative": 2.231864411950113e-06,
+          "right_relative": 2.231864411950113e-06
+        },
+        "linearized_A_cm2": {
+          "max_relative": 4.2049896897822236e-10,
+          "right_relative": 4.2037728853472345e-10
+        }
+      },
+      "max_linear_residual": 3.65747941427715e-29,
+      "max_change_A_cm2": 6.2008054940720925e-12,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 7.026818208736913e-22,
+      "raw_perturbed_electron_A_cm2": 2.3857868805543525e-16,
+      "raw_perturbed_hole_A_cm2": 1.0178932675040941e-11,
+      "max_step_thermal": 4.580563696578777e-13,
+      "passed": true
+    }
+  ],
+  "80": [
+    {
+      "step_V": 0.0005,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 1.5230413974109958e-05,
+          "right_relative": 1.5230413974109958e-05
+        },
+        "rounded_A_cm2": {
+          "max_relative": 1.5230399911470016e-05,
+          "right_relative": 1.5230399911470016e-05
+        },
+        "linearized_A_cm2": {
+          "max_relative": 8.252509786643714e-12,
+          "right_relative": 2.156053113822054e-12
+        }
+      },
+      "max_linear_residual": 3.52192764600532e-26,
+      "max_change_A_cm2": 6.45440992319557e-12,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 8.39679468150262e-21,
+      "raw_perturbed_electron_A_cm2": 4.4570269241810123e-13,
+      "raw_perturbed_hole_A_cm2": 9.754561675189569e-12,
+      "max_step_thermal": 2.747212474931157e-10,
+      "passed": true
+    },
+    {
+      "step_V": 0.001,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 6.054380076614407e-06,
+          "right_relative": 3.3061730786432264e-07
+        },
+        "rounded_A_cm2": {
+          "max_relative": 6.054386953113777e-06,
+          "right_relative": 3.3062246962423103e-07
+        },
+        "linearized_A_cm2": {
+          "max_relative": 2.616662442278539e-11,
+          "right_relative": 2.439426438627379e-11
+        }
+      },
+      "max_linear_residual": 6.273308396024493e-31,
+      "max_change_A_cm2": 6.45440992319557e-12,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 7.454522372567535e-22,
+      "raw_perturbed_electron_A_cm2": 1.9719943451616817e-16,
+      "raw_perturbed_hole_A_cm2": 9.754561675189569e-12,
+      "max_step_thermal": 8.525994390600908e-15,
+      "passed": true
+    },
+    {
+      "step_V": 0.002,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 3.1245894696052545e-06,
+          "right_relative": 3.1245894696052545e-06
+        },
+        "rounded_A_cm2": {
+          "max_relative": 3.1245916605193713e-06,
+          "right_relative": 3.1245916605193713e-06
+        },
+        "linearized_A_cm2": {
+          "max_relative": 3.9469361112765e-10,
+          "right_relative": 3.9456959921579937e-10
+        }
+      },
+      "max_linear_residual": 4.783097896216001e-29,
+      "max_change_A_cm2": 1.1047234307892673e-11,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 7.454522372567535e-22,
+      "raw_perturbed_electron_A_cm2": 1.8396200361647796e-16,
+      "raw_perturbed_hole_A_cm2": 1.9464688633005723e-11,
+      "max_step_thermal": 6.434005915203329e-13,
+      "passed": true
+    }
+  ],
+  "160": [
+    {
+      "step_V": 0.0005,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 3.743695091618093e-05,
+          "right_relative": 3.743695091618093e-05
+        },
+        "rounded_A_cm2": {
+          "max_relative": 3.743696471592006e-05,
+          "right_relative": 3.743696471592006e-05
+        },
+        "linearized_A_cm2": {
+          "max_relative": 9.989786775577159e-12,
+          "right_relative": 6.424194509691006e-12
+        }
+      },
+      "max_linear_residual": 2.031668651058282e-26,
+      "max_change_A_cm2": 9.943679560309171e-12,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 8.20030749965996e-21,
+      "raw_perturbed_electron_A_cm2": 4.14306799588135e-13,
+      "raw_perturbed_hole_A_cm2": 1.826881819125037e-11,
+      "max_step_thermal": 2.856898804477417e-10,
+      "passed": true
+    },
+    {
+      "step_V": 0.001,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 1.920783938724746e-05,
+          "right_relative": 1.0714850502746565e-05
+        },
+        "rounded_A_cm2": {
+          "max_relative": 1.9207840345591976e-05,
+          "right_relative": 1.0714838236336455e-05
+        },
+        "linearized_A_cm2": {
+          "max_relative": 3.194633446668149e-11,
+          "right_relative": 3.016331628913349e-11
+        }
+      },
+      "max_linear_residual": 8.363243594293483e-31,
+      "max_change_A_cm2": 9.551463786561243e-12,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 1.023990130850169e-21,
+      "raw_perturbed_electron_A_cm2": 3.977192381855732e-16,
+      "raw_perturbed_hole_A_cm2": 1.664872467103063e-11,
+      "max_step_thermal": 6.721195404284834e-15,
+      "passed": true
+    },
+    {
+      "step_V": 0.002,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 5.980577268083209e-06,
+          "right_relative": 4.5546967333276456e-06
+        },
+        "rounded_A_cm2": {
+          "max_relative": 5.980588576148804e-06,
+          "right_relative": 4.554689442270998e-06
+        },
+        "linearized_A_cm2": {
+          "max_relative": 4.014220067460883e-10,
+          "right_relative": 4.0065528672528217e-10
+        }
+      },
+      "max_linear_residual": 4.110981787736465e-29,
+      "max_change_A_cm2": 1.6496167279389518e-11,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 1.4165585561799913e-21,
+      "raw_perturbed_electron_A_cm2": 3.977192381855732e-16,
+      "raw_perturbed_hole_A_cm2": 3.02689382974654e-11,
+      "max_step_thermal": 7.005679425172136e-13,
+      "passed": true
+    }
+  ],
+  "320": [
+    {
+      "step_V": 0.0005,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 6.936975058446926e-05,
+          "right_relative": 5.594743140879821e-06
+        },
+        "rounded_A_cm2": {
+          "max_relative": 6.936976897775615e-05,
+          "right_relative": 5.594745060566453e-06
+        },
+        "linearized_A_cm2": {
+          "max_relative": 1.0009326700810561e-11,
+          "right_relative": 5.786038315136466e-12
+        }
+      },
+      "max_linear_residual": 2.593683980239551e-26,
+      "max_change_A_cm2": 2.306626244175103e-11,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 8.972481649085494e-21,
+      "raw_perturbed_electron_A_cm2": 2.6342877125539246e-13,
+      "raw_perturbed_hole_A_cm2": 4.0589172331670344e-11,
+      "max_step_thermal": 2.905798216274591e-10,
+      "passed": true
+    },
+    {
+      "step_V": 0.001,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 2.6503287813062215e-05,
+          "right_relative": 5.594738540559696e-06
+        },
+        "rounded_A_cm2": {
+          "max_relative": 2.6503333886207514e-05,
+          "right_relative": 5.59473954031553e-06
+        },
+        "linearized_A_cm2": {
+          "max_relative": 2.069910909341388e-11,
+          "right_relative": 1.8913315358304317e-11
+        }
+      },
+      "max_linear_residual": 5.812673267716433e-31,
+      "max_change_A_cm2": 2.2733474824843114e-11,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 2.3306249698994998e-21,
+      "raw_perturbed_electron_A_cm2": 7.9820658004277345e-16,
+      "raw_perturbed_hole_A_cm2": 3.546613911945368e-11,
+      "max_step_thermal": 3.954491489231317e-15,
+      "passed": true
+    },
+    {
+      "step_V": 0.002,
+      "slopes": {
+        "raw_A_cm2": {
+          "max_relative": 1.5905433667362523e-05,
+          "right_relative": 1.33132016306714e-05
+        },
+        "rounded_A_cm2": {
+          "max_relative": 1.5905456186127154e-05,
+          "right_relative": 1.3313197099296126e-05
+        },
+        "linearized_A_cm2": {
+          "max_relative": 3.909649270994464e-10,
+          "right_relative": 3.909649270994464e-10
+        }
+      },
+      "max_linear_residual": 7.13410020639451e-29,
+      "max_change_A_cm2": 4.133096295766414e-11,
+      "max_spread_A_cm2": 1.734723475976807e-18,
+      "raw_perturbed_gauss_C_cm2": 2.3214455382817457e-21,
+      "raw_perturbed_electron_A_cm2": 8.425216497772239e-16,
+      "raw_perturbed_hole_A_cm2": 6.238625366068022e-11,
+      "max_step_thermal": 7.110427376797166e-13,
+      "passed": true
+    }
+  ]
+}

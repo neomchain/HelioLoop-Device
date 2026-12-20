@@ -18,7 +18,7 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H004 | mandatory | P | Thermionic emission across heterojunctions | [Record](docs/Defects.md) | Benchmark activated and reflected transport over offsets and temperatures |
+| H004 | mandatory | P | Thermionic emission across heterojunctions | [Record](docs/Joint.md) | Benchmark activated and reflected transport over offsets and temperatures |
 
 ## Barrier transport
 
@@ -47,7 +47,7 @@ M means missing, P means partial, U means implemented with full independent evid
 |---|---|---|---|---|---|
 | H016 | mandatory | P | Bulk and interface defects | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
 | H017 | mandatory | P | Neutral, donor, and acceptor defects | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
-| H018 | mandatory | P | Charged interface defects | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
+| H018 | mandatory | P | Charged interface defects | [Record](docs/Joint.md) | Resolve charge populations and verify independent finite-rate transients |
 | H019 | mandatory | P | Monovalent, divalent, amphoteric, and multivalent defects | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
 | H020 | mandatory | U | Multiple defect energy levels | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
 | H021 | mandatory | P | Gaussian, uniform, exponential, and band-tail defect distributions | [Record](docs/Defects.md) | Resolve charge populations and verify independent finite-rate transients |
@@ -67,7 +67,7 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H028 | mandatory | P | Interface-specific recombination and carrier capture from both neighboring semiconductor layers | [Record](docs/Defects.md) | Verify integrated and spatial sinks independently at both interfaces |
+| H028 | mandatory | P | Interface-specific recombination and carrier capture from both neighboring semiconductor layers | [Record](docs/Joint.md) | Verify integrated and spatial sinks independently at both interfaces |
 | H029 | mandatory | P | Full SRH, radiative, and Auger recombination analysis | [Record](docs/Defects.md) | Verify integrated and spatial sinks independently at both interfaces |
 
 ## Optical budget
@@ -105,8 +105,8 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H051 | mandatory | P | Dark and illuminated J–V characteristics | [Record](docs/Verification.md) | Check full sweeps and spatial observables across independent heterostructures |
-| H052 | mandatory | P | Voc, Jsc, FF, PCE, and maximum power point | [Record](docs/Verification.md) | Check full sweeps and spatial observables across independent heterostructures |
+| H051 | mandatory | P | Dark and illuminated J–V characteristics | [Record](docs/DCStudy.md) | Check full sweeps and spatial observables across independent heterostructures |
+| H052 | mandatory | P | Voc, Jsc, FF, PCE, and maximum power point | [Record](docs/DCStudy.md) | Check full sweeps and spatial observables across independent heterostructures |
 | H053 | mandatory | P | Energy-band and quasi-Fermi-level diagrams | [Record](docs/Verification.md) | Check full sweeps and spatial observables across independent heterostructures |
 | H054 | mandatory | P | Electron and hole concentration profiles | [Record](docs/Verification.md) | Check full sweeps and spatial observables across independent heterostructures |
 | H055 | mandatory | P | Electric-field and potential distributions | [Record](docs/Verification.md) | Check full sweeps and spatial observables across independent heterostructures |
@@ -120,9 +120,9 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H061 | mandatory | P | C–V and C–f characteristics | [Record](docs/Flux.md) | Retain original C targets. Reconcile independent electrode excitation and measured current |
-| H062 | mandatory | P | G–V and G–f characteristics | [Record](docs/Flux.md) | Compare signed impedance with exported G and test gain and phase calibration |
-| H063 | mandatory | P | Complex admittance analysis | [Record](docs/Flux.md) | Compare physical complex currents and calibrated terminal conditions |
+| H061 | mandatory | P | C–V and C–f characteristics | [Record](docs/ContactAudit.md) | Retain original C targets. Reconcile independent electrode excitation and measured current |
+| H062 | mandatory | P | G–V and G–f characteristics | [Record](docs/ContactAudit.md) | Compare signed impedance with exported G and test gain and phase calibration |
+| H063 | mandatory | P | Complex admittance analysis | [Record](docs/ContactAudit.md) | Compare physical complex currents and calibrated terminal conditions |
 | H064 | mandatory | P | Admittance spectroscopy | [Record](docs/Flux.md) | Compare physical complex currents and calibrated terminal conditions |
 
 ## Measurement interpretation
@@ -163,7 +163,7 @@ M means missing, P means partial, U means implemented with full independent evid
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
 | H083 | mandatory | P | Dedicated monolithic two-terminal tandem simulation | [Record](TANDEM.md) | Establish stage-7 inputs and validate physical 2T devices |
-| H084 | mandatory | P | Four-terminal tandem simulation | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
+| H084 | mandatory | P | Four-terminal tandem simulation | [Record](docs/Pairing.md) | Test independent instruments and matched spectra, areas and temperature |
 | H085 | mandatory | P | Three-terminal tandem architectures | [Record](docs/PortMaps.md) | Test inverse branches against finer synchronized maps with instrument uncertainty |
 | H086 | mandatory | P | Triple-junction and higher multijunction structures | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
 | H087 | mandatory | P | Perovskite–silicon tandem devices | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
@@ -182,7 +182,7 @@ M means missing, P means partial, U means implemented with full independent evid
 |---|---|---|---|---|---|
 | H096 | mandatory | P | Time-dependent ionic drift–diffusion | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H097 | mandatory | P | Multiple mobile-ion species | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
-| H098 | mandatory | P | Coupled ionic and electronic transport | [Record](docs/Periodic.md) | Refine spatial mesh and compare phase and history to independent measurements |
+| H098 | mandatory | P | Coupled ionic and electronic transport | [Record](docs/IonStudy.md) | Refine spatial mesh and compare phase and history to independent measurements |
 | H099 | mandatory | P | Ion accumulation at interfaces | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H100 | mandatory | P | Ion-induced electric-field redistribution | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H101 | mandatory | P | Ion–defect and ion–recombination coupling | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
@@ -191,7 +191,7 @@ M means missing, P means partial, U means implemented with full independent evid
 | H104 | mandatory | P | Transient photocurrent and photovoltage | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H105 | mandatory | U | Illumination history and temporal memory | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
 | H106 | mandatory | P | Light soaking and bias preconditioning | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
-| H107 | mandatory | P | Ion relaxation and recovery dynamics | [Record](TRANSIENT.md) | Verify time refinement and bias history against independent measurements |
+| H107 | mandatory | P | Ion relaxation and recovery dynamics | [Record](docs/IonStudy.md) | Verify time refinement and bias history against independent measurements |
 
 ## Stability
 
@@ -236,7 +236,7 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H132 | mandatory | P | Advanced impedance spectroscopy | [Record](docs/IonicAC.md) | Compare measured mobile-ion impedance trajectories and unsteady initial states |
+| H132 | mandatory | P | Advanced impedance spectroscopy | [Record](docs/IonStudy.md) | Compare measured mobile-ion impedance trajectories and unsteady initial states |
 | H133 | optional | P | Optional multidimensional simulation extensions | [Record](docs/IonicAC.md) | Check low and high frequency limits, independently measured phase and bias |
 
 ## Operation
@@ -291,13 +291,13 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H167 | mandatory | P | SCAPS physical AC, all six native orientations at the original limits | [Record](docs/SelectiveReview.md) | Test inferred drives on nonintrinsic fixtures and obtain independent calibrated electrode response |
+| H167 | mandatory | P | SCAPS physical AC, all six native orientations at the original limits | [Record](docs/ContactAudit.md) | Vary grid construction, bias reference and illumination independently. Require calibrated electrode evidence |
 | H168 | mandatory | P | Reproduce the original series tandem efficiency with frozen stage-6 branches | [Record](docs/Reconstruction.md) | Obtain original branch construction and interpolation metadata |
-| H169 | mandatory | P | Independent experimental tandem prediction, including uncertainty | [Record](docs/Experimental.md) | Require genuinely independent device inputs and held-out terminal observations |
+| H169 | mandatory | P | Independent experimental tandem prediction, including uncertainty | [Record](docs/Pairing.md) | Obtain time-matched subcell traces with separate aperture, spectrum and calibration records |
 | H170 | mandatory | P | Spatial and temporal convergence of every coupled model | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
-| H171 | mandatory | P | Carrier and charge conservation over bias, temperature and injection | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
+| H171 | mandatory | P | Carrier and charge conservation over bias, temperature and injection | [Record](docs/DCStudy.md) | Require independent results within prespecified bounds and retain every miss |
 | H172 | mandatory | P | Photon and full device energy closure | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
-| H173 | mandatory | P | Independent silicon, CdTe, CIGS, perovskite and heterojunction controls | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
+| H173 | mandatory | P | Independent silicon, CdTe, CIGS, perovskite and heterojunction controls | [Record](docs/DCStudy.md) | Require independent results within prespecified bounds and retain every miss |
 | H174 | mandatory | P | Operator independence, identifiability and experimental uncertainties | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
 
 ## Release assurance
@@ -318,7 +318,7 @@ M means missing, P means partial, U means implemented with full independent evid
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
 | H183 | mandatory | M | Nonlocal tunneling on the resolved device potential | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
-| H184 | mandatory | M | Joint thermionic transfer and charged boundary capture | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
+| H184 | mandatory | P | Joint thermionic transfer and charged boundary capture | [Record](docs/Joint.md) | Check momentum selection, stronger offsets and measured interface spectra |
 | H185 | mandatory | M | Multiple coupled interface states and their energy distributions | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
 | H186 | mandatory | M | Self-consistent spatial conversion of metastable centers | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
 | H187 | mandatory | P | Multiple competing optical impurity transitions | [Record](docs/PhotoReview.md) | Verify the full coupled field solution on independent multi-level subgap data |

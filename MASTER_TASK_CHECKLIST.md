@@ -2,7 +2,7 @@
 
 This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its original text and scope. A checked C item is a delivered milestone. An open H item still needs full-scope review even where a subset passed. No H row is closed in this snapshot. [State](DEVELOPMENT_STATE.json) contains the corresponding machine-readable work and test identifiers. The [handover](HELIOLOOP_MASTER_HANDOVER.txt) specifies methods, responsibilities and evidence.
 
-**Resume first** — P0-01 / H167. Predeclare and independently derive contact-drive inversion for doped films and junctions using archived spatial outputs. Check carrier normalization and incomplete observations before another authorized native run.
+**Resume first** — P0-01 / H167. Vary the native mesh policy independently of the bias reference and illumination. Measure contact sign, first-face sensitivity, spatial spread and the aggregate. Keep physical excitation and calibrated evidence mandatory.
 
 ## Delivered work
 
@@ -15,6 +15,11 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 - [x] C07 Archive periodic transport and selective-contact diagnostics
 - [x] C08 Verify 0.5.0.dev0 native jobs and collect test and audit records
 - [x] C09 Synchronize checkpoint and write continuation artifacts
+- [x] C10 Repeat paired DC and AC controls and independently identify the spatial current average on 28 profiles
+- [x] C11 Compare 48 DC sweeps with two-layer continuous collocation and record grid and convention effects
+- [x] C12 Audit MR281 workbook and bound 56 pairings without changing the measured benchmark
+- [x] C13 Resolve the four-cycle ionic miss with independent continuous and sampled transient solutions
+- [x] C14 Implement joint charged capture and thermionic transport and test steady and dynamic limits and current precision
 
 ## External dependencies and release holds
 
@@ -32,14 +37,14 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 
 **Acceptance** All original native C errors ≤0.30 nF/cm² and G errors ≤0.0001 S/cm² under physical excitation. Retain reflected regression and strict G criteria. Require conserved complex current, symmetry and a calibrated independently matched electrode experiment.
 
-- [ ] H061 C–V and C–f characteristics · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Flux.md) · Retain original C targets. Reconcile independent electrode excitation and measured current
+- [ ] H061 C–V and C–f characteristics · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/ContactAudit.md) · Retain original C targets. Reconcile independent electrode excitation and measured current
   - [ ] H061.1 C–V · REFERENCE_DISCREPANCY
   - [ ] H061.2 C–f · REFERENCE_DISCREPANCY
-- [ ] H062 G–V and G–f characteristics · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Flux.md) · Compare signed impedance with exported G and test gain and phase calibration
+- [ ] H062 G–V and G–f characteristics · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/ContactAudit.md) · Compare signed impedance with exported G and test gain and phase calibration
   - [ ] H062.1 G–V · REFERENCE_DISCREPANCY
   - [ ] H062.2 G–f · REFERENCE_DISCREPANCY
-- [ ] H063 Complex admittance analysis · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Flux.md) · Compare physical complex currents and calibrated terminal conditions
-- [ ] H167 SCAPS physical AC, all six native orientations at the original limits · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/SelectiveReview.md) · Test inferred drives on nonintrinsic fixtures and obtain independent calibrated electrode response
+- [ ] H063 Complex admittance analysis · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/ContactAudit.md) · Compare physical complex currents and calibrated terminal conditions
+- [ ] H167 SCAPS physical AC, all six native orientations at the original limits · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/ContactAudit.md) · Vary grid construction, bias reference and illumination independently. Require calibrated electrode evidence
 
 ### P0-02 Separate thermal statistics from DC discretization
 
@@ -47,15 +52,15 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 
 **Acceptance** Use every applicable validation/criteria.json gate, including 1% peak-normalized current and full conservation checks. Record grid changes and isolated parameter sensitivity separately.
 
-- [ ] H051 Dark and illuminated J–V characteristics · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Check full sweeps and spatial observables across independent heterostructures
-- [ ] H052 Voc, Jsc, FF, PCE, and maximum power point · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Check full sweeps and spatial observables across independent heterostructures
+- [ ] H051 Dark and illuminated J–V characteristics · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/DCStudy.md) · Check full sweeps and spatial observables across independent heterostructures
+- [ ] H052 Voc, Jsc, FF, PCE, and maximum power point · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/DCStudy.md) · Check full sweeps and spatial observables across independent heterostructures
   - [ ] H052.1 Open-circuit voltage · PARTIALLY_IMPLEMENTED
   - [ ] H052.2 Short-circuit current · PARTIALLY_IMPLEMENTED
   - [ ] H052.3 Fill factor · PARTIALLY_IMPLEMENTED
   - [ ] H052.4 Efficiency · PARTIALLY_IMPLEMENTED
   - [ ] H052.5 Maximum power · PARTIALLY_IMPLEMENTED
-- [ ] H171 Carrier and charge conservation over bias, temperature and injection · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Require independent results within prespecified bounds and retain every miss
-- [ ] H173 Independent silicon, CdTe, CIGS, perovskite and heterojunction controls · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Require independent results within prespecified bounds and retain every miss
+- [ ] H171 Carrier and charge conservation over bias, temperature and injection · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/DCStudy.md) · Require independent results within prespecified bounds and retain every miss
+- [ ] H173 Independent silicon, CdTe, CIGS, perovskite and heterojunction controls · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/DCStudy.md) · Require independent results within prespecified bounds and retain every miss
 
 ### P0-03 Recover the exact published series construction
 
@@ -72,9 +77,9 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 
 **Acceptance** All 13 existing experimental limits and full unique coverage for the map protocol. Keep all four xfails visible. Report uncertainty, unsampled maxima and all rejected queries.
 
-- [ ] H084 Four-terminal tandem simulation · mandatory · REFERENCE_DISCREPANCY · [Evidence](TANDEM.md) · Test independent instruments and matched spectra, areas and temperature
+- [ ] H084 Four-terminal tandem simulation · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Pairing.md) · Test independent instruments and matched spectra, areas and temperature
 - [ ] H085 Three-terminal tandem architectures · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/PortMaps.md) · Test inverse branches against finer synchronized maps with instrument uncertainty
-- [ ] H169 Independent experimental tandem prediction, including uncertainty · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Experimental.md) · Require genuinely independent device inputs and held-out terminal observations
+- [ ] H169 Independent experimental tandem prediction, including uncertainty · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Pairing.md) · Obtain time-matched subcell traces with separate aperture, spectrum and calibration records
 
 ### P0-05 Verify phase, conditioning and settling
 
@@ -82,9 +87,9 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 
 **Acceptance** Keep validation/periodic, ions and spectroscopy criteria. Demand periodic internal state and terminal settling, conservation and a separately calibrated response. No microscopic identification from a spectrum alone.
 
-- [ ] H098 Coupled ionic and electronic transport · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Periodic.md) · Refine spatial mesh and compare phase and history to independent measurements
-- [ ] H107 Ion relaxation and recovery dynamics · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](TRANSIENT.md) · Verify time refinement and bias history against independent measurements
-- [ ] H132 Advanced impedance spectroscopy · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/IonicAC.md) · Compare measured mobile-ion impedance trajectories and unsteady initial states
+- [ ] H098 Coupled ionic and electronic transport · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/IonStudy.md) · Refine spatial mesh and compare phase and history to independent measurements
+- [ ] H107 Ion relaxation and recovery dynamics · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/IonStudy.md) · Verify time refinement and bias history against independent measurements
+- [ ] H132 Advanced impedance spectroscopy · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/IonStudy.md) · Compare measured mobile-ion impedance trajectories and unsteady initial states
 
 
 ## P1 Core and SCAPS coverage
@@ -124,10 +129,10 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 
 **Acceptance** Recover both separate models and detailed balance. Match independent two-reservoir master equations, momentum flux and terminal AC. Verify recombination consumes one particle of each sign.
 
-- [ ] H004 Thermionic emission across heterojunctions · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Defects.md) · Benchmark activated and reflected transport over offsets and temperatures
-- [ ] H018 Charged interface defects · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Defects.md) · Resolve charge populations and verify independent finite-rate transients
-- [ ] H028 Interface-specific recombination and carrier capture from both neighboring semiconductor layers · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Defects.md) · Verify integrated and spatial sinks independently at both interfaces
-- [ ] H184 Joint thermionic transfer and charged boundary capture · mandatory · NOT_IMPLEMENTED · [Evidence](docs/SCAPS.md) · Require an independent full-problem reference and verify limiting behavior
+- [ ] H004 Thermionic emission across heterojunctions · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Joint.md) · Benchmark activated and reflected transport over offsets and temperatures
+- [ ] H018 Charged interface defects · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Joint.md) · Resolve charge populations and verify independent finite-rate transients
+- [ ] H028 Interface-specific recombination and carrier capture from both neighboring semiconductor layers · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Joint.md) · Verify integrated and spatial sinks independently at both interfaces
+- [ ] H184 Joint thermionic transfer and charged boundary capture · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Joint.md) · Check momentum selection, stronger offsets and measured interface spectra
 
 ### P1-03 Resolve nonlocal barriers
 

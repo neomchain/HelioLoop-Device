@@ -1,0 +1,19 @@
+{
+ "scope": "Initial joint DC and AC transport and charged capture in the nondegenerate, single-sheet, local, isothermal model. Criteria set before implementation. No scientific status beyond these controls.",
+ "mesh":[10,20,40,80],
+ "fine_step_max_relative":0.005,
+ "mesh_min_step_ratio":2.0,
+ "minimum_current_scale_A_cm2":1e-8,
+ "continuity_A_cm2":1e-7,
+ "equilibrium_loss_cm2_s":0.001,
+ "max_net_gauss_C_cm2":1e-13,
+ "occupancy_bounds":[0,1],
+ "frequency_Hz":[0, 10000, 10000000],
+ "Y_absolute_S_cm2":1e-10,
+ "Y_relative":1e-6,
+ "DC_derivative_relative":1e-5,
+ "DC_derivative_step_V":0.0005,
+ "limit_absolute":1e-9,
+ "limit_relative":1e-5,
+ "tests":"Thermal equilibrium, illuminated conservation, voltage derivative, terminal closure, reflection, mesh refinement, vanishing capture at constant site kinetics, transparent barrier at finite charged capture. Use original SI silicon fixture at 0.10 V and 0.25 light with asymmetric speeds. Compare the original zero-capture and transparent laws without changing their implementations. Retain failures."
+}

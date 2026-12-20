@@ -1,5 +1,7 @@
 # HelioLoop Device 0.5.0.dev0
 
+The new [joint interface model](docs/Joint.md) combines finite transfer with a charged state and includes DC and small-signal checks. Read the [spatial AC](docs/ContactAudit.md), [DC collocation](docs/DCStudy.md), [ionic settling](docs/IonStudy.md) and [MR281](docs/Pairing.md) reports before using these results as benchmarks.
+
 **Development snapshot.** [Last published research preview 0.4.0](https://github.com/neomchain/HelioLoop-Device/releases/tag/v0.4.0) · [Development setup](docs/Development.md) · [Master handover](HELIOLOOP_MASTER_HANDOVER.txt) · [State](DEVELOPMENT_STATE.json) · [Task checklist](MASTER_TASK_CHECKLIST.md) · [Continuation prompt](NEXT_AGENT_PROMPT.txt)
 
 This branch adds [energy and depth dependent capture](docs/CaptureReview.md), [competing optical traps](docs/PhotoReview.md) and [measured tandem maps](docs/PortMaps.md). [Selective contacts](docs/SelectiveReview.md), [periodic transients](docs/Periodic.md) and [the source archive investigation](docs/Reconstruction.md) narrow the remaining discrepancies. [Three native builds](docs/checkpoints/README.md) reported 246 passes and five expected failures each.

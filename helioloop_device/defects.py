@@ -254,7 +254,10 @@ class ChargedSheet:
     def linearize(self, variables, q):
         """Eliminate one occupation by the Schur complement at frequency ω."""
         y = variables.reshape(-1, 3)[self.i : self.i + 2]
-        f = self.solve(y)[0]
+        return self._eliminate(y, q, self.solve(y)[0])
+
+    def _eliminate(self, y, q, f):
+        """Linearize one scalar kinetic coordinate at its steady state."""
         eps = 1e-25
         df, residual = self._kinetics(y, f + 1j * eps)
         rate = -df.imag / eps
