@@ -1,0 +1,5 @@
+{
+ "scope": "Exploratory after observing all five spectral tests. Use the unfiltered CISe J-V input and two EQE curves to predict the filtered CISe branch by linear photocurrent superposition with an unchanged injection branch. No parameter fit, offset from an observed discrepancy or model selection. Filtered J-V is only a comparator. Peak power of the four-terminal circuit adds the separate top power under a common 100 mW/cm2 convention. Shared illuminated area remains unverified.",
+ "limits":{"Jsc_mA_cm2":0.55,"Voc_V":0.015,"FF_pp":1.5,"PCE_pp":0.25},
+ "decision":"Use the existing four-terminal operating point tolerances. Report all four failures or successes and the maximum curve residual across the measured common power-generating domain. No external terminal reference is inferred from a sum of independent scans. Retain the prior absolute EQE comparison."
+}

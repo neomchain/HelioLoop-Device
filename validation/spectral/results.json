@@ -1,0 +1,167 @@
+{
+  "source_sha256_LF": "6e39957ecfbe29cad81b057cab0a4b5be294dc6ff8a7ecc45e9e49e330f498c7",
+  "iv": {
+    "si_bottom": {
+      "Jsc_mA_cm2": 15.83644,
+      "Voc_V": 0.6659412312467667,
+      "Pmax_mW_cm2": 7.4819941000000005,
+      "FF_percent": 70.94534369031528,
+      "current_positive_at_zero": false
+    },
+    "si_top": {
+      "Jsc_mA_cm2": 19.957199445887447,
+      "Voc_V": 1.0137600181587072,
+      "Pmax_mW_cm2": 15.511843645399999,
+      "FF_percent": 76.67056470146173,
+      "current_positive_at_zero": false
+    },
+    "si_alone": {
+      "Jsc_mA_cm2": 42.1499,
+      "Voc_V": 0.7033927498798654,
+      "Pmax_mW_cm2": 20.305469260378228,
+      "FF_percent": 68.48864819280645,
+      "current_positive_at_zero": false
+    },
+    "cise_bottom": {
+      "Jsc_mA_cm2": 13.93996,
+      "Voc_V": 0.5166219653001807,
+      "Pmax_mW_cm2": 5.086987040664707,
+      "FF_percent": 70.63602254000016,
+      "current_positive_at_zero": false
+    },
+    "cise_top": {
+      "Jsc_mA_cm2": 19.957199445887447,
+      "Voc_V": 1.0137600181587072,
+      "Pmax_mW_cm2": 15.511843645399999,
+      "FF_percent": 76.67056470146173,
+      "current_positive_at_zero": false
+    },
+    "cise_alone": {
+      "Jsc_mA_cm2": 41.24573,
+      "Voc_V": 0.5475845852188721,
+      "Pmax_mW_cm2": 15.135701722440885,
+      "FF_percent": 67.015050936609,
+      "current_positive_at_zero": false
+    },
+    "scan_ab": {
+      "Jsc_mA_cm2": 19.89543,
+      "Voc_V": 1.8725599845363858,
+      "Pmax_mW_cm2": 30.3420972,
+      "FF_percent": 81.44351832548357,
+      "current_positive_at_zero": true
+    },
+    "scan_cd": {
+      "Jsc_mA_cm2": 19.8945,
+      "Voc_V": 1.8709035482173344,
+      "Pmax_mW_cm2": 30.353831400000004,
+      "FF_percent": 81.55096232247678,
+      "current_positive_at_zero": true
+    }
+  },
+  "eqe": {
+    "eqe_acigs": {
+      "J_mA_cm2": 20.986554988665656,
+      "outside_support_if_unity_mA_cm2": 35.21478066667819,
+      "support_nm": [
+        300.0,
+        900.0
+      ],
+      "assumed_percent": true,
+      "out_of_range": 0
+    },
+    "eqe_cise_alone": {
+      "J_mA_cm2": 39.964511216616884,
+      "outside_support_if_unity_mA_cm2": 16.920964664834557,
+      "support_nm": [
+        300.0,
+        1400.0
+      ],
+      "assumed_percent": true,
+      "out_of_range": 0
+    },
+    "eqe_cise_bottom": {
+      "J_mA_cm2": 14.245996254774402,
+      "outside_support_if_unity_mA_cm2": 16.920964664834557,
+      "support_nm": [
+        300.0,
+        1400.0
+      ],
+      "assumed_percent": true,
+      "out_of_range": 0
+    },
+    "eqe_si": {
+      "J_mA_cm2": 19.69915427898819,
+      "outside_support_if_unity_mA_cm2": 22.623419260201462,
+      "support_nm": [
+        330.0,
+        1200.0
+      ],
+      "assumed_percent": true,
+      "out_of_range": 0
+    },
+    "eqe_pvsk": {
+      "J_mA_cm2": 19.955995997583067,
+      "outside_support_if_unity_mA_cm2": 22.623419260201462,
+      "support_nm": [
+        330.0,
+        1200.0
+      ],
+      "assumed_percent": true,
+      "out_of_range": 0
+    }
+  },
+  "tests": {
+    "scan_ab": {
+      "sources": [
+        "eqe_si",
+        "eqe_pvsk"
+      ],
+      "predicted_mA_cm2": 19.69915427898819,
+      "difference_mA_cm2": -0.196275721011812,
+      "numerical_pass": true
+    },
+    "scan_cd": {
+      "sources": [
+        "eqe_si",
+        "eqe_pvsk"
+      ],
+      "predicted_mA_cm2": 19.69915427898819,
+      "difference_mA_cm2": -0.1953457210118117,
+      "numerical_pass": true
+    },
+    "cise_top": {
+      "sources": [
+        "eqe_acigs"
+      ],
+      "predicted_mA_cm2": 20.986554988665656,
+      "difference_mA_cm2": 1.0293555427782088,
+      "numerical_pass": false
+    },
+    "cise_alone": {
+      "sources": [
+        "eqe_cise_alone"
+      ],
+      "predicted_mA_cm2": 39.964511216616884,
+      "difference_mA_cm2": -1.2812187833831175,
+      "numerical_pass": false
+    },
+    "cise_bottom": {
+      "sources": [
+        "eqe_cise_bottom"
+      ],
+      "predicted_mA_cm2": 14.245996254774402,
+      "difference_mA_cm2": 0.3060362547744031,
+      "numerical_pass": true
+    }
+  },
+  "four_terminal_sums_mW_cm2": {
+    "si": 22.9938377454,
+    "cise": 20.598830686064705
+  },
+  "all_numerical": false,
+  "provenance_gaps": [
+    "scan_ab and scan_cd topology, spectral calibration and association with Fig.4D are unconfirmed",
+    "CISe filtered EQE is estimated from transmission, not measured independently",
+    "Shared aperture and time-matched calibration of the separate 4T scans are unverified"
+  ]
+}

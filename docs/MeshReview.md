@@ -12,14 +12,14 @@ The [investigators' plan](../validation/doped/mesh_criteria.json) covers 16 case
 
 ## Observations
 
-The [archived results](../validation/doped/mesh_results.json) and [decimal tests](../tests/test_mesh_review.py) cover 3,684 rows. The independent reviewer supplied the test implementation and protocol before the review session ended at a usage limit. The integrating author ran that implementation, added assertions on the interval endpoints, repeated the analysis and wrote these findings. A second sign-off on interpretation remains pending.
+The [archived results](../validation/doped/mesh_results.json) and [decimal tests](../tests/test_mesh_review.py) cover 3,684 rows. The independent reviewer supplied the test implementation and protocol before the review session ended at a usage limit. The integrating author ran that implementation, added assertions on the interval endpoints, repeated the analysis and wrote these findings. The reviewer subsequently reran all four tests and independently confirmed the decisions, including two nonzero adaptive n-left selector effects within tolerance and a largest mean upper bound of 5.63 × 10⁻⁷.
 
 | Change | Pairs | Range of relative changes in signed Y | Decision at 10⁻⁴ |
 |---|---:|---:|---|
 | Select fixed instead of adaptive mesh | 8 | 0.00024119 to 0.00186576 | All miss |
 | Reverse the device and optical generation | 8 | 1.00018 to 1.01083 | All miss |
 | Exchange the bias reference at zero DC bias | 8 | 0 to 0.00001912 | All pass |
-| Reduce photon flux eightfold | 8 | 0.06275 to 0.87503 | Deliberate perturbation |
+| Reduce photon flux eightfold | 8 | 0.06275 to 0.87502 | Deliberate perturbation |
 
 Each decision holds over the entire rounding interval. The selector reverses the reported DC electron, hole and total signs within the 10⁻⁶ reversal bound. This comparison does not require exact bitwise identity. The AC response changes by less than the relative limit when switching selector. Exchanging the physical stack affects Y by orders of magnitude more than either a grid or selector change. Neither intervention alone explains the orientation discrepancy.
 

@@ -1,0 +1,42 @@
+{
+  "prediction": {
+    "Jsc_mA_cm2": 15.527215038157523,
+    "Voc_V": 0.4826349118621054,
+    "Pmax_mW_cm2": 4.939520364118283,
+    "FF_percent": 65.91321247418193,
+    "current_positive_at_zero": false
+  },
+  "observation": {
+    "Jsc_mA_cm2": 13.93996,
+    "Voc_V": 0.5166219653001807,
+    "Pmax_mW_cm2": 5.086987040664707,
+    "FF_percent": 70.63602254000016,
+    "current_positive_at_zero": false
+  },
+  "constant_shift_conditions": {
+    "Jsc_interval_mA_cm2": [
+      26.755770000000002,
+      27.855770000000003
+    ],
+    "Voc_interval_mA_cm2": [
+      8.092218012010303,
+      20.09775138883668
+    ],
+    "minimum_gap_mA_cm2": 6.658018611163321
+  },
+  "predicted_sum_mW_cm2": 20.451364009518283,
+  "observed_sum_mW_cm2": 20.598830686064705,
+  "max_abs_curve_mA_cm2": 7.025364399345979,
+  "difference": {
+    "Jsc_mA_cm2": 1.5872550381575241,
+    "Voc_V": -0.03398705343807529,
+    "FF_pp": -4.722810065818223,
+    "PCE_pp": -0.14746667654642387
+  },
+  "pass": {
+    "Jsc_mA_cm2": false,
+    "Voc_V": false,
+    "FF_pp": false,
+    "PCE_pp": true
+  }
+}

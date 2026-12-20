@@ -1,0 +1,37 @@
+[
+  {
+    "doi": "10.5281/zenodo.24201181",
+    "title": "Experimental Dataset for Tandem solar cells based on Si and stable Cu(In,Ga)S2 with efficiency beyond the bottom cell",
+    "authors": [
+      "Kaur, Kulwinder"
+    ],
+    "license": "cc-by-4.0",
+    "name": "Main manuscript Figures data.xlsx",
+    "url": "https://zenodo.org/api/records/24201181/files/Main%20manuscript%20Figures%20data.xlsx/content",
+    "sha256": "20161f1f301b71c4e83ab9387d029f37a130053ae5f29995454d428af57a83ec"
+  },
+  {
+    "doi": "10.5281/zenodo.24201181",
+    "title": "Experimental Dataset for Tandem solar cells based on Si and stable Cu(In,Ga)S2 with efficiency beyond the bottom cell",
+    "authors": [
+      "Kaur, Kulwinder"
+    ],
+    "license": "cc-by-4.0",
+    "name": "Figures Data Supplementary Material.xlsx",
+    "url": "https://zenodo.org/api/records/24201181/files/Figures%20Data%20Supplementary%20Material.xlsx/content",
+    "sha256": "89c9f5a1212022ac6f0dc58267222175aed85be69a1bf0513cd2dec2c8dbe1dc"
+  },
+  {
+    "doi": "10.5281/zenodo.24419766",
+    "title": "Bridging soft and rigid lattices for durable, lightweight perovskite-silicon tandem solar cells",
+    "authors": [
+      "Zhuang, Xinmeng",
+      "Zhongyang, Zhang",
+      "Chen, Yihua"
+    ],
+    "license": "cc-by-4.0",
+    "name": "Fig.4.xlsx",
+    "url": "https://zenodo.org/api/records/24419766/files/Fig.4.xlsx/content",
+    "sha256": "7e5e2bafc23bc453cdd4d1ccaddfb2f25d03ccf0c3198c0bf43e7cdfcea4766d"
+  }
+]
