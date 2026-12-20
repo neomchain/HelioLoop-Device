@@ -1,0 +1,16 @@
+{
+  "scope": "Paired DC and spatial AC from one zero-bias C-f sweep at 300 K, final point 100 kHz for six original homojunctions and their reflections. Set before paired collection. Prior silicon AC and the original C, G, dark and selective discrepancies known. No change to frozen controls.",
+  "thermal_voltage_V": 0.0259,
+  "drive_error_max_absolute": 0.0001,
+  "psi_max_absolute": 0.000001,
+  "terminal_relative_to_signed_Y": 0.000001,
+  "native_C_absolute_nF_cm2": 0.30,
+  "native_G_absolute_S_cm2": 0.0001,
+  "mirror_Y_relative": 0.0001,
+  "hypotheses": {
+    "physical": [[0, 0], [1, 1]],
+    "fixed_right_hole": [[0, 0], [1, 0]]
+  },
+  "rounding": "Use half of each last printed place, including density, electrostatic and quasi-Fermi components and carrier currents. Use rectangular component bounds and Euclidean complex norm. An absent exponent on zero scientific entries leaves unresolved precision. Require upper bound inside limit for compatibility and lower bound outside limit for incompatibility. Report channel and combined results separately. Exact input parameters and SI q assumed. Do not infer code internals.",
+  "decision": "Require all four compatible channels, correct potential normalization, terminal consistency with inverse Z and replication of the original C and G at original absolute limits. Independently test mirror complex Y using the larger magnitude as denominator. Report exact C and G differences. Keep unresolved minority channels even if majority channels agree."
+}

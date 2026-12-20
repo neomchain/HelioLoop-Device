@@ -1,0 +1,12 @@
+{
+  "scope": "Follow-up after the 80 to 160 mesh misses. Test the original flat contacts and the largest work-function perturbation with mirrors. All seven frequencies remain. The original miss must be preserved.",
+  "cases": ["flat", "flatmirror", "barrier", "barriermirror"],
+  "cells_per_layer": [160, 320, 640],
+  "max_relative_step": 0.0001,
+  "minimum_step_ratio": 3.5,
+  "maximum_step_ratio": 4.5,
+  "physical_sweep_relative": 0.0001,
+  "diagnostic_sweep_relative": 0.005,
+  "face_spread_S_cm2": 1e-8,
+  "interpretation": "Report 160 to 320 and 320 to 640 normalized steps, their ratio, and native disagreements at 640. No extrapolated point can pass the original threshold."
+}

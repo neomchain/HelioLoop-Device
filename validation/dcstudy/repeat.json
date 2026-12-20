@@ -1,0 +1,4 @@
+{
+  "scope": "Prospective follow-up after SI perovskite failed the initial collocation repeat at upper bias. Preserve all original comparisons. On any control failing the collocation repeat, run one more tenfold residual refinement, compare the last two collocation values at the original repeat limits and the finest volume grid at the original mesh limits.",
+  "residual": 0.000001
+}

@@ -1,0 +1,732 @@
+{
+  "silicon": {
+    "si": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.03641160182850091,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 218,
+            "minimum_cm3": 2574709370.4101114,
+            "max_rms_residual": 9.832812501745071e-05,
+            "bc_residual": 1.6322165841131664e-11
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 328.5558433604046,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 266,
+            "minimum_cm3": 53180253418490.71,
+            "max_rms_residual": 8.828782993490432e-05,
+            "bc_residual": 6.792788553866558e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.03641160219616951,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 444,
+            "minimum_cm3": 2573931005.7846117,
+            "max_rms_residual": 9.94606403982575e-06,
+            "bc_residual": 8.107313431704455e-12
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 328.55585205444345,
+            "spread_A_cm2": 5.684341886080802e-14,
+            "nodes": 548,
+            "minimum_cm3": 53180249226844.6,
+            "max_rms_residual": 9.886801511582106e-06,
+            "bc_residual": 4.661160346586257e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 3.6766860389558786e-10,
+          "end_relative": 2.646137270059267e-08,
+          "pass": true
+        }
+      }
+    ],
+    "legacy-25.9mV": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.036411164205363666,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 217,
+            "minimum_cm3": 2576174434.6219697,
+            "max_rms_residual": 9.968853407514102e-05,
+            "bc_residual": 6.1245106208751565e-12
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 333.36094295693414,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 265,
+            "minimum_cm3": 53958709818440.01,
+            "max_rms_residual": 8.870708422257633e-05,
+            "bc_residual": 7.844391802791506e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.03641116458332762,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 445,
+            "minimum_cm3": 2575371793.2491117,
+            "max_rms_residual": 9.928650293667035e-06,
+            "bc_residual": 8.679335028460855e-12
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 333.3609502432367,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 549,
+            "minimum_cm3": 53958705567399.38,
+            "max_rms_residual": 9.822910377200308e-06,
+            "bc_residual": 4.575895218295045e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 3.779639518031175e-10,
+          "end_relative": 2.185709676752918e-08,
+          "pass": true
+        }
+      }
+    ]
+  },
+  "silicon-dark": {
+    "si": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": 3.958484584848044e-10,
+            "spread_A_cm2": 1.1890721305449773e-24,
+            "nodes": 218,
+            "minimum_cm3": 453.3131393198786,
+            "max_rms_residual": 9.825691441647517e-05,
+            "bc_residual": 7.717353201975395e-12
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 328.53591795312025,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 266,
+            "minimum_cm3": 53161362620460.5,
+            "max_rms_residual": 8.827564947981827e-05,
+            "bc_residual": 2.4158453015843406e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": 7.275556283030487e-11,
+            "spread_A_cm2": 8.18133324603229e-24,
+            "nodes": 443,
+            "minimum_cm3": 447.8012409214998,
+            "max_rms_residual": 9.946043025865535e-06,
+            "bc_residual": 1.800004088622501e-12
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 328.53592664722646,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 548,
+            "minimum_cm3": 53161358428760.73,
+            "max_rms_residual": 9.885117528778235e-06,
+            "bc_residual": 6.508571459562518e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 3.2309289565449957e-10,
+          "end_relative": 2.6463182588126122e-08,
+          "pass": true
+        }
+      }
+    ],
+    "legacy-25.9mV": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": 4.096121634168316e-10,
+            "spread_A_cm2": 2.68833699079734e-24,
+            "nodes": 217,
+            "minimum_cm3": 491.08656846035586,
+            "max_rms_residual": 9.968943412768805e-05,
+            "bc_residual": 5.223135671172762e-12
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 333.3406990419262,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 265,
+            "minimum_cm3": 53939738732267.62,
+            "max_rms_residual": 8.869487581837959e-05,
+            "bc_residual": 6.252776074688882e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": 7.556690596073372e-11,
+            "spread_A_cm2": 5.557619740590655e-24,
+            "nodes": 443,
+            "minimum_cm3": 485.2080751935608,
+            "max_rms_residual": 9.998399540194277e-06,
+            "bc_residual": 9.841484097424265e-13
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 333.34070632805896,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 549,
+            "minimum_cm3": 53939734481155.38,
+            "max_rms_residual": 9.821211985976199e-06,
+            "bc_residual": 1.2221335055073723e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 3.3404525745609787e-10,
+          "end_relative": 2.185791479519781e-08,
+          "pass": true
+        }
+      }
+    ]
+  },
+  "silicon-half-flux": {
+    "si": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.018205511499676464,
+            "spread_A_cm2": 1.0408340855860843e-17,
+            "nodes": 218,
+            "minimum_cm3": 1287357502.8946095,
+            "max_rms_residual": 9.829250738810455e-05,
+            "bc_residual": 1.1535761929026833e-11
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 328.545880933132,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 266,
+            "minimum_cm3": 53170807915691.68,
+            "max_rms_residual": 8.828173668029315e-05,
+            "bc_residual": 4.206412995699793e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.0182055118430327,
+            "spread_A_cm2": 1.0408340855860843e-17,
+            "nodes": 443,
+            "minimum_cm3": 1287352192.1150284,
+            "max_rms_residual": 9.946054087733505e-06,
+            "bc_residual": 8.237459325766139e-12
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 328.5458896272063,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 548,
+            "minimum_cm3": 53170803724018.56,
+            "max_rms_residual": 9.885959433830436e-06,
+            "bc_residual": 8.15703060652595e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 3.4335623580461494e-10,
+          "end_relative": 2.6462282871620573e-08,
+          "pass": true
+        }
+      }
+    ],
+    "legacy-25.9mV": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.018205293181170847,
+            "spread_A_cm2": 1.0408340855860843e-17,
+            "nodes": 217,
+            "minimum_cm3": 1288090764.2719407,
+            "max_rms_residual": 9.968898412202507e-05,
+            "bc_residual": 1.2060685783410463e-11
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 333.35082127849955,
+            "spread_A_cm2": 5.684341886080802e-14,
+            "nodes": 265,
+            "minimum_cm3": 53949224173058.125,
+            "max_rms_residual": 8.870097711758881e-05,
+            "bc_residual": 4.661160346586257e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.018205293535347226,
+            "spread_A_cm2": 1.0408340855860843e-17,
+            "nodes": 443,
+            "minimum_cm3": 1288085150.0957122,
+            "max_rms_residual": 9.999309080912813e-06,
+            "bc_residual": 1.0025234115085269e-11
+          },
+          {
+            "voltage_V": 0.78,
+            "current_A_cm2": 333.3508285647187,
+            "spread_A_cm2": 1.1368683772161603e-13,
+            "nodes": 549,
+            "minimum_cm3": 53949219921981.56,
+            "max_rms_residual": 9.822061058580138e-06,
+            "bc_residual": 1.8474111129762605e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 3.5417637919699096e-10,
+          "end_relative": 2.185751026946029e-08,
+          "pass": true
+        }
+      }
+    ]
+  },
+  "cdte": {
+    "si": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.023524920191295363,
+            "spread_A_cm2": 1.734723475976807e-17,
+            "nodes": 228,
+            "minimum_cm3": 43697950.57293229,
+            "max_rms_residual": 9.932181104651901e-05,
+            "bc_residual": 2.09531003658725e-12
+          },
+          {
+            "voltage_V": 1.1,
+            "current_A_cm2": 6.15683961880574,
+            "spread_A_cm2": 2.6645352591003757e-15,
+            "nodes": 289,
+            "minimum_cm3": 444051046951.7411,
+            "max_rms_residual": 8.030529771502121e-05,
+            "bc_residual": 3.6926017799032707e-13
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.023524919433612585,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 435,
+            "minimum_cm3": 43697950.160048015,
+            "max_rms_residual": 9.811932906770404e-06,
+            "bc_residual": 6.077457981312762e-12
+          },
+          {
+            "voltage_V": 1.1,
+            "current_A_cm2": 6.156837670296202,
+            "spread_A_cm2": 2.6645352591003757e-15,
+            "nodes": 530,
+            "minimum_cm3": 444050965616.70337,
+            "max_rms_residual": 9.844645929873708e-06,
+            "bc_residual": 5.2944315598324465e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 7.576827776301087e-10,
+          "end_relative": 3.164789526804997e-07,
+          "pass": true
+        }
+      }
+    ],
+    "legacy-25.9mV": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.023524658605641693,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 229,
+            "minimum_cm3": 43717982.99374554,
+            "max_rms_residual": 9.905425137690523e-05,
+            "bc_residual": 5.422363946738784e-12
+          },
+          {
+            "voltage_V": 1.1,
+            "current_A_cm2": 6.304246535996976,
+            "spread_A_cm2": 2.6645352591003757e-15,
+            "nodes": 289,
+            "minimum_cm3": 454213102343.48663,
+            "max_rms_residual": 8.035488221956349e-05,
+            "bc_residual": 9.749978602258125e-13
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.023524657846089956,
+            "spread_A_cm2": 2.42861286636753e-17,
+            "nodes": 435,
+            "minimum_cm3": 43717982.59386739,
+            "max_rms_residual": 9.823029383956752e-06,
+            "bc_residual": 1.558098094989191e-11
+          },
+          {
+            "voltage_V": 1.1,
+            "current_A_cm2": 6.304244585761922,
+            "spread_A_cm2": 2.6645352591003757e-15,
+            "nodes": 530,
+            "minimum_cm3": 454213019642.3383,
+            "max_rms_residual": 9.852620712178693e-06,
+            "bc_residual": 4.420463994847523e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 7.595517374781036e-10,
+          "end_relative": 3.0935269514353506e-07,
+          "pass": true
+        }
+      }
+    ]
+  },
+  "cigs": {
+    "si": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.02347918172258062,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 215,
+            "minimum_cm3": 44287491.67823861,
+            "max_rms_residual": 9.894235344868888e-05,
+            "bc_residual": 1.0423065188724934e-11
+          },
+          {
+            "voltage_V": 0.9,
+            "current_A_cm2": 26.292512141698275,
+            "spread_A_cm2": 1.0658141036401503e-14,
+            "nodes": 261,
+            "minimum_cm3": 3259059206385.6504,
+            "max_rms_residual": 7.972146165276515e-05,
+            "bc_residual": 3.652189661806915e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.02347918179353275,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 443,
+            "minimum_cm3": 44287493.10369014,
+            "max_rms_residual": 9.977235289277026e-06,
+            "bc_residual": 2.5355481603206442e-12
+          },
+          {
+            "voltage_V": 0.9,
+            "current_A_cm2": 26.29251042224213,
+            "spread_A_cm2": 1.0658141036401503e-14,
+            "nodes": 548,
+            "minimum_cm3": 3259059087634.882,
+            "max_rms_residual": 9.794013533187467e-06,
+            "bc_residual": 9.166001291305292e-13
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 7.09521330577445e-11,
+          "end_relative": 6.539718406786063e-08,
+          "pass": true
+        }
+      }
+    ],
+    "legacy-25.9mV": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.023478683746706294,
+            "spread_A_cm2": 2.42861286636753e-17,
+            "nodes": 215,
+            "minimum_cm3": 44317331.32618063,
+            "max_rms_residual": 9.878810293659142e-05,
+            "bc_residual": 1.4579372431544613e-11
+          },
+          {
+            "voltage_V": 0.9,
+            "current_A_cm2": 26.600959481040157,
+            "spread_A_cm2": 1.4210854715202004e-14,
+            "nodes": 261,
+            "minimum_cm3": 3297173001657.728,
+            "max_rms_residual": 7.995776919605134e-05,
+            "bc_residual": 5.265121671982342e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.023478683820105803,
+            "spread_A_cm2": 2.42861286636753e-17,
+            "nodes": 443,
+            "minimum_cm3": 44317332.7506044,
+            "max_rms_residual": 9.971489487062031e-06,
+            "bc_residual": 6.3290761520562455e-12
+          },
+          {
+            "voltage_V": 0.9,
+            "current_A_cm2": 26.600957754969453,
+            "spread_A_cm2": 1.4210854715202004e-14,
+            "nodes": 547,
+            "minimum_cm3": 3297172882677.011,
+            "max_rms_residual": 9.822521004639203e-06,
+            "bc_residual": 7.133849067031406e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 7.33995086932282e-11,
+          "end_relative": 6.488753973280527e-08,
+          "pass": true
+        }
+      }
+    ]
+  },
+  "perovskite": {
+    "si": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.017492929425402974,
+            "spread_A_cm2": 1.734723475976807e-17,
+            "nodes": 191,
+            "minimum_cm3": 534243.0625188894,
+            "max_rms_residual": 9.999666077510633e-05,
+            "bc_residual": 1.0604288280813279e-11
+          },
+          {
+            "voltage_V": 1.25,
+            "current_A_cm2": 0.18081045181385144,
+            "spread_A_cm2": 5.551115123125783e-17,
+            "nodes": 228,
+            "minimum_cm3": 51036456484.872925,
+            "max_rms_residual": 8.617937515208235e-05,
+            "bc_residual": 8.170610021895897e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.017492928349302102,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 333,
+            "minimum_cm3": 534243.1838326058,
+            "max_rms_residual": 9.835739054059857e-06,
+            "bc_residual": 1.2554651762641811e-11
+          },
+          {
+            "voltage_V": 1.25,
+            "current_A_cm2": 0.18080854304871463,
+            "spread_A_cm2": 2.7755575615628914e-17,
+            "nodes": 423,
+            "minimum_cm3": 51035868567.673,
+            "max_rms_residual": 8.635105380657877e-06,
+            "bc_residual": 7.810946334174673e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 1.0761008716053677e-09,
+          "end_relative": 1.0556830471752981e-05,
+          "pass": false
+        }
+      },
+      {
+        "requested": 1e-06,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.017492927085717546,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 737,
+            "minimum_cm3": 534243.1842131607,
+            "max_rms_residual": 9.983839513905347e-07,
+            "bc_residual": 6.281669628904751e-12
+          },
+          {
+            "voltage_V": 1.25,
+            "current_A_cm2": 0.18080853539407624,
+            "spread_A_cm2": 5.551115123125783e-17,
+            "nodes": 1007,
+            "minimum_cm3": 51035866078.577126,
+            "max_rms_residual": 9.739116186419126e-07,
+            "bc_residual": 8.852224508970608e-13
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 1.2635845564323844e-09,
+          "end_relative": 4.233560312115092e-08,
+          "pass": true
+        }
+      }
+    ],
+    "legacy-25.9mV": [
+      {
+        "requested": 0.0001,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.017492545456610786,
+            "spread_A_cm2": 1.734723475976807e-17,
+            "nodes": 191,
+            "minimum_cm3": 534887.402786942,
+            "max_rms_residual": 9.926920128743824e-05,
+            "bc_residual": 8.590766986671383e-13
+          },
+          {
+            "voltage_V": 1.25,
+            "current_A_cm2": 0.18498486814713144,
+            "spread_A_cm2": 8.326672684688674e-17,
+            "nodes": 228,
+            "minimum_cm3": 52158073349.57151,
+            "max_rms_residual": 8.616942441578589e-05,
+            "bc_residual": 8.807697626789235e-12
+          }
+        ],
+        "spread_pass": true
+      },
+      {
+        "requested": 1e-05,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.017492544381979343,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 333,
+            "minimum_cm3": 534887.5244751777,
+            "max_rms_residual": 9.78986078773247e-06,
+            "bc_residual": 1.22703097682475e-11
+          },
+          {
+            "voltage_V": 1.25,
+            "current_A_cm2": 0.1849829114606361,
+            "spread_A_cm2": 5.551115123125783e-17,
+            "nodes": 423,
+            "minimum_cm3": 52157470077.34005,
+            "max_rms_residual": 8.640692882298517e-06,
+            "bc_residual": 2.3886101430115048e-12
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 1.074631442860019e-09,
+          "end_relative": 1.057766082218132e-05,
+          "pass": false
+        }
+      },
+      {
+        "requested": 1e-06,
+        "points": [
+          {
+            "voltage_V": 0.0,
+            "current_A_cm2": -0.01749254311864511,
+            "spread_A_cm2": 2.0816681711721685e-17,
+            "nodes": 736,
+            "minimum_cm3": 534887.5248692676,
+            "max_rms_residual": 9.991630992032983e-07,
+            "bc_residual": 1.6780708766983565e-11
+          },
+          {
+            "voltage_V": 1.25,
+            "current_A_cm2": 0.18498290376747634,
+            "spread_A_cm2": 8.326672684688674e-17,
+            "nodes": 1006,
+            "minimum_cm3": 52157467589.05954,
+            "max_rms_residual": 9.748238053772151e-07,
+            "bc_residual": 9.589828930955946e-13
+          }
+        ],
+        "spread_pass": true,
+        "repeat": {
+          "short_A_cm2": 1.263334232365354e-09,
+          "end_relative": 4.158849071566274e-08,
+          "pass": true
+        }
+      }
+    ]
+  }
+}

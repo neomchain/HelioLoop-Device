@@ -1,0 +1,1212 @@
+{
+  "archive_sha256_LF": "61bcd060e2160fc2b711651296ea4d2cad9833b58a2d48c034fd35c31ddf80c4",
+  "frequency_Hz": 1000000.0,
+  "cases": {
+    "fast": {
+      "contact_density_cm3": [
+        [
+          196222730262.47665,
+          196222730262.48154
+        ],
+        [
+          196222730262.47665,
+          196222730262.48154
+        ]
+      ],
+      "real": [
+        [
+          4.9390956664407265e-08,
+          -4.4828946775464576e-07
+        ],
+        [
+          1.0000002000385875,
+          1.3448821917187747e-07
+        ]
+      ],
+      "imag": [
+        [
+          3.8747456616970536e-08,
+          -4.7230620455682566e-07
+        ],
+        [
+          -1.330206054925861e-08,
+          9.884089283161812e-08
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.072192958217443e-07,
+          7.071080183884255e-07
+        ],
+        [
+          7.072192857187303e-07,
+          7.071080185364823e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        2.6501200393580505e-07,
+        2.6501200393580505e-07
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        3.3301061279530135e-08,
+        6.348573074489725e-09
+      ],
+      "sum_magnitudes_over_total": [
+        1.3343679570021159,
+        1.341602167763217
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999991584037672,
+          "upper": 1.0000005726198042,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.3582889439096033e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "slow": {
+      "contact_density_cm3": [
+        [
+          196222730262.47665,
+          196222730262.48154
+        ],
+        [
+          196222730262.47665,
+          196222730262.48154
+        ]
+      ],
+      "real": [
+        [
+          4.6562405011496555e-05,
+          -3.2059778790494847e-07
+        ],
+        [
+          0.9999537778132002,
+          1.948622027124567e-07
+        ]
+      ],
+      "imag": [
+        [
+          -5.196817003521323e-07,
+          1.6358112427446864e-06
+        ],
+        [
+          -5.878184513783118e-08,
+          1.6528955779741838e-06
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          8.273483821498218e-07,
+          7.083447739519357e-07
+        ],
+        [
+          8.273484018989038e-07,
+          7.083447973338114e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        2.544818694644967e-07,
+        2.544818694644967e-07
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        5.515495040331392e-09,
+        2.93818512542738e-08
+      ],
+      "sum_magnitudes_over_total": [
+        1.074783877572571,
+        1.0811426232763037
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999990967943659,
+          "upper": 1.0000005134839607,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 4.573795661550182e-05,
+          "upper": 4.739265337980146e-05,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "medium": {
+      "contact_density_cm3": [
+        [
+          196222730262.47665,
+          196222730262.48154
+        ],
+        [
+          196222730262.47665,
+          196222730262.48154
+        ]
+      ],
+      "real": [
+        [
+          1.912167514644958e-05,
+          -1.1485373877768388e-07
+        ],
+        [
+          0.9999808212792793,
+          2.556711652008665e-08
+        ]
+      ],
+      "imag": [
+        [
+          -3.35142759548936e-07,
+          4.4152246524674366e-09
+        ],
+        [
+          1.0288835328907614e-07,
+          4.957902237060115e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.184541666118291e-07,
+          7.072305111682298e-07
+        ],
+        [
+          7.184541683201058e-07,
+          7.072305208529217e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        2.387541174849709e-08,
+        2.387541174849709e-08
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        6.486537832557467e-09,
+        9.58031940872571e-09
+      ],
+      "sum_magnitudes_over_total": [
+        1.2561461489974575,
+        1.2631634697052447
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999992672024854,
+          "upper": 1.0000006816635272,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 1.846054253365194e-05,
+          "upper": 1.989745087029215e-05,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "reversebias": {
+      "contact_density_cm3": [
+        [
+          196222730262.47665,
+          196222730262.48154
+        ],
+        [
+          196222730262.47665,
+          196222730262.48154
+        ]
+      ],
+      "real": [
+        [
+          4.9390956664407265e-08,
+          -4.4828946775464576e-07
+        ],
+        [
+          1.0000002000385875,
+          1.3448821917187747e-07
+        ]
+      ],
+      "imag": [
+        [
+          3.8747456616970536e-08,
+          -4.7230620455682566e-07
+        ],
+        [
+          -1.330206054925861e-08,
+          9.884089283161812e-08
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.072192958217443e-07,
+          7.071080183884255e-07
+        ],
+        [
+          7.072192857187303e-07,
+          7.071080185364823e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        2.6501200393580505e-07,
+        2.6501200393580505e-07
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        3.3301061279530135e-08,
+        6.348573074489725e-09
+      ],
+      "sum_magnitudes_over_total": [
+        1.3343679570021159,
+        1.341602167763217
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999991584037672,
+          "upper": 1.0000005726198042,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.3582889439096033e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "pfilm": {
+      "contact_density_cm3": [
+        [
+          38503358.389153026,
+          1000000038503358.4
+        ],
+        [
+          38503358.389153026,
+          1000000038503358.4
+        ]
+      ],
+      "real": [
+        [
+          3.3298285557039134e-07,
+          -4.3179594476776137e-10
+        ],
+        [
+          0.9999997246300715,
+          -1.2741984111320795e-09
+        ]
+      ],
+      "imag": [
+        [
+          4.458151205184577e-07,
+          -6.046293431396409e-08
+        ],
+        [
+          -1.8683723417145791e-07,
+          -6.923276969024871e-08
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.076807064927602e-07,
+          7.0710700187931e-07
+        ],
+        [
+          7.076807064927602e-07,
+          7.071089881172715e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        1.8705173527934794e-07,
+        3.9749393429209997e-07
+      ],
+      "endpoint_imbalance_S_cm2": 3.861003878989261e-08,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        1.2073536684309438e-08,
+        5.709580943159274e-09
+      ],
+      "sum_magnitudes_over_total": [
+        1.0001049195944374,
+        14.241402872752122
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999992941652126,
+          "upper": 1.0000007083831888,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.264123609032364e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "nfilm": {
+      "contact_density_cm3": [
+        [
+          1000000038503358.4,
+          38503358.389153026
+        ],
+        [
+          1000000038503358.4,
+          38503358.389153026
+        ]
+      ],
+      "real": [
+        [
+          6.312317447510624e-07,
+          2.977323080539882e-07
+        ],
+        [
+          0.9999993687682552,
+          -3.574509527770849e-07
+        ]
+      ],
+      "imag": [
+        [
+          1.548288654225462e-08,
+          -4.907941396433957e-07
+        ],
+        [
+          -1.548198776498251e-08,
+          1.0212169877474544e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.073274884758423e-07,
+          7.071079274277004e-07
+        ],
+        [
+          7.073274884758423e-07,
+          7.071130855317019e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        4.592034757163525e-08,
+        4.592034757163525e-08
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        1.3958379254870937e-07,
+        1.30953492680531e-07
+      ],
+      "sum_magnitudes_over_total": [
+        1.0004143580415117,
+        1.0004143584412555
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999996503378724,
+          "upper": 1.0000010645640436,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.3387490872172464e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "flat": {
+      "contact_density_cm3": [
+        [
+          1.0000000000000048e+17,
+          482.93585524920013
+        ],
+        [
+          4829.3585524896935,
+          1.0000000000004828e+16
+        ]
+      ],
+      "real": [
+        [
+          8.539227017587333e-13,
+          -8.63246989014456e-11
+        ],
+        [
+          0.9999989969692963,
+          -2.113004226972371e-11
+        ]
+      ],
+      "imag": [
+        [
+          -3.7596422717521486e-17,
+          -3.5820306546233464e-07
+        ],
+        [
+          -4.707242234533302e-07,
+          4.2413607063126917e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.071067811867681e-07,
+          7.071068268846958e-07
+        ],
+        [
+          7.075684309245433e-07,
+          7.071070018594582e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        1.273248617124468,
+        0.048145555762494054
+      ],
+      "endpoint_imbalance_S_cm2": 3.069861963161909e-06,
+      "imbalance_lower_bound_S_cm2": 3.069859839600133e-06,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.577846689983857e-16,
+        1.444066688370923e-08
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000009999312192,
+        1440330.1209984643
+      ],
+      "terminal_consistency": false,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999992929142181,
+          "upper": 1.0000007071282218,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 4.004261029718539e-07,
+          "upper": 1.8155629648209405e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": false
+        }
+      }
+    },
+    "flatmirror": {
+      "contact_density_cm3": [
+        [
+          4829.3585524896935,
+          1.0000000000004828e+16
+        ],
+        [
+          1.0000000000000048e+17,
+          482.93585524920013
+        ]
+      ],
+      "real": [
+        [
+          5.891723257097498e-07,
+          -3.5298904502668395e-11
+        ],
+        [
+          1.0000000000032083,
+          1.764153060278648e-07
+        ]
+      ],
+      "imag": [
+        [
+          1.0999287008987737e-07,
+          -3.243657964866744e-07
+        ],
+        [
+          3.243657964868295e-08,
+          2.3645685238578195e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.075684309245433e-07,
+          7.071068032558215e-07
+        ],
+        [
+          7.071067833934748e-07,
+          7.071118074920373e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        4.9701080842801384e-08,
+        4.9701080842801384e-08
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.272462107033826e-10,
+        2.203290564043439e-11
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000110557157316,
+        1.0000011121758103
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999991164729145,
+          "upper": 1.0000005306965294,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.3069201313916765e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "leftfixed": {
+      "contact_density_cm3": [
+        [
+          1.0000000000032075e+17,
+          482.9358552476529
+        ],
+        [
+          4829.3585524896935,
+          1.0000000000004828e+16
+        ]
+      ],
+      "real": [
+        [
+          7.762933084917345e-13,
+          -8.632468597762674e-11
+        ],
+        [
+          0.9999989969692963,
+          -2.113004226972371e-11
+        ]
+      ],
+      "imag": [
+        [
+          -3.7519477393531375e-17,
+          -3.58202936222528e-07
+        ],
+        [
+          -4.707242234533302e-07,
+          4.2413607063126917e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.071067811867682e-07,
+          7.071068268895869e-07
+        ],
+        [
+          7.075684309245433e-07,
+          7.071070018594582e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        1.0771558229302394,
+        0.043315075132585736
+      ],
+      "endpoint_imbalance_S_cm2": 2.5896518622660124e-06,
+      "imbalance_lower_bound_S_cm2": 2.5896497387042367e-06,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.574502330904821e-16,
+        1.443985221190064e-08
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000009757705386,
+        1440330.12446485
+      ],
+      "terminal_consistency": false,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999992929142181,
+          "upper": 1.0000007071282218,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 4.004261029718539e-07,
+          "upper": 1.8155629648209405e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": false
+        }
+      }
+    },
+    "leftfixedmirror": {
+      "contact_density_cm3": [
+        [
+          4829.3585524896935,
+          1.0000000000004828e+16
+        ],
+        [
+          1.0000000000032075e+17,
+          482.9358552476529
+        ]
+      ],
+      "real": [
+        [
+          5.904647352502485e-07,
+          -3.5298904502668395e-11
+        ],
+        [
+          1.0000000000032083,
+          1.764153060220228e-07
+        ]
+      ],
+      "imag": [
+        [
+          1.0999287008987737e-07,
+          -3.243657964866744e-07
+        ],
+        [
+          3.2436579648579066e-08,
+          2.3645685233848533e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.075684309245433e-07,
+          7.071068032558215e-07
+        ],
+        [
+          7.071067833939177e-07,
+          7.071118077184644e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        3.1642309756341344e-08,
+        3.1642309756341344e-08
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.2723403227056835e-10,
+        2.2105152761037927e-11
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000110557176518,
+        1.0000011121758103
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999991164729142,
+          "upper": 1.0000005306965296,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.3081906375109754e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "rightfixed": {
+      "contact_density_cm3": [
+        [
+          1.0000000000000048e+17,
+          482.93585524920013
+        ],
+        [
+          4829.358552434697,
+          1.0000000000118722e+16
+        ]
+      ],
+      "real": [
+        [
+          8.539227017587333e-13,
+          -8.632468597735019e-11
+        ],
+        [
+          0.9999989956769935,
+          -2.1130042269483056e-11
+        ]
+      ],
+      "imag": [
+        [
+          -3.755649578397216e-17,
+          -3.5820293622138045e-07
+        ],
+        [
+          -4.7072422261598733e-07,
+          4.241360706606066e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.071067811867681e-07,
+          7.071068268846958e-07
+        ],
+        [
+          7.075685599438149e-07,
+          7.071070018946209e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        1.2726672811990927,
+        0.0480834139718329
+      ],
+      "endpoint_imbalance_S_cm2": 3.069828957528972e-06,
+      "imbalance_lower_bound_S_cm2": 3.069826833976847e-06,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.5751914386473577e-16,
+        2.0495131468454802e-10
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000009710899416,
+        1440360.8841472669
+      ],
+      "terminal_consistency": false,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999992929142181,
+          "upper": 1.0000007071282218,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 4.0159598836139524e-07,
+          "upper": 1.816733108249025e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": false
+        }
+      }
+    },
+    "rightfixedmirror": {
+      "contact_density_cm3": [
+        [
+          4829.358552434697,
+          1.0000000000118722e+16
+        ],
+        [
+          1.0000000000000048e+17,
+          482.93585524920013
+        ]
+      ],
+      "real": [
+        [
+          5.891722191942589e-07,
+          -3.5298904502266366e-11
+        ],
+        [
+          1.0000000000032083,
+          1.764153060278648e-07
+        ]
+      ],
+      "imag": [
+        [
+          1.0999287053525407e-07,
+          -3.243657964829802e-07
+        ],
+        [
+          3.243657964868295e-08,
+          2.3645685238578195e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.075685592204092e-07,
+          7.071068032602498e-07
+        ],
+        [
+          7.071067833934748e-07,
+          7.071118074920373e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        4.970108028550118e-08,
+        4.970108028550118e-08
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.272462107033826e-10,
+        2.2394224550930346e-11
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000110557157316,
+        1.0000011121758106
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999991164729145,
+          "upper": 1.0000005306965294,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.3069201550628436e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "bothfixed": {
+      "contact_density_cm3": [
+        [
+          1.0000000000032075e+17,
+          482.9358552476529
+        ],
+        [
+          4829.358552434697,
+          1.0000000000118722e+16
+        ]
+      ],
+      "real": [
+        [
+          6.210347092084783e-13,
+          -8.632468597762674e-11
+        ],
+        [
+          0.9999989956769935,
+          -2.1130042269483056e-11
+        ]
+      ],
+      "imag": [
+        [
+          -3.7362540889363637e-17,
+          -3.58202936222528e-07
+        ],
+        [
+          -4.7072422261598733e-07,
+          4.241360706606066e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.071067811865696e-07,
+          7.071068268895869e-07
+        ],
+        [
+          7.075685599438149e-07,
+          7.071070018946209e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        0.7709291210936081,
+        0.01992185937450125
+      ],
+      "endpoint_imbalance_S_cm2": 1.6291814671814709e-06,
+      "imbalance_lower_bound_S_cm2": 1.629181081081083e-06,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.56344572921817e-16,
+        2.0501559801921394e-10
+      ],
+      "sum_magnitudes_over_total": [
+        1.00000105632083,
+        1440360.8841429744
+      ],
+      "terminal_consistency": false,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999992929142181,
+          "upper": 1.0000007071282218,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 4.0159598836139524e-07,
+          "upper": 1.816733108249025e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": false
+        }
+      }
+    },
+    "bothfixedmirror": {
+      "contact_density_cm3": [
+        [
+          4829.358552434697,
+          1.0000000000118722e+16
+        ],
+        [
+          1.0000000000032075e+17,
+          482.9358552476529
+        ]
+      ],
+      "real": [
+        [
+          5.904646287347576e-07,
+          -3.5298904502266366e-11
+        ],
+        [
+          1.0000000000032083,
+          1.764153060220228e-07
+        ]
+      ],
+      "imag": [
+        [
+          1.0999287053525407e-07,
+          -3.243657964829802e-07
+        ],
+        [
+          3.2436579648579066e-08,
+          2.3645685233848533e-07
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.075685592203916e-07,
+          7.071068032602498e-07
+        ],
+        [
+          7.071067833939177e-07,
+          7.071118077184644e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        2.963577950518139e-08,
+        2.963577950518139e-08
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        2.2723403227056835e-10,
+        2.2321949658480087e-11
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000110557176518,
+        1.0000011121758106
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999991164729142,
+          "upper": 1.0000005306965296,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.308190661174241e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    },
+    "barrier": {
+      "contact_density_cm3": [
+        [
+          1.0000000000032075e+17,
+          482.9358552476529
+        ],
+        [
+          229457.4283641935,
+          210468607920894.75
+        ]
+      ],
+      "real": [
+        [
+          4.58013108183705e-12,
+          -1.6670648515875018e-09
+        ],
+        [
+          0.9999997441113203,
+          -8.15100451600671e-09
+        ]
+      ],
+      "imag": [
+        [
+          -1.1080707097581512e-15,
+          -2.2037111352069674e-07
+        ],
+        [
+          -1.0323483698376405e-07,
+          8.989792749421194e-08
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.071067811867684e-07,
+          7.0710723863704e-07
+        ],
+        [
+          7.071164973057721e-07,
+          7.071172677249647e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        0.08169306694949735,
+        0.003610602369639154
+      ],
+      "endpoint_imbalance_S_cm2": 2.2343552123552104e-06,
+      "imbalance_lower_bound_S_cm2": 2.234351351349419e-06,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        7.599320140027403e-15,
+        6.7966787839639216e-09
+      ],
+      "sum_magnitudes_over_total": [
+        1.0000011042654886,
+        49796.95819373403
+      ],
+      "terminal_consistency": false,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.9999993010337408,
+          "upper": 1.0000007152682762,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 9.830448357571382e-07,
+          "classification": "compatible",
+          "supported_at_both_terminals": false
+        }
+      }
+    },
+    "barriermirror": {
+      "contact_density_cm3": [
+        [
+          229457.4283641935,
+          210468607920894.75
+        ],
+        [
+          1.0000000000032075e+17,
+          482.9358552476529
+        ]
+      ],
+      "real": [
+        [
+          -1.4318321158539034e-07,
+          -4.118317093029201e-09
+        ],
+        [
+          1.0000000000044849,
+          1.75774270889242e-07
+        ]
+      ],
+      "imag": [
+        [
+          -2.0391714214726695e-07,
+          -4.115998433716509e-07
+        ],
+        [
+          3.2436579648579066e-08,
+          -4.0430850959967385e-08
+        ]
+      ],
+      "rounding_complete": true,
+      "tabulation_radius": [
+        [
+          7.07116497282544e-07,
+          7.071078309193121e-07
+        ],
+        [
+          7.071067833939177e-07,
+          7.071118077359037e-07
+        ]
+      ],
+      "psi_error": 0.0,
+      "endpoint_Y_error_relative": [
+        5.493505472760433e-08,
+        5.493505472760433e-08
+      ],
+      "endpoint_imbalance_S_cm2": 0.0,
+      "imbalance_lower_bound_S_cm2": 0.0,
+      "carrier_plus_displacement_sum_error_S_cm2": [
+        6.823301648873368e-09,
+        3.0955295131694185e-11
+      ],
+      "sum_magnitudes_over_total": [
+        1.000130122427598,
+        1.000001112219767
+      ],
+      "terminal_consistency": true,
+      "hypotheses": {
+        "physical": {
+          "lower": 0.999999117113922,
+          "upper": 1.0000005313375375,
+          "classification": "incompatible",
+          "supported_at_both_terminals": false
+        },
+        "fixed_right_hole": {
+          "lower": 0.0,
+          "upper": 1.1187282769606212e-06,
+          "classification": "compatible",
+          "supported_at_both_terminals": true
+        }
+      }
+    }
+  },
+  "mirrors": {
+    "flat": {
+      "relative": 0.9999999918576364,
+      "passed": false
+    },
+    "leftfixed": {
+      "relative": 0.9999999918510971,
+      "passed": false
+    },
+    "rightfixed": {
+      "relative": 1.0000000000671265,
+      "passed": false
+    },
+    "bothfixed": {
+      "relative": 0.9999999999833759,
+      "passed": false
+    },
+    "barrier": {
+      "relative": 0.9999999924174439,
+      "passed": false
+    }
+  },
+  "supported": {
+    "physical": [],
+    "fixed_right_hole": [
+      "fast",
+      "slow",
+      "medium",
+      "reversebias",
+      "pfilm",
+      "nfilm",
+      "flatmirror",
+      "leftfixedmirror",
+      "rightfixedmirror",
+      "bothfixedmirror",
+      "barriermirror"
+    ]
+  }
+}

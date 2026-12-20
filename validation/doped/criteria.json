@@ -1,0 +1,15 @@
+{
+  "scope": "Archived SCAPS dark, 0 V, 300 K endpoints at 1 MHz. Analysis plan set before new nonintrinsic inversion. The prior intrinsic and selective results and qualitative mirror disagreement are known. Diagnostic only. No change to existing scientific gates.",
+  "complex_drive_max_absolute": 0.0001,
+  "terminal_relative_to_signed_Y": 0.000001,
+  "potential_drive_max_absolute": 0.000001,
+  "complex_mirror_Y_relative": 0.0001,
+  "quasi_fermi_half_unit": 0.0000005,
+  "current_significant_digits": 7,
+  "work_function_half_unit_eV": 5e-13,
+  "hypotheses": {
+    "physical": [[0, 0], [1, 1]],
+    "fixed_right_hole": [[0, 0], [1, 0]]
+  },
+  "decision": "Use SI q, VT=25.9 mV and exact given parameters. Require the worst absolute complex deviation across four inferred reservoir drives plus tabulation bound within limit. Classify as incompatible only when a lower bound exceeds limit. Record current consistency and potential normalization separately. No overall support when external terminal phasors fail consistency. A zero printed current without an exponent gives incomplete rounding information. Check mirror symmetry of signed Y separately for every mirrored junction pair. No inference of microscopic implementation."
+}

@@ -1,0 +1,580 @@
+{
+  "silicon": {
+    "si": {
+      "dc_pass_by_grid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.986509188170449e-05,
+          "end_relative": 0.000729136362435283,
+          "J04_A_cm2": 9.331668953622974e-06,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 5.027905666511734e-06,
+          "end_relative": 0.00019942045961676979,
+          "J04_A_cm2": 2.0191988922210746e-06,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 1.256860794808523e-06,
+          "end_relative": 5.132058220427297e-05,
+          "J04_A_cm2": 4.846164333160985e-07,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 4.188286789885698e-07,
+            "end_relative": 1.7250836229855258e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 2.9474403830491436e-05,
+          "collocation_minus_native_at_end_over_peak": -0.013028705091631699
+        }
+      ]
+    },
+    "legacy-25.9mV": {
+      "dc_pass_by_grid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.9822671245318946e-05,
+          "end_relative": 0.0007345889022118141,
+          "J04_A_cm2": 9.277299087673274e-06,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 5.016040922900533e-06,
+          "end_relative": 0.00020095251064774293,
+          "J04_A_cm2": 2.003072946371587e-06,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 1.2538185460708728e-06,
+          "end_relative": 5.1718564470650704e-05,
+          "J04_A_cm2": 4.805537221000411e-07,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 4.1781148920477795e-07,
+            "end_relative": 1.738490542299378e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 2.991201667238569e-05,
+          "collocation_minus_native_at_end_over_peak": 0.0014056565302981423
+        }
+      ]
+    },
+    "SI_minus_legacy_at_end_over_peak": [
+      -0.014456287978478024,
+      -0.014440297353776806,
+      -0.014435884232519436,
+      -0.01443474488438664
+    ],
+    "mesh_change_in_thermal_shift_max_over_peak": [
+      1.599062470121737e-05,
+      4.413121257371716e-06,
+      1.1393481327959231e-06
+    ],
+    "all_pass": false
+  },
+  "silicon-dark": {
+    "si": {
+      "dc_pass_by_grid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 0.0,
+          "end_relative": 0.0007291702813763596,
+          "J04_A_cm2": 2.451805489354572e-07,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 0.0,
+          "end_relative": 0.00019942998219656618,
+          "J04_A_cm2": 5.3662782285889606e-08,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 0.0,
+          "end_relative": 5.132304319417876e-05,
+          "J04_A_cm2": 1.4147428455514935e-08,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 7.275556283030487e-11,
+            "end_relative": 1.725166401500831e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 7.275556283030487e-11,
+          "collocation_minus_native_at_end_over_peak": -0.013032492688913384
+        }
+      ]
+    },
+    "legacy-25.9mV": {
+      "dc_pass_by_grid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 0.0,
+          "end_relative": 0.0007346225950863962,
+          "J04_A_cm2": 2.420400531001751e-07,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 0.0,
+          "end_relative": 0.0002009619764870926,
+          "J04_A_cm2": 5.6570850996803985e-08,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 0.0,
+          "end_relative": 5.172101116619223e-05,
+          "J04_A_cm2": 1.4900937011087627e-08,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 7.556690596073372e-11,
+            "end_relative": 1.738572841526449e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 7.556690596073372e-11,
+          "collocation_minus_native_at_end_over_peak": 0.0014017321252945897
+        }
+      ]
+    },
+    "SI_minus_legacy_at_end_over_peak": [
+      -0.014456151377311759,
+      -0.014440160610298956,
+      -0.014435747441686613,
+      -0.014434608080927419
+    ],
+    "mesh_change_in_thermal_shift_max_over_peak": [
+      1.59907670128031e-05,
+      4.413168612341853e-06,
+      1.1393607591947688e-06
+    ],
+    "all_pass": false
+  },
+  "silicon-half-flux": {
+    "si": {
+      "dc_pass_by_grid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 9.933681388275828e-06,
+          "end_relative": 0.0007291533203576312,
+          "J04_A_cm2": 4.7893534414061856e-06,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 2.5142554652621274e-06,
+          "end_relative": 0.00019942522049966546,
+          "J04_A_cm2": 9.830138967513447e-07,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 6.285069394755538e-07,
+          "end_relative": 5.132181259789478e-05,
+          "J04_A_cm2": 2.3529702007640818e-07,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 2.0947832477316575e-07,
+            "end_relative": 1.7251250087929733e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 1.473855696730239e-05,
+          "collocation_minus_native_at_end_over_peak": -0.013028642645015479
+        }
+      ]
+    },
+    "legacy-25.9mV": {
+      "dc_pass_by_grid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 9.912467780499173e-06,
+          "end_relative": 0.0007346057471084389,
+          "J04_A_cm2": 4.760596103148967e-06,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 2.5083221346332285e-06,
+          "end_relative": 0.00020095724316256854,
+          "J04_A_cm2": 9.734963186819323e-07,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 6.269855780602351e-07,
+          "end_relative": 5.1719787716493566e-05,
+          "J04_A_cm2": 2.3288863509884905e-07,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 2.0897085538720828e-07,
+            "end_relative": 1.7385316884065405e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 1.4956864652776458e-05,
+          "collocation_minus_native_at_end_over_peak": 0.0014056791799979844
+        }
+      ]
+    },
+    "SI_minus_legacy_at_end_over_peak": [
+      -0.014456248328276031,
+      -0.0144402576007403,
+      -0.014435844447062295,
+      -0.014434705090360156
+    ],
+    "mesh_change_in_thermal_shift_max_over_peak": [
+      1.5990727535731873e-05,
+      4.4131536780038085e-06,
+      1.1393567021398321e-06
+    ],
+    "all_pass": false
+  },
+  "cdte": {
+    "si": {
+      "dc_pass_by_grid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.4869613785752078e-05,
+          "end_relative": 0.00044901354582847807,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 3.599998165623036e-06,
+          "end_relative": 0.00011586957898065778,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 8.862633074264992e-07,
+          "end_relative": 2.9231321212455e-05,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 2.937618860318625e-07,
+            "end_relative": 9.747523275726572e-06,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 6.1765663874162324e-06,
+          "collocation_minus_native_at_end_over_peak": -0.023157384209464962
+        }
+      ]
+    },
+    "legacy-25.9mV": {
+      "dc_pass_by_grid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.4851507675505554e-05,
+          "end_relative": 0.00045097554447245085,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 3.594732691878516e-06,
+          "end_relative": 0.00011647733002965876,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 8.848699698284224e-07,
+          "end_relative": 2.939409986886991e-05,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 2.9329074466635796e-07,
+            "end_relative": 9.80332733429945e-06,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 6.438153910045402e-06,
+          "collocation_minus_native_at_end_over_peak": 0.0002301670952978009
+        }
+      ]
+    },
+    "SI_minus_legacy_at_end_over_peak": [
+      -0.023404465599245517,
+      -0.02339199951885255,
+      -0.023388681567405194,
+      -0.023387835092366298
+    ],
+    "mesh_change_in_thermal_shift_max_over_peak": [
+      1.2466080392968367e-05,
+      3.317951447358278e-06,
+      8.464750388940688e-07
+    ],
+    "all_pass": false
+  },
+  "cigs": {
+    "si": {
+      "dc_pass_by_grid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.2321267610682779e-05,
+          "end_relative": 0.0009280947414619193,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 2.8718004294256416e-06,
+          "end_relative": 0.000252242610202396,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 6.979718539211477e-07,
+          "end_relative": 6.476096093316154e-05,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 2.305925875939474e-07,
+            "end_relative": 2.177755648917082e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 5.352706467245949e-06,
+          "collocation_minus_native_at_end_over_peak": -0.011335844715066696
+        }
+      ]
+    },
+    "legacy-25.9mV": {
+      "dc_pass_by_grid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.2296792547637075e-05,
+          "end_relative": 0.0009321335770602781,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 2.8649078821080254e-06,
+          "end_relative": 0.0002533498379169637,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 6.962021165332621e-07,
+          "end_relative": 6.504588046735117e-05,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": true,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 2.2999954135682898e-07,
+            "end_relative": 2.187220328805504e-05,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": 5.850679894194716e-06,
+          "collocation_minus_native_at_end_over_peak": 0.00026254649077174974
+        }
+      ]
+    },
+    "SI_minus_legacy_at_end_over_peak": [
+      -0.011618618884305253,
+      -0.011603808180230057,
+      -0.01159977460812687,
+      -0.011598738462106184
+    ],
+    "mesh_change_in_thermal_shift_max_over_peak": [
+      1.4810704075195575e-05,
+      4.033572103185943e-06,
+      1.0361460206860147e-06
+    ],
+    "all_pass": false
+  },
+  "perovskite": {
+    "si": {
+      "dc_pass_by_grid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.9344823507426445e-05,
+          "end_relative": 0.00014398404972918377,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 4.816736920487674e-06,
+          "end_relative": 4.401254623366634e-05,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 1.2017756528398538e-06,
+          "end_relative": 1.162901184090787e-05,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": false,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 3.9892224667700815e-07,
+            "end_relative": 4.1409634621505055e-06,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": -1.5547493021038361e-06,
+          "collocation_minus_native_at_end_over_peak": -0.022455778750139866
+        },
+        {
+          "requested": 1e-06,
+          "fine_vs_collocation": {
+            "short_A_cm2": 4.0018583123344054e-07,
+            "end_relative": 4.098628034339541e-06,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": -1.5534857175474037e-06,
+          "collocation_minus_native_at_end_over_peak": -0.0224558201350623
+        }
+      ]
+    },
+    "legacy-25.9mV": {
+      "dc_pass_by_grid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "mesh": [
+        {
+          "short_A_cm2": 1.9329034400689116e-05,
+          "end_relative": 0.0001454344578773508,
+          "pass": false
+        },
+        {
+          "short_A_cm2": 4.81262700697746e-06,
+          "end_relative": 4.4372902647537866e-05,
+          "pass": true
+        },
+        {
+          "short_A_cm2": 1.2007320212004124e-06,
+          "end_relative": 1.1718270538431488e-05,
+          "pass": true
+        }
+      ],
+      "repeat_all_pass": false,
+      "comparisons": [
+        {
+          "requested": 1e-05,
+          "fine_vs_collocation": {
+            "short_A_cm2": 3.985732336640735e-07,
+            "end_relative": 4.161066773363756e-06,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": -1.1707819793441154e-06,
+          "collocation_minus_native_at_end_over_peak": 0.00011300948096915353
+        },
+        {
+          "requested": 1e-06,
+          "fine_vs_collocation": {
+            "short_A_cm2": 3.9983656789643884e-07,
+            "end_relative": 4.1194784557005805e-06,
+            "pass": true
+          },
+          "collocation_minus_native_at_short_A_cm2": -1.16951864511175e-06,
+          "collocation_minus_native_at_end_over_peak": 0.00011296788778027391
+        }
+      ]
+    },
+    "SI_minus_legacy_at_end_over_peak": [
+      -0.022562269500144155,
+      -0.022566969268428452,
+      -0.022568322949200383,
+      -0.022568674668998492
+    ],
+    "mesh_change_in_thermal_shift_max_over_peak": [
+      4.699768284298538e-06,
+      1.353680771930676e-06,
+      3.5171979810870274e-07
+    ],
+    "all_pass": false
+  }
+}

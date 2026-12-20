@@ -1,0 +1,11 @@
+{
+  "scope": "Follow-up after observing the retained nonlinear four-cycle misses on both meshes. Distinguish finite sampling from finite settling by integrating the independent linear ODE in continuous time, with the original frequency, amplitude convention and steady DC initial state. No further nonlinear fitting.",
+  "cells": [6, 12],
+  "cycles": 6,
+  "frequency_Hz": 0.32,
+  "time_steps_per_cycle": [96, 192, 384],
+  "max_relative_final_grid_all_harmonics": 0.015,
+  "min_temporal_order": 0.9,
+  "max_stationary_final_error": 0.0001,
+  "decision": "Keep original cycle 4 and 6 settling limits in validation/periodic. Require convergence to the continuous complex solution in both Y and centroid over all six harmonics, measured by maximum relative discrepancy over cycles for each observable. Compare cycle six against the independent stationary phasors. No reference replacement."
+}

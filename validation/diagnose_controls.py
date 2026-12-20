@@ -92,7 +92,7 @@ def frequency_jobs():
                 yield f"{side}{carrier}{mirror}", project, 300, mirror, 1
 
 
-def native_batch(base, exe, template, jobs, thermal):
+def native_batch(base, exe, template, jobs, thermal, *, save_dc=False):
     base.mkdir()
     for f in exe.parent.iterdir():
         if f.is_file() and (f == exe or f.suffix.lower() in (".uir", ".dll", ".txt")):
@@ -158,6 +158,8 @@ calculate singleshot
 save results.cf {label}.cf
 save results.ac {label}.ac
 """
+            if save_dc:
+                body += f"save results.eb {label}.eb\n"
     script = base / "script/check.script"
     script.write_text(body + "set quitscript.quitSCAPS\n", encoding="ascii")
     result = subprocess.run(

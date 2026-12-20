@@ -1,0 +1,35 @@
+{
+  "scope": "Independent checks of 300 K blocking slabs. Declared before new executions. The four-cycle 0.32 Hz state settling miss and six-cycle recovery on six cells are already known. Preserve the original criteria and records. No instrument or microscopic calibration.",
+  "blocking": {
+    "cells": [16, 32, 64, 128],
+    "frequency_Hz": [0.001, 0.08, 0.32, 1.0, 2.0],
+    "max_fine_complex_Y_relative": 0.001,
+    "max_fine_phase_deg": 0.05,
+    "max_fine_complex_centroid_relative": 0.001,
+    "min_order": 1.8
+  },
+  "mixed": {
+    "cells": [6, 12, 24, 48],
+    "frequency_Hz": [0.08, 0.32],
+    "max_relative_Y": 1e-7,
+    "max_relative_centroid": 1e-7,
+    "max_phase_deg": 0.00001,
+    "max_mesh_step_Y_relative": 0.001,
+    "max_mesh_step_centroid_relative": 0.005,
+    "min_step_ratio": 3,
+    "min_relaxation_rate_per_s": 0.000001
+  },
+  "settling": {
+    "cells": [6, 12],
+    "frequency_Hz": 0.32,
+    "cycles": 6,
+    "steps": [24, 48],
+    "amplitude_V": 0.0002,
+    "max_relative_harmonic_Y": 0.0001,
+    "max_relative_harmonic_centroid": 0.0001,
+    "max_phase_deg": 0.01,
+    "max_relative_centroid_decay_error": 0.02,
+    "decision": "Compare linear transient and nonlinear first harmonics at each cycle. Predict the fifth-to-sixth divided by fourth-to-fifth complex centroid increment from the slowest pole using backward Euler. Test both cycle 4 and cycle 6 against the original periodic limits. Four-cycle failures must remain visible. Compare final raw and extrapolated Y, phase, centroid and error reduction with the original periodic limits. Do not infer the equilibrium of other modes from a terminal current."
+  },
+  "limits": "Keep all pre-existing studies separate. Reuse limits in validation/ions for oscillating inventory and terminal mismatch, and validation/periodic for transient conservation and settling. Other historical metrics such as halving drive amplitude and alternate preconditioning are not repeated by the new study."
+}

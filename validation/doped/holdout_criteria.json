@@ -1,0 +1,6 @@
+{
+  "scope": "Prospective independent spatial aggregation test at 1 MHz on 16 fresh dark profiles. The endpoint results and 100 kHz measurements were known. Only the 100 kHz spatial aggregates were examined. No bulk dark 1 MHz totals examined before this plan.",
+  "protocol": "Repeat validation.acprobe jobs. Measure errors for all four aggregates at unchanged 1e-6 relative. Predict that only node_mean matches 1/Z on every case. Retain any misses. Compare the new endpoints and spectra to the old archive separately. Never replace the original archive. No inference about physical correctness from output conventions.",
+  "predicted_common_aggregate": "node_mean",
+  "relative_limit": 1e-6
+}

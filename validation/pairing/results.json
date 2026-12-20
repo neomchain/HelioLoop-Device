@@ -1,0 +1,192 @@
+{
+  "stc_labels": [
+    "MR281n2)10_18_19L",
+    "ISFH_Si101_3_5B_JscL"
+  ],
+  "stc_sum_percent": "31.5909",
+  "traces": {
+    "aperture": {
+      "points": 131,
+      "Jsc_mA_cm2": [
+        "27.125",
+        "27.143999"
+      ],
+      "Voc_V": [
+        "1.05",
+        "1.06"
+      ],
+      "Pmp_mW_cm2": [
+        "22.5491191199999974376001",
+        "22.8053591099999974376001"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "22.9339266049999974375501"
+    },
+    "5BL": {
+      "points": 101,
+      "Jsc_mA_cm2": [
+        "12.888",
+        "12.892"
+      ],
+      "Voc_V": [
+        "0.6599999999999999",
+        "0.6699999999999999"
+      ],
+      "Pmp_mW_cm2": [
+        "6.8403994399999975570002",
+        "6.9625494299999975570002"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "7.0239119249999975569002"
+    },
+    "post_rtype_CZ_JV2L": {
+      "points": 124,
+      "Jsc_mA_cm2": [
+        "24.256001",
+        "24.263"
+      ],
+      "Voc_V": [
+        "1.01104",
+        "1.02104"
+      ],
+      "Pmp_mW_cm2": [
+        "18.7017241599999954992",
+        "18.9267641599999954992"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "19.03970717999999549910"
+    },
+    "post_stype2_CZ_JV2L": {
+      "points": 123,
+      "Jsc_mA_cm2": [
+        "22.235001",
+        "22.24"
+      ],
+      "Voc_V": [
+        "1.00914",
+        "1.01914"
+      ],
+      "Pmp_mW_cm2": [
+        "17.3837874417199957556004",
+        "17.5960074217199957556004"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "17.7025344817199957555004"
+    },
+    "postoutdoor_ISFH_SCL": {
+      "points": 91,
+      "Jsc_mA_cm2": [
+        "12.859",
+        "12.867"
+      ],
+      "Voc_V": [
+        "0.6399999999999999",
+        "0.6499999999999999"
+      ],
+      "Pmp_mW_cm2": [
+        "6.3965699999999975862",
+        "6.5172599999999975862"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "6.57787749999999758610"
+    },
+    "postoutdoor_ISFH_OCL": {
+      "points": 91,
+      "Jsc_mA_cm2": [
+        "13.522",
+        "13.53"
+      ],
+      "Voc_V": [
+        "0.6499999999999999",
+        "0.6599999999999999"
+      ],
+      "Pmp_mW_cm2": [
+        "6.7394799999999974568",
+        "6.8666399999999974568"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "6.93049249999999745670"
+    },
+    "postoutdoor_rtype_CZ_JV1L": {
+      "points": 88,
+      "Jsc_mA_cm2": [
+        "12.869",
+        "12.87"
+      ],
+      "Voc_V": [
+        "0.6584599999999999",
+        "0.6684599999999999"
+      ],
+      "Pmp_mW_cm2": [
+        "6.6083945399999975902",
+        "6.7288845399999975902"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "6.78941126999999759010"
+    },
+    "postoutdoor_stype2_CZ_JV1L": {
+      "points": 89,
+      "Jsc_mA_cm2": [
+        "12.638",
+        "12.674"
+      ],
+      "Voc_V": [
+        "0.6703199999999999",
+        "0.6803199999999999"
+      ],
+      "Pmp_mW_cm2": [
+        "6.4125177599999976264",
+        "6.5311977599999976264"
+      ],
+      "illustrative_power_ceiling_mW_cm2": "6.59081541999999762630"
+    }
+  },
+  "primary": {
+    "top": "aperture",
+    "bottom": "5BL",
+    "Pmp_mW_cm2": [
+      "29.3895185599999949946003",
+      "29.7679085399999949946003"
+    ],
+    "min_error": {
+      "PCE_pp": "1.8229914600000050053997",
+      "max_Jsc_mA_cm2": "3.919",
+      "max_Voc_V": "0.0037700000000001"
+    }
+  },
+  "illustrative_primary_stress": {
+    "voltage_radius_V": "0.005",
+    "current_radius_mA_cm2": "0.0005",
+    "stc_sum_radius_pp": "0.00055",
+    "power_ceiling_mW_cm2": "29.9578385299999949944503",
+    "min_PCE_error_pp": "1.6325114700000050055497"
+  },
+  "bottom_Voc_min_gap_V": "0.0037700000000001",
+  "scale_intervals_for_Jsc": [
+    [
+      "0.9795166880163825529171291231",
+      "1.020755760368663594470046083"
+    ],
+    [
+      "1.261324852621780949426000621",
+      "1.347067039106145251396648045"
+    ]
+  ],
+  "common_scale_excluded": true,
+  "voc_and_common_scale_Jsc_candidates": 0,
+  "ordered_distinct_pairs": 56,
+  "pair_diagnostics": {
+    "PCE_pp": {
+      "limit": "0.25",
+      "minimum_over_pairs": "1.8229914600000050053997",
+      "possible_pairs": 0
+    },
+    "max_Jsc_mA_cm2": {
+      "limit": "0.55",
+      "minimum_over_pairs": "3.281",
+      "possible_pairs": 0
+    },
+    "max_Voc_V": {
+      "limit": "0.015",
+      "minimum_over_pairs": "0",
+      "possible_pairs": 4
+    }
+  },
+  "primary_misses": [
+    "PCE_pp",
+    "max_Jsc_mA_cm2"
+  ]
+}

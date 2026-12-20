@@ -1,0 +1,39 @@
+{
+  "aperture_area_cm2": 1.0,
+  "lab_files": [
+    "MR281_igor.xlsx",
+    "MR281_igor_EQE.csv",
+    "MR281_igor_IV.csv",
+    "MR281_igor_STC.csv",
+    "astmg173.xls"
+  ],
+  "workbook_sha256": "c08aa7062951df1e377f44bea507643b9133aabca06e473969bd7362c6d23fe0",
+  "sheets": {
+    "IV": {
+      "matching_binary64_numbers": 1676,
+      "formula_count": 830,
+      "formula_columns": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "I",
+        "K",
+        "M",
+        "O"
+      ]
+    },
+    "EQE": {
+      "matching_binary64_numbers": 1653,
+      "formula_count": 180,
+      "formula_columns": [
+        "A"
+      ]
+    },
+    "STC": {
+      "matching_binary64_numbers": 14,
+      "formula_count": 0,
+      "formula_columns": []
+    }
+  }
+}

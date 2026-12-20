@@ -1,0 +1,7 @@
+{
+  "scope": "Exploratory follow-up on the 12 paired profiles after observing endpoint disagreement and selected adjacent rows. At 100 kHz test every reported total against 1/Z, then test four possible aggregate conventions. Retain every grid point. No replacement of terminal or acceptance criteria.",
+  "terminal_relative_to_signed_Y": 1e-6,
+  "aggregates": ["terminal_mean","node_mean","trapezoid_mean","node_median_components"],
+  "current_significant_digits": 7,
+  "condition": "Use |J_i/(1000 VT Y) - 1|, with signed complex Y=1/Z and VT=25.9 mV. Require all profiles for a common convention. Test constancy separately via maximum pairwise lower bound from rounded total-current intervals. Test local component sums against printed total with rounding bounds. No elimination of points."
+}

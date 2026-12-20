@@ -1,0 +1,15 @@
+{
+  "scope": "All six unmodified native project controls at 300 K with zero series and shunt. Prior 40-cell SI and 40/80/160-cell legacy comparisons in conventions.json are known. This plan precedes the new paired refinement and independent collocation checks.",
+  "cases": ["silicon", "silicon-dark", "silicon-half-flux", "cdte", "cigs", "perovskite"],
+  "conventions": ["si", "legacy-25.9mV"],
+  "cells_per_layer": [40, 80, 160, 320],
+  "sweep": "Evaluate all 40 original voltages on every mesh. Apply the unchanged scaps, scaps_targets and stress limits from ../criteria.json, including the 1 percent native-peak-normalized maximum error and carrier continuity across bias. Keep AC/EQE separate from DC. Apply all three original silicon mesh probes at each doubling. On other controls apply the same Jsc absolute and peak-relative change bounds, omitting the intermediate silicon-specific 0.4 V gate. Compare thermal changes at identical mesh and the difference of those changes under refinement. No adjustments or fits to endpoint currents.",
+  "independent": "Direct carrier-density differential equations with finite contact velocities and continuous generation. Check a distinct adaptive collocation solution for zero bias and maximum bias at both thermal conventions. Repeat at tighter residual tolerance. No production solver evaluation or native current as input. Require finite positive densities, solver success, and endpoint agreement of the two collocation solutions within the limits below. Compare the finest production grid against the tighter reference using the original silicon mesh Jsc and high-bias limits.",
+  "collocation_residual": [0.0001, 0.00001],
+  "collocation_voltage_step_V": 0.025,
+  "max_nodes": 4000,
+  "repeat_short_A_cm2": 1e-7,
+  "repeat_end_relative": 5e-6,
+  "max_current_spread_A_cm2": 1e-7,
+  "decision": "Keep all failed observations. Neither compatibility mode nor a successful endpoint test replaces full native current or AC acceptance."
+}

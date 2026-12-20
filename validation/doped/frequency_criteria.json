@@ -1,0 +1,9 @@
+{
+  "scope": "Exploratory extension of acprobe. Compare 1 kHz to 1 MHz signed 1/Z with independently assembled equilibrium flux response. Existing n-left precision issue is known. Raw 1 MHz endpoints viewed before this plan. These diagnostics cannot replace original acceptance tests.",
+  "cells_per_layer": [40, 80, 160],
+  "relative_to_prediction": {"physical": 0.0001, "fixed_right_hole": 0.005},
+  "mesh_80_vs_160_relative_to_160": 0.0001,
+  "mirror_physical_relative": 0.0001,
+  "max_face_deviation_S_cm2": 1e-8,
+  "compare": "Calculate each maximum across every frequency, no denominator floor, no clipping and no point exclusions. Record disagreement when the denominator is zero. Use the 160-cell measurement for reporting. Never infer support from a match when spatial resolution or current consistency fails."
+}
