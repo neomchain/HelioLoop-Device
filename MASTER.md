@@ -163,7 +163,7 @@ M means missing, P means partial, U means implemented with full independent evid
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
 | H083 | mandatory | P | Dedicated monolithic two-terminal tandem simulation | [Record](TANDEM.md) | Establish stage-7 inputs and validate physical 2T devices |
-| H084 | mandatory | P | Four-terminal tandem simulation | [Record](docs/Pairing.md) | Test independent instruments and matched spectra, areas and temperature |
+| H084 | mandatory | P | Four-terminal tandem simulation | [Record](docs/Spectral.md) | Check independent four-terminal outputs under a common calibrated illuminated aperture |
 | H085 | mandatory | P | Three-terminal tandem architectures | [Record](docs/PortMaps.md) | Test inverse branches against finer synchronized maps with instrument uncertainty |
 | H086 | mandatory | P | Triple-junction and higher multijunction structures | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
 | H087 | mandatory | P | Perovskite–silicon tandem devices | [Record](TANDEM.md) | Test independent instruments and matched spectra, areas and temperature |
@@ -291,9 +291,9 @@ M means missing, P means partial, U means implemented with full independent evid
 
 | ID | Scope | State | Requirement | Evidence or gap | Next check |
 |---|---|---|---|---|---|
-| H167 | mandatory | P | SCAPS physical AC, all six native orientations at the original limits | [Record](docs/ContactAudit.md) | Vary grid construction, bias reference and illumination independently. Require calibrated electrode evidence |
+| H167 | mandatory | P | SCAPS physical AC, all six native orientations at the original limits | [Record](docs/MeshReview.md) | Obtain independently calibrated AC or a corrected reference. Retain local current and electrodynamic tests |
 | H168 | mandatory | P | Reproduce the original series tandem efficiency with frozen stage-6 branches | [Record](docs/Reconstruction.md) | Obtain original branch construction and interpolation metadata |
-| H169 | mandatory | P | Independent experimental tandem prediction, including uncertainty | [Record](docs/Pairing.md) | Obtain time-matched subcell traces with separate aperture, spectrum and calibration records |
+| H169 | mandatory | P | Independent experimental tandem prediction, including uncertainty | [Record](docs/Spectral.md) | Resolve standalone and filtered injection changes using matched bias-dependent collection and dark curves |
 | H170 | mandatory | P | Spatial and temporal convergence of every coupled model | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
 | H171 | mandatory | P | Carrier and charge conservation over bias, temperature and injection | [Record](docs/DCStudy.md) | Require independent results within prespecified bounds and retain every miss |
 | H172 | mandatory | P | Photon and full device energy closure | [Record](docs/Verification.md) | Require independent results within prespecified bounds and retain every miss |
@@ -319,7 +319,7 @@ M means missing, P means partial, U means implemented with full independent evid
 |---|---|---|---|---|---|
 | H183 | mandatory | M | Nonlocal tunneling on the resolved device potential | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
 | H184 | mandatory | P | Joint thermionic transfer and charged boundary capture | [Record](docs/Joint.md) | Check momentum selection, stronger offsets and measured interface spectra |
-| H185 | mandatory | M | Multiple coupled interface states and their energy distributions | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
+| H185 | mandatory | M | Multiple coupled interface states and their energy distributions | [Record](docs/InterfacePlan.md) | Require an independent full-problem reference and verify limiting behavior |
 | H186 | mandatory | M | Self-consistent spatial conversion of metastable centers | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |
 | H187 | mandatory | P | Multiple competing optical impurity transitions | [Record](docs/PhotoReview.md) | Verify the full coupled field solution on independent multi-level subgap data |
 | H188 | mandatory | M | Lawfully documented SCAPS deck and session round trips | [Record](docs/SCAPS.md) | Require an independent full-problem reference and verify limiting behavior |

@@ -1,5 +1,7 @@
 # Experimental tandem checks
 
+See [two additional open datasets](Spectral.md) and the [MR281 pairing audit](Pairing.md). The historical tests below retain all four expected failures.
+
 **Nine of 13 checks pass. All three devices miss at least one preset limit.** Two GaInP/GaAs devices test electrical assembly on independent measurement sweeps. A GaAs//Si device tests extraction of operating points and integration of measured external quantum efficiency (EQE). These comparisons use measured subcell behavior as input. They leave predictive accuracy of the drift–diffusion, optical transfer and EQE solvers open.
 
 Run these commands in a source checkout with the project dependencies installed.

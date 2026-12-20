@@ -2,7 +2,7 @@
 
 This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its original text and scope. A checked C item is a delivered milestone. An open H item still needs full-scope review even where a subset passed. No H row is closed in this snapshot. [State](DEVELOPMENT_STATE.json) contains the corresponding machine-readable work and test identifiers. The [handover](HELIOLOOP_MASTER_HANDOVER.txt) specifies methods, responsibilities and evidence.
 
-**Resume first** — P0-01 / H167. Vary the native mesh policy independently of the bias reference and illumination. Measure contact sign, first-face sensitivity, spatial spread and the aggregate. Keep physical excitation and calibrated evidence mandatory.
+**Resume first** — P1-04 / H185. Derive coupled occupation equations for multiple interface states with a shared dielectric potential. Start with the single-level, equilibrium, split-density and permutation limits, then compare DC and AC against an explicit independent kinetic reference. Keep the two CISe spectral and six native AC misses open pending controlled evidence.
 
 ## Delivered work
 
@@ -20,18 +20,21 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 - [x] C12 Audit MR281 workbook and bound 56 pairings without changing the measured benchmark
 - [x] C13 Resolve the four-cycle ionic miss with independent continuous and sampled transient solutions
 - [x] C14 Implement joint charged capture and thermionic transport and test steady and dynamic limits and current precision
+- [x] C15 Separate selector, flux, orientation and mesh changes on 16 new profiles with independent rounding review
+- [x] C16 Replay 1,529 pairs in two tandem datasets and reject unchanged injection on the filtered CISe pair
+- [x] C17 Verify native wheel installation, regressions, control reports and extracted applications after the joint and spectral studies
 
 ## External dependencies and release holds
 
 - [ ] B01 Independent calibrated electrode excitation or documented corrected native reference missing. H167 remains open. Archived analysis can proceed.
 - [ ] B02 H168 exact matched stage-6 exports, top definition and stage-7 assembly script unavailable. Original data conflict under monotonicity and stated rounding.
-- [ ] B03 H169 requires finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.
+- [ ] B03 H169 requires matched CISe injection and collection, Zhuang device and calibration records, finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.
 - [ ] B04 Material-specific defect rates, optical coupling, ionic history, thermal and degradation measurements and rights must be established per study.
 - [ ] B05 Stable release depends on all mandatory scientific gates. Distribution signing credentials and Apple notarization are not supplied.
 
 ## P0 Scientific discrepancies
 
-### P0-01 Identify the contact excitation in the remaining archived fixtures
+### P0-01 Calibrate the electrode and current observable after the spatial studies
 
 **Owner** AC and independent boundary reviewer. **Dependencies** Existing 12 films, 16 original probes, per-face signs and thermal convention. External calibration needed for physical closure.
 
@@ -44,7 +47,7 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
   - [ ] H062.1 G–V · REFERENCE_DISCREPANCY
   - [ ] H062.2 G–f · REFERENCE_DISCREPANCY
 - [ ] H063 Complex admittance analysis · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/ContactAudit.md) · Compare physical complex currents and calibrated terminal conditions
-- [ ] H167 SCAPS physical AC, all six native orientations at the original limits · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/ContactAudit.md) · Vary grid construction, bias reference and illumination independently. Require calibrated electrode evidence
+- [ ] H167 SCAPS physical AC, all six native orientations at the original limits · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/MeshReview.md) · Obtain independently calibrated AC or a corrected reference. Retain local current and electrodynamic tests
 
 ### P0-02 Separate thermal statistics from DC discretization
 
@@ -77,9 +80,9 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
 
 **Acceptance** All 13 existing experimental limits and full unique coverage for the map protocol. Keep all four xfails visible. Report uncertainty, unsampled maxima and all rejected queries.
 
-- [ ] H084 Four-terminal tandem simulation · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Pairing.md) · Test independent instruments and matched spectra, areas and temperature
+- [ ] H084 Four-terminal tandem simulation · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Spectral.md) · Check independent four-terminal outputs under a common calibrated illuminated aperture
 - [ ] H085 Three-terminal tandem architectures · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/PortMaps.md) · Test inverse branches against finer synchronized maps with instrument uncertainty
-- [ ] H169 Independent experimental tandem prediction, including uncertainty · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Pairing.md) · Obtain time-matched subcell traces with separate aperture, spectrum and calibration records
+- [ ] H169 Independent experimental tandem prediction, including uncertainty · mandatory · REFERENCE_DISCREPANCY · [Evidence](docs/Spectral.md) · Resolve standalone and filtered injection changes using matched bias-dependent collection and dark curves
 
 ### P0-05 Verify phase, conditioning and settling
 
@@ -177,7 +180,7 @@ This is the continuation view of [MASTER.md](MASTER.md). Each H number keeps its
   - [ ] H029.2 Radiative recombination · PARTIALLY_IMPLEMENTED
   - [ ] H029.3 Electron and hole Auger channels · PARTIALLY_IMPLEMENTED
 - [ ] H058 Defect occupation profiles · mandatory · PARTIALLY_IMPLEMENTED · [Evidence](docs/Verification.md) · Check full sweeps and spatial observables across independent heterostructures
-- [ ] H185 Multiple coupled interface states and their energy distributions · mandatory · NOT_IMPLEMENTED · [Evidence](docs/SCAPS.md) · Require an independent full-problem reference and verify limiting behavior
+- [ ] H185 Multiple coupled interface states and their energy distributions · mandatory · NOT_IMPLEMENTED · [Evidence](docs/InterfacePlan.md) · Require an independent full-problem reference and verify limiting behavior
 
 ### P1-05 Verify competing optical impurity transitions
 

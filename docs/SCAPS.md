@@ -1,5 +1,7 @@
 # SCAPS-1D feature investigation and evidence
 
+The [mesh and selector study](MeshReview.md) adds 16 profiles. Across all 44 profiles the node mean is consistent with 1/Z and 19 fail the spatial criterion. These are black-box findings about the observable.
+
 The [contact study](ContactAudit.md) reproduced the exported admittance convention across 28 profiles. Eleven fail spatial current consistency. The [paired DC study](DCStudy.md) isolates thermal effects. All six strict physical AC comparisons remain open.
 
 The 0.5.0.dev0 [selective-contact controls](SelectiveReview.md) confirm an effective fixed right-hole drive under the stated exchange model at 1 MHz. All 12 native probes miss the physical complex-admittance limit. The six original targets stay open. Consult the [full task register](../MASTER_TASK_CHECKLIST.md) for implementation and validation boundaries.

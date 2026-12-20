@@ -1,5 +1,7 @@
 # Verification status and advanced features
 
+The [two additional tandem datasets](docs/Spectral.md) support three conditional numerical matches in five Jsc comparisons. The [16-case mesh experiment](docs/MeshReview.md) confirms the node-mean convention. Eight more profiles fail the spatial test. These results remain separate from physical acceptance.
+
 **Current development evidence.** [Thermionic transfer and charged interface capture](docs/Joint.md) now work together for one discrete population. [Spatial AC](docs/ContactAudit.md), [independent DC](docs/DCStudy.md), [ionic settling](docs/IonStudy.md) and [MR281 source checks](docs/Pairing.md) retain their failures. No full-scope requirement has passed independent review.
 
 **Development changes after 0.4.0.** [Measured tandem voltage maps](docs/PortMaps.md) meet the WB417 interpolation criteria. MS874 has 761 unique solutions among 764 generating current pairs. [Archive inspection](docs/Reconstruction.md) rules out a common series adjustment. [Periodic AC](docs/Periodic.md) exposed a four-cycle settling miss and a successful six-cycle follow-up. The [selective-contact tests](docs/SelectiveReview.md), [capture review](docs/CaptureReview.md) and [shared-beam tests](docs/PhotoReview.md) cover limited model problems. No new device-level scientific parity is claimed.

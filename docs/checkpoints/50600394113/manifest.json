@@ -1,0 +1,182 @@
+{
+  "commit": "6db6864659355af6e6d99cd58968a092d3e04315",
+  "run_url": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113",
+  "artifacts": {
+    "Desktop-Linux-X64": {
+      "id": 17356090686,
+      "digest": "sha256:6dee114b79436b246f2c776f766a3ea21c5b4d4fe218082e99aa0b0d0eb966aa",
+      "size_in_bytes": 95003190,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Evidence-Linux-X64": {
+      "id": 17355981020,
+      "digest": "sha256:9e401bc614ffbcf8c99d339d07b99dd250bbc1649d82a9eb45e10ab177249948",
+      "size_in_bytes": 12499,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Evidence-Windows-X64": {
+      "id": 17355951349,
+      "digest": "sha256:4a92d1138876c344fc2f5ee622fd313d09bccee4e043e024cc37c58959ad2231",
+      "size_in_bytes": 12756,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Measurements-Linux-X64": {
+      "id": 17355806760,
+      "digest": "sha256:616e9c793f9c63cd292f49a82d44ede7c83f70fbf406edb6fa6ee70cce53c12e",
+      "size_in_bytes": 1364,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Evidence-macOS-ARM64": {
+      "id": 17355581456,
+      "digest": "sha256:a445bef3586a6e2346886fbb715a9ebc62e60a21b2969fb74308e61078432fa0",
+      "size_in_bytes": 12594,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Measurements-Windows-X64": {
+      "id": 17355493119,
+      "digest": "sha256:2027e42edd463db255b56bd7e05dcb349dae4178361aca86fe9e43301bbdc30a",
+      "size_in_bytes": 1373,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Desktop-Windows-X64": {
+      "id": 17355199583,
+      "digest": "sha256:5ec0a23bfaf86f6a7a64c044b50bc34cf2d4543255716f280b9f1b90a0331d5d",
+      "size_in_bytes": 75418612,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Measurements-macOS-ARM64": {
+      "id": 17355148152,
+      "digest": "sha256:1ce1bba9550f9ac92d4bb6f9f7535dbe3ec033a41d21699021d05a7f02efead2",
+      "size_in_bytes": 1361,
+      "expires_at": "2027-03-20T08:11:50Z"
+    },
+    "Desktop-macOS-ARM64": {
+      "id": 17355088288,
+      "digest": "sha256:4306c4c4a97fd2f66ac9ad12e5a398aa06a44f76edc032ac64a094099b989788",
+      "size_in_bytes": 49255247,
+      "expires_at": "2027-03-20T08:11:50Z"
+    }
+  },
+  "platforms": {
+    "Linux-X64": {
+      "os": "ubuntu-22.04",
+      "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113/job/156133771302",
+      "conclusion": "success",
+      "versions": {
+        "python": "3.12.16",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1"
+      },
+      "tests": 345,
+      "passed": 340,
+      "expected_failures": [
+        "test_experimental_limits[two_terminal-Voc_V]",
+        "test_experimental_limits[three_terminal-VA_rmse_V]",
+        "test_experimental_limits[four_terminal-max_Jsc_mA_cm2]",
+        "test_experimental_limits[four_terminal-PCE_pp]",
+        "test_published_tandem_efficiency"
+      ],
+      "errors": 0,
+      "unexpected_failures": 0,
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Run actions/setup-python@v5": "success",
+        "Build, install and exercise a wheel outside its source tree": "success",
+        "Numerical regression": "success",
+        "Check original inputs and record outstanding requirements": "success",
+        "Record all controls including outstanding scientific targets": "success",
+        "Build standalone desktop": "success",
+        "Package and launch an extracted Linux build": "success",
+        "Package and launch an extracted Windows build": "skipped",
+        "Package and launch an extracted Apple Silicon app": "skipped",
+        "Run actions/upload-artifact@v4": "success",
+        "Post Run actions/setup-python@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "installed_wheel_sha256": "ca4394740b819864de12ef7dff042d8155e35cd737cc2dba5606714403a38e4f",
+      "jv_normalized_sha256": "3bef85834ed1f283a396d385ca39f0793e440dd5411d9245cc8d44f26820f94a"
+    },
+    "Windows-X64": {
+      "os": "windows-2022",
+      "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113/job/156133771546",
+      "conclusion": "success",
+      "versions": {
+        "python": "3.12.10",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1"
+      },
+      "tests": 345,
+      "passed": 340,
+      "expected_failures": [
+        "test_experimental_limits[two_terminal-Voc_V]",
+        "test_experimental_limits[three_terminal-VA_rmse_V]",
+        "test_experimental_limits[four_terminal-max_Jsc_mA_cm2]",
+        "test_experimental_limits[four_terminal-PCE_pp]",
+        "test_published_tandem_efficiency"
+      ],
+      "errors": 0,
+      "unexpected_failures": 0,
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Run actions/setup-python@v5": "success",
+        "Build, install and exercise a wheel outside its source tree": "success",
+        "Numerical regression": "success",
+        "Check original inputs and record outstanding requirements": "success",
+        "Record all controls including outstanding scientific targets": "success",
+        "Build standalone desktop": "success",
+        "Package and launch an extracted Linux build": "skipped",
+        "Package and launch an extracted Windows build": "success",
+        "Package and launch an extracted Apple Silicon app": "skipped",
+        "Run actions/upload-artifact@v4": "success",
+        "Post Run actions/setup-python@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "installed_wheel_sha256": "e9e4b73a07a7c3974a1e71f6773f022969c6b859ecc89050fb917586a0fc5b87",
+      "jv_normalized_sha256": "3bef85834ed1f283a396d385ca39f0793e440dd5411d9245cc8d44f26820f94a"
+    },
+    "macOS-ARM64": {
+      "os": "macos-15",
+      "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113/job/156133771689",
+      "conclusion": "success",
+      "versions": {
+        "python": "3.12.10",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1"
+      },
+      "tests": 345,
+      "passed": 340,
+      "expected_failures": [
+        "test_experimental_limits[two_terminal-Voc_V]",
+        "test_experimental_limits[three_terminal-VA_rmse_V]",
+        "test_experimental_limits[four_terminal-max_Jsc_mA_cm2]",
+        "test_experimental_limits[four_terminal-PCE_pp]",
+        "test_published_tandem_efficiency"
+      ],
+      "errors": 0,
+      "unexpected_failures": 0,
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Run actions/setup-python@v5": "success",
+        "Build, install and exercise a wheel outside its source tree": "success",
+        "Numerical regression": "success",
+        "Check original inputs and record outstanding requirements": "success",
+        "Record all controls including outstanding scientific targets": "success",
+        "Build standalone desktop": "success",
+        "Package and launch an extracted Linux build": "skipped",
+        "Package and launch an extracted Windows build": "skipped",
+        "Package and launch an extracted Apple Silicon app": "success",
+        "Run actions/upload-artifact@v4": "success",
+        "Post Run actions/setup-python@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "installed_wheel_sha256": "47f7d3acbb62b6b462a24ad6f857bc724764ec3cceb085f09adc668a48abc1e7",
+      "jv_normalized_sha256": "3bef85834ed1f283a396d385ca39f0793e440dd5411d9245cc8d44f26820f94a"
+    }
+  }
+}

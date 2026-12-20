@@ -1,8 +1,8 @@
 Continue HelioLoop Device in the independent repository
 https://github.com/neomchain/HelioLoop-Device on main. The long-term goal is
 scientifically verified HelioLoop Device ≥ SCAPS-1D with next-generation
-photovoltaic research tools. The previous session paused for a handover.
-Use these instructions when the owner resumes development. Do not modify
+photovoltaic research tools. Development resumed after the original handover.
+Use the post-transfer update at the end of the handover first. Do not modify
 the parent repositories, restart from a release archive, or create another
 repository. Preserve work in progress and all failed results.
 
@@ -10,8 +10,8 @@ repository. Preserve work in progress and all failed results.
    implementation appendices. Read DEVELOPMENT_STATE.json, then
    MASTER_TASK_CHECKLIST.md and MASTER.md. Review docs/Checkpoint.md and
    the reports linked from the highest priority open items. Record the
-   actual HEAD. The current_commit field identifies the last snapshot
-   before the handover files themselves. Inspect any later commits.
+   actual HEAD. The current_commit field identifies the tested application
+   and validation snapshot. Inspect any later commits.
 2. Check git status -sb, git branch -avv, git remote -v, git log -12
    --oneline, git ls-remote --heads --tags origin, active jobs, artifacts
    and releases. Fetch without discarding local changes. Check the working
@@ -21,17 +21,21 @@ repository. Preserve work in progress and all failed results.
    Use docs/Development.md for installation. In the original Windows
    workspace prefix shell calls with rtk. Do not assume the old virtual
    environment contains current distribution metadata.
-3. Start P0-01, H167. Reuse the 12 selective-contact films and the existing
-   16-film/junction probe archive, independently reconstruct contact drives
-   or bound them from the spatial output in the doped and junction cases.
-   Establish the correct equilibrium boundary densities and excitation
-   normalization first. Predeclare electrode, phase, finite-speed contact,
-   precision and mirror checks. Match the intrinsic controls first. Record
-   where data are inadequate. Seek an independent calibrated measurement
-   or corrected external reference, preserving the six original criteria.
-   Never install the diagnostic omitted drive in the physical solver or
-   silently switch signs, orientations, temperature laws or reference data.
-   The 12-case experiment and its independent review are complete.
+3. Read docs/InterfacePlan.md. Start P1-04 / H185 with the coupled
+   occupations of several interface
+   states at one electrostatic potential. Use the single-level solver
+   and docs/Joint.md as limits. Test density splitting, label permutation,
+   detailed balance and separate kinetics. Compare DC and AC against an
+   independently assembled full system. Retain the raw slope failures.
+   For P0-04 read docs/Spectral.md, SpectralReview.md, TandemProvenance.md,
+   Pairing.md and Experimental.md. The supplementary dark curves do not identify
+   the matched CISe bottom device. A constant shift cannot reproduce both
+   filtered CISe Jsc and Voc. Seek matched independent evidence. Never
+   treat the estimated filtered EQE or the Zhuang pairing as independent
+   calibration or refit the stage-7 or experimental references.
+   P0-01 covers 44 profiles. Read ContactAudit.md and MeshReview.md before
+   further probes. Preserve physical excitation and current conservation.
+   Calibration and the first-interval intervention are unresolved.
 4. In parallel only where useful, assign distinct roles for implementation,
    theory, controlled external behavior, primary literature and independent
    numerical verification. Keep reviewers independent of authors. Use Reverse

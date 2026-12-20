@@ -1,16 +1,20 @@
 # Development checkpoint
 
-## Handover at 0.5.0.dev0
+## Post-transfer development cycle
 
-The tested source is `6ab0547`. [All three native jobs](checkpoints/README.md) passed with 246 passes and five expected failures each. The [master handover](../HELIOLOOP_MASTER_HANDOVER.txt), [structured state](../DEVELOPMENT_STATE.json), [task checklist](../MASTER_TASK_CHECKLIST.md) and [next agent prompt](../NEXT_AGENT_PROMPT.txt) take precedence over the earlier work list below. Development was suspended for transfer. Preserve the last published 0.4.0 tag.
+Development resumed from `df8a68a`. See [current evidence](checkpoints/README.md) and [the open task register](../MASTER_TASK_CHECKLIST.md). Continue P1-04 with the [coupled interface criteria](InterfacePlan.md) and the existing [single charged sheet with simultaneous transfer](Joint.md). H184 is partial. H185 remains missing.
 
-Begin with P0-01 on the archived spatial outputs. [Selective-contact inversion](SelectiveReview.md) resolved the effective drive in 12 intrinsic fixtures at 1 MHz. Doped films and actual junctions require separate normalization. [Reconstruction](Reconstruction.md) and [port maps](PortMaps.md) already tested series resistance and measured coupling. [Periodic checks](Periodic.md) already compared ionic and electronic transients. [Graded capture](CaptureReview.md) and [competing absorbers](PhotoReview.md) are implemented. H186 and H094 remain proposals.
+* [44 spatial profiles](MeshReview.md) support a node-mean current convention. [The contact investigation](ContactAudit.md) and [DC study](DCStudy.md) explain distinct parts of the output. Keep all six original failures.
+* [Independent ionic calculations](IonStudy.md) explain the settling miss. [MR281 pairing](Pairing.md) and [spectral controls](Spectral.md) exclude several simple hypotheses. The eight new J–V traces include one repeated top curve. Five spectral tests retain two misses and gaps in measurement linkage.
+* The [historical transfer](https://github.com/neomchain/HelioLoop-Device/tree/df8a68a) remains accessible. Run its verifier at that revision only. Use `python docs/checkpoints/verify_cycle.py` from the completed cycle revision. Run `python -m validation.checklist --release` separately. All 186 mandatory requirements still need full-scope verification.
 
-Reproduce the new positive checks with `python -m validation.capture.run`, `python -m validation.photoreview.run`, `python -m validation.periodic.run --extended` and `python -m validation.reconstruction.check`. Commands `python -m validation.selective.check`, `python -m validation.periodic.run` and `python -m validation.coupled.evaluate` report remaining failures and exit nonzero.
+## Historical transfer at 0.5.0.dev0
 
-The [master checklist](../MASTER.md) covers 166 items in the original brief and 22 additional acceptance, compatibility and physics requirements. The broader item stays open if a narrower limiting case passes. The 0.4.0 evidence is a research milestone. It is insufficient for v1.0.0.
+The tested source at transfer was `6ab0547`. The earlier list below records the starting conditions of that transfer.
 
-## Resume
+Reproduce the earlier positive checks with `python -m validation.capture.run`, `python -m validation.photoreview.run`, `python -m validation.periodic.run --extended` and `python -m validation.reconstruction.check`. Commands `python -m validation.selective.check`, `python -m validation.periodic.run` and `python -m validation.coupled.evaluate` report remaining failures and exit nonzero.
+
+## Earlier resume instructions
 
 1. Check the working tree, current branch, remote HEAD, existing native jobs and release assets. Preserve local edits. Use the latest verified checkpoint. Do not repeat uploads or active CI jobs.
 2. Run `python -m validation.checklist` to confirm the master scope and 85 locked files from v0.3.0. `python -m validation.checklist --release` returns nonzero on outstanding mandatory items. The checker validates evidence structure. Reviewers must independently assess the scientific content.

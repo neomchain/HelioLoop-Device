@@ -1,5 +1,7 @@
 # Independent numerical audit
 
+Read the [independent mesh and selector check](MeshReview.md) and [two new experimental tandem datasets](Spectral.md) with the post-transfer reports below. The original 0.25 percentage point efficiency and 0.55 mA/cm² short-circuit limits still apply.
+
 **After the handover.** The [spatial comparison](ContactAudit.md) identifies a node average consistent with the external impedance while 11 profiles fail current consistency. [DC collocation](DCStudy.md) confirms the thermal discrepancy across six controls. [MR281](Pairing.md) rules out simple branch reassignment. [Ionic settling](IonStudy.md) retains four-period failures. [Joint transport](Joint.md) includes both raw and refined numerical checks. These studies leave the original thresholds intact.
 
 ## Unreleased 0.5.0.dev0

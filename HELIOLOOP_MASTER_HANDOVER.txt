@@ -6,7 +6,7 @@ Latest publication   v0.4.0     Research prerelease
 Tested code   6ab0547330ef8a201c6644d80b4080c425dd8a1a
 Synchronized state checkpoint before the final handover   dc839a7896ff7826ec0bb9df7f17a6d58a737241
 
-READ FIRST
+READ FIRST    See POST-TRANSFER UPDATE at the end. The original line locator and snapshot below are historical.
 
 Line locator for this snapshot
       58    1  Objective and engineering constraints
@@ -7205,5 +7205,26 @@ Independent recovery verification
   python -m validation.checklist
   python -m json.tool DEVELOPMENT_STATE.json
 The no-change diff applies at the handover revision. Later source changes should be reviewed as deltas. The release gate must still be run separately. Check for local work before any checkout or build. Keep the same task codes and update evidence after every meaningful milestone.
+
+POST-TRANSFER UPDATE    20 December 2026 UTC
+
+This update supersedes the original handover where the two differ. Earlier text and line locations are retained to reproduce the transfer at df8a68a. Development resumed in the independent public repository on main. Do not change visibility. No new production release or parity claim has been made. Version 0.5.0.dev0 is in development and v0.4.0 remains the published research preview.
+
+Tested application and validation snapshot    6db6864659355af6e6d99cd58968a092d3e04315
+Native verification    https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113
+Earlier application build    b5daa4017802b52bf40fdf5ece9d9146a5177bf0
+First post-transfer checkpoints    6500b55, bc9c20d, b5daa40, 6db6864
+Evidence and documentation were committed afterwards. Use git rev-parse HEAD for the exact branch tip. Read DEVELOPMENT_STATE.json, MASTER_TASK_CHECKLIST.md and NEXT_AGENT_PROMPT.txt. The scientific checklist now contains 124 partial, 41 implemented without full verification and 23 missing requirements. All 186 mandatory rows remain open. All 85 baseline files are protected. Do not close an H row from a limited check.
+
+Current investigation record
+* C10 and C15. Read docs/ContactAudit.md, DopedReview.md, IlluminatedReview.md and MeshReview.md. Contact inversion and 44 native profiles support an arithmetic node mean for the external impedance. Nineteen profiles fail the pointwise current check. All six original AC controls still fail. Changing mesh policy changes the result but did not vary the terminal spacing. The selector reverses the DC sign. Do not install the split-drive diagnostic in production.
+* C11. See docs/DCStudy.md for independent two-layer collocation, 48 sweeps, initial grid misses and the retained perovskite repeat discrepancies. Strict SI DC fails the six controls. Compatibility DC meets the original peak limits. This does not establish physical equivalence.
+* C12 and C16. See docs/Pairing.md, Spectral.md, TandemProvenance.md and SpectralReview.md. The MR281 workbook replay and 56-pair audit rule out simple reassignment. Two new public deposits provide 1,529 numeric pairs. Two of five conditional spectral comparisons fail. No constant shift fits both CISe short and open circuit. The original series error remains 0.4061905932 percentage point against 0.25. Preserve all four original experimental misses and three ambiguous MS874 queries.
+* C13. See docs/IonStudy.md. The four-cycle centroid discrepancy persists in the continuous linear model. Six cycles meet the tested limits. Calibration, identifiability and general histories are unresolved.
+* C14. H184 moved from missing to partial. See docs/Joint.md, JointReview.md and PrecisionReview.md. One charged sheet supports thermionic and Richardson transfer, two-sided capture, implicit DC coupling and the AC occupation response. Raw mesh and slope misses are preserved. The optional current_precision method estimates the effect of a further Newton step on face currents without changing stored state or default outputs.
+* C17. See docs/checkpoints/README.md for both archived runs and the normalized evidence. The later run had 340 passes and five expected failures per native system. No unexpected software failures occurred. Strict scientific status is separate. Use python docs/checkpoints/verify_cycle.py from this revision. The older verify_handover.py belongs to df8a68a and retains its historical test count.
+
+Next work
+Read docs/InterfacePlan.md before H185. Implement multiple charge populations with a shared potential, separate kinetics and a common transfer path. Test density splitting, energy distributions, limiting cases, independent Jacobians and terminal balances. Keep H167 and H169 open pending electrode and matched-state evidence. Keep the full 30-packet roadmap. External programs and user-owned decks stay outside the repository. The new numerical exports, public data attribution and reproduction commands are in validation/doped, validation/spectral, validation/pairing, validation/joint, validation/dcstudy and validation/ionstudy.
 
 END OF HELIOLOOP DEVICE MASTER HANDOVER

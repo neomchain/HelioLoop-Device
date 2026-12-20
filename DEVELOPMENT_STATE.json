@@ -7,14 +7,14 @@
   "current_version": "0.5.0.dev0",
   "last_published": "v0.4.0",
   "current_branch": "main",
-  "current_commit": "6500b552fac303b2a14356ad06b94a95d28556aa",
-  "commit_semantics": "Last pushed code checkpoint before this update. Inspect git HEAD and later work. The build record is pinned independently.",
-  "tested_source_commit": "6ab0547330ef8a201c6644d80b4080c425dd8a1a",
+  "current_commit": "6db6864659355af6e6d99cd58968a092d3e04315",
+  "commit_semantics": "Application, tests and validation revision. A later report-only commit records the build evidence. Check git HEAD and origin/main for subsequent work.",
+  "tested_source_commit": "6db6864659355af6e6d99cd58968a092d3e04315",
   "snapshot_date_utc": "2026-12-20",
   "mode": "active_development",
   "previous_heartbeat": "paused",
-  "last_successfully_completed_task": "C14",
-  "current_unfinished_task": "P0-01",
+  "last_successfully_completed_task": "C17",
+  "current_unfinished_task": "P1-04",
   "completed_task_identifiers": [
     "C01",
     "C02",
@@ -29,7 +29,10 @@
     "C11",
     "C12",
     "C13",
-    "C14"
+    "C14",
+    "C15",
+    "C16",
+    "C17"
   ],
   "completed_work": {
     "C01": "Extract standalone Python simulator and isolate parent API",
@@ -45,7 +48,10 @@
     "C11": "Compare 48 DC sweeps with two-layer continuous collocation and record grid and convention effects",
     "C12": "Audit MR281 workbook and bound 56 pairings without changing the measured benchmark",
     "C13": "Resolve the four-cycle ionic miss with independent continuous and sampled transient solutions",
-    "C14": "Implement joint charged capture and thermionic transport and test steady and dynamic limits and current precision"
+    "C14": "Implement joint charged capture and thermionic transport and test steady and dynamic limits and current precision",
+    "C15": "Separate selector, flux, orientation and mesh changes on 16 new profiles with independent rounding review",
+    "C16": "Replay 1,529 pairs in two tandem datasets and reject unchanged injection on the filtered CISe pair",
+    "C17": "Verify native wheel installation, regressions, control reports and extracted applications after the joint and spectral studies"
   },
   "pending_task_identifiers": [
     "P0-01",
@@ -89,7 +95,7 @@
   "blockers": {
     "B01": "Independent calibrated electrode excitation or documented corrected native reference missing. H167 remains open. Archived analysis can proceed.",
     "B02": "H168 exact matched stage-6 exports, top definition and stage-7 assembly script unavailable. Original data conflict under monotonicity and stated rounding.",
-    "B03": "H169 requires finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.",
+    "B03": "H169 requires matched CISe injection and collection, Zhuang device and calibration records, finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.",
     "B04": "Material-specific defect rates, optical coupling, ionic history, thermal and degradation measurements and rights must be established per study.",
     "B05": "Stable release depends on all mandatory scientific gates. Distribution signing credentials and Apple notarization are not supplied."
   },
@@ -365,7 +371,15 @@
     "ION-FOUR-PERIOD-6",
     "JOINT-FIRST-MESH",
     "JOINT-RAW-SLOPE",
-    "JOINT-ROUNDED-SLOPE"
+    "JOINT-ROUNDED-SLOPE",
+    "NATIVE-MESH-8",
+    "NATIVE-REFLECTION-8",
+    "NATIVE-SPATIAL-8",
+    "SPECTRAL-ACIGS-JSC",
+    "SPECTRAL-CISE-STANDALONE-JSC",
+    "CISE-SUPERPOSITION-JSC",
+    "CISE-SUPERPOSITION-VOC",
+    "CISE-SUPERPOSITION-FF"
   ],
   "passed_benchmark_identifiers": [
     "REG-LEGACY-40",
@@ -427,7 +441,11 @@
     "JOINT-RESERVOIRS",
     "JOINT-DEVICE-AC-12",
     "JOINT-FINE-MESH",
-    "JOINT-DIRECTIONAL-SLOPES"
+    "JOINT-DIRECTIONAL-SLOPES",
+    "NATIVE-GRID-MEAN-16",
+    "NATIVE-DC-REFERENCE-8",
+    "SPECTRAL-1529-EXTRACTION",
+    "SPECTRAL-4T-POWER-AGGREGATION"
   ],
   "scientific_validation_status": {
     "full_parity": false,
@@ -452,16 +470,16 @@
     "status_note": "Positive benchmark identifiers cover restricted tests only. A full H requirement needs original criteria and independent review."
   },
   "cross_platform_build_status": {
-    "workflow": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986",
-    "source": "6ab0547330ef8a201c6644d80b4080c425dd8a1a",
-    "manifest": "docs/checkpoints/50448312986/manifest.json",
+    "workflow": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113",
+    "source": "6db6864659355af6e6d99cd58968a092d3e04315",
+    "manifest": "docs/checkpoints/50600394113/manifest.json",
     "targets": {
       "Linux-X64": {
         "os": "ubuntu-22.04",
-        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986/job/155660421457",
+        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113/job/156133771302",
         "conclusion": "success",
-        "tests": 251,
-        "passed": 246,
+        "tests": 345,
+        "passed": 340,
         "unexpected_failures": 0,
         "errors": 0,
         "expected_failures": [
@@ -479,10 +497,10 @@
       },
       "Windows-X64": {
         "os": "windows-2022",
-        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986/job/155660421299",
+        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113/job/156133771546",
         "conclusion": "success",
-        "tests": 251,
-        "passed": 246,
+        "tests": 345,
+        "passed": 340,
         "unexpected_failures": 0,
         "errors": 0,
         "expected_failures": [
@@ -500,10 +518,10 @@
       },
       "macOS-ARM64": {
         "os": "macos-15",
-        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50448312986/job/155660421531",
+        "job": "https://github.com/neomchain/HelioLoop-Device/actions/runs/50600394113/job/156133771689",
         "conclusion": "success",
-        "tests": 251,
-        "passed": 246,
+        "tests": 345,
+        "passed": 340,
         "unexpected_failures": 0,
         "errors": 0,
         "expected_failures": [
@@ -520,18 +538,18 @@
         }
       }
     },
-    "publication": "Unreleased CI artifacts. Published binaries at v0.4.0 are unsigned."
+    "publication": "Development builds in Actions. Latest published research preview remains v0.4.0. The locally extracted b5daa40 builds have identical application code."
   },
   "outstanding_dependencies": [
     "Independent calibrated electrode excitation or documented corrected native reference missing. H167 remains open. Archived analysis can proceed.",
     "H168 exact matched stage-6 exports, top definition and stage-7 assembly script unavailable. Original data conflict under monotonicity and stated rounding.",
-    "H169 requires finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.",
+    "H169 requires matched CISe injection and collection, Zhuang device and calibration records, finer independent measurements, port branch selection evidence, active area and matched MR281 IV/STC states.",
     "Material-specific defect rates, optical coupling, ionic history, thermal and degradation measurements and rights must be established per study.",
     "Stable release depends on all mandatory scientific gates. Distribution signing credentials and Apple notarization are not supplied."
   ],
-  "recommended_next_action": "P0-01 / H167. Vary the native mesh policy independently of the bias reference and illumination. Measure contact sign, first-face sensitivity, spatial spread and the aggregate. Keep physical excitation and calibrated evidence mandatory.",
+  "recommended_next_action": "P1-04 / H185. Derive coupled occupation equations for multiple interface states with a shared dielectric potential. Start with the single-level, equilibrium, split-density and permutation limits, then compare DC and AC against an explicit independent kinetic reference. Keep the two CISe spectral and six native AC misses open pending controlled evidence.",
   "continuation_instructions": [
-    "Resume only in the independent checkout after handover. Read NEXT_AGENT_PROMPT.txt and all of HELIOLOOP_MASTER_HANDOVER.txt.",
+    "Read the post-transfer update at the end of HELIOLOOP_MASTER_HANDOVER.txt and the current NEXT_AGENT_PROMPT.txt. Preserve earlier evidence and distinguish historical statements from the current records.",
     "Inspect git status, HEAD, branches, prior artifacts, installed imports and MASTER_TASK_CHECKLIST.md. Run python -m validation.checklist.",
     "Keep original raw inputs, acceptance limits and negative results. Coordinate independent implementation and verification. Use authorized external artifacts only.",
     "Use focused deterministic checks first. Update both registers, evidence and this snapshot for each milestone. Push reviewed changes without rewriting history.",
@@ -546,13 +564,13 @@
         "H063",
         "H167"
       ],
-      "name": "Identify the contact excitation in the remaining archived fixtures",
+      "name": "Calibrate the electrode and current observable after the spatial studies",
       "owner": "AC and independent boundary reviewer",
-      "src": "ac analysis engine validation/selective/check.py validation/acprobe/probe.py validation/flux/run.py validation/doped/illuminated.py validation/doped/spatial.py",
-      "tests": "selective selective_review ac04 native_ac flux doped doped_review illuminated_review",
+      "src": "ac analysis engine validation/selective/check.py validation/acprobe/probe.py validation/flux/run.py validation/doped/illuminated.py validation/doped/spatial.py validation/doped/mesh.py",
+      "tests": "selective selective_review ac04 native_ac flux doped doped_review illuminated_review mesh_review",
       "deps": "Existing 12 films, 16 original probes, per-face signs and thermal convention. External calibration needed for physical closure.",
       "model": "Complex Jacobian plus storage, explicit defect modes, conduction plus displacement and parallel G+iωC. The 12-film transfer and boundary solutions agree. The right hole reservoir appears fixed. See docs/ContactAudit.md for the subsequent cycle.",
-      "work": "P0-01 / H167. Vary the native mesh policy independently of the bias reference and illumination. Measure contact sign, first-face sensitivity, spatial spread and the aggregate. Keep physical excitation and calibrated evidence mandatory.",
+      "work": "The 44 profiles support an unweighted mean. Nineteen violate all-point consistency. Bias selector and grid changes cannot explain reflection. No controlled variation in first interval yet. Obtain a calibrated instrument response before physical closure.",
       "gate": "All original native C errors ≤0.30 nF/cm² and G errors ≤0.0001 S/cm² under physical excitation. Retain reflected regression and strict G criteria. Require conserved complex current, symmetry and a calibrated independently matched electrode experiment.",
       "source_paths": [
         "helioloop_device/ac.py",
@@ -562,7 +580,8 @@
         "validation/acprobe/probe.py",
         "validation/flux/run.py",
         "validation/doped/illuminated.py",
-        "validation/doped/spatial.py"
+        "validation/doped/spatial.py",
+        "validation/doped/mesh.py"
       ],
       "test_paths": [
         "tests/test_selective.py",
@@ -572,7 +591,8 @@
         "tests/test_flux.py",
         "tests/test_doped.py",
         "tests/test_doped_review.py",
-        "tests/test_illuminated_review.py"
+        "tests/test_illuminated_review.py",
+        "tests/test_mesh_review.py"
       ]
     },
     {
@@ -640,24 +660,28 @@
       ],
       "name": "Resolve measured load and state discrepancies",
       "owner": "experimental tandem and independent instruments",
-      "src": "ports tandem validation/coupled/evaluate.py validation/experimental/check.py validation/pairing/check.py",
-      "tests": "experimental ports port_protocol pairing",
+      "src": "ports tandem validation/coupled/evaluate.py validation/experimental/check.py validation/pairing/check.py validation/spectral/check.py validation/spectral/superposition.py",
+      "tests": "experimental ports port_protocol pairing spectral spectral_review",
       "deps": "Independently matched IV, STC and spectrum, calibration and current-source branch information",
-      "model": "Separate branch replay and bivariate piecewise affine interpolation are different hypotheses. WB417 shifts Voc. MS874 has nonunique roots. MR281 bottom current differs directly between tables. See docs/Pairing.md for the subsequent cycle.",
-      "work": "Seek matching aperture, time and device state for MR281. The pairing and common normalization tests are complete.",
+      "model": "Separate branch replay and bivariate piecewise affine interpolation are different hypotheses. WB417 shifts Voc. MS874 has nonunique roots. MR281 bottom current differs directly between tables. See docs/Pairing.md for the subsequent cycle. Additional spectra and J-V measurements exclude a voltage-independent light shift for the measured CISe branches. No calibrated same-cell dark injection curve was identifiable.",
+      "work": "P0-04 / H169. Reproduce the CISe bias-dependent collection discrepancy against the raw dark and illuminated measurement evidence and test identifiability. Preserve the two conditional spectral misses. P0-01 requires electrode calibration. In parallel extend P1-04 to multiple charged interface levels sharing one potential. Seek matching aperture, time and device state for MR281. The pairing and common normalization tests are complete.",
       "gate": "All 13 existing experimental limits and full unique coverage for the map protocol. Keep all four xfails visible. Report uncertainty, unsampled maxima and all rejected queries.",
       "source_paths": [
         "helioloop_device/ports.py",
         "helioloop_device/tandem.py",
         "validation/coupled/evaluate.py",
         "validation/experimental/check.py",
-        "validation/pairing/check.py"
+        "validation/pairing/check.py",
+        "validation/spectral/check.py",
+        "validation/spectral/superposition.py"
       ],
       "test_paths": [
         "tests/test_experimental.py",
         "tests/test_ports.py",
         "tests/test_port_protocol.py",
-        "tests/test_pairing.py"
+        "tests/test_pairing.py",
+        "tests/test_spectral.py",
+        "tests/test_spectral_review.py"
       ]
     },
     {
@@ -741,7 +765,7 @@
       "src": "engine defects model analysis helioloop_device/joint.py validation/joint/precision.py",
       "tests": "defects evolution04 transport03 joint joint_review precision_review",
       "deps": "P1-01, P0-01, resolved interface state and normal flux conventions",
-      "model": "Richardson exchange and a shared charged sheet exist separately. The current project guard rejects simultaneous discontinuity and capture. See docs/Joint.md for the subsequent cycle.",
+      "model": "One charged sheet can exchange with each carrier on both sides of a finite thermionic discontinuity. The analytic limits and independent dynamic device checks are in docs/Joint.md. Neutral effective speeds are excluded in this combination.",
       "work": "Extend finite-rate two-sided capture to wider offsets and compare against microscopic momentum and material data. Preserve the raw slope failures.",
       "gate": "Recover both separate models and detailed balance. Match independent two-reservoir master equations, momentum flux and terminal AC. Verify recombination consumes one particle of each sign.",
       "source_paths": [
@@ -2229,8 +2253,8 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "Four-terminal tandem simulation",
-      "record": "docs/Pairing.md",
-      "next_check": "Test independent instruments and matched spectra, areas and temperature",
+      "record": "docs/Spectral.md",
+      "next_check": "Check independent four-terminal outputs under a common calibrated illuminated aperture",
       "packet": "P0-04"
     },
     "H085": {
@@ -2976,8 +3000,8 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "SCAPS physical AC, all six native orientations at the original limits",
-      "record": "docs/ContactAudit.md",
-      "next_check": "Vary grid construction, bias reference and illumination independently. Require calibrated electrode evidence",
+      "record": "docs/MeshReview.md",
+      "next_check": "Obtain independently calibrated AC or a corrected reference. Retain local current and electrodynamic tests",
       "packet": "P0-01"
     },
     "H168": {
@@ -2994,8 +3018,8 @@
       "status": "REFERENCE_DISCREPANCY",
       "master": "P",
       "title": "Independent experimental tandem prediction, including uncertainty",
-      "record": "docs/Pairing.md",
-      "next_check": "Obtain time-matched subcell traces with separate aperture, spectrum and calibration records",
+      "record": "docs/Spectral.md",
+      "next_check": "Resolve standalone and filtered injection changes using matched bias-dependent collection and dark curves",
       "packet": "P0-04"
     },
     "H170": {
@@ -3138,7 +3162,7 @@
       "status": "NOT_IMPLEMENTED",
       "master": "M",
       "title": "Multiple coupled interface states and their energy distributions",
-      "record": "docs/SCAPS.md",
+      "record": "docs/InterfacePlan.md",
       "next_check": "Require an independent full-problem reference and verify limiting behavior",
       "packet": "P1-04"
     },
