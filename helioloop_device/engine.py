@@ -16,6 +16,22 @@ EPS = epsilon_0 / 100  # F/cm
 HC = h * c * 1e9  # J nm
 
 
+def _face_level(weight, rest, x):
+    """log(rest + weight * exp(x)) where rest + weight = 1, complex-step safe.
+
+    log1p(weight * expm1(x)) is kept where it is accurate (it is exactly 0 at
+    equilibrium). At a large band offset weight rounds to 1 while x << 0, and
+    that form becomes log(0); there the two terms are summed as logarithms.
+    """
+    term = weight * np.expm1(np.where(x.real < 30, x, 0))
+    direct = (x.real < 30) & (term.real > -0.5)
+    u, v = np.log(rest), np.log(weight) + x
+    high = np.where(u.real >= v.real, u, v)
+    low = np.where(u.real >= v.real, v, u)
+    summed = high + np.log1p(np.exp(low - high))
+    return np.where(direct, np.log1p(np.where(direct, term, 0)), summed)
+
+
 class ConvergenceError(RuntimeError):
     pass
 
@@ -403,8 +419,12 @@ class Device:
             r = i + 1
             wn = rn_l[i] / rn[i]
             wp = rp_l[i] / rp[i]
-            fn_face = fn[i] + np.log1p(wn * np.expm1(df[i]))
-            fp_face = fp[i] - np.log1p(wp * np.expm1(-dh[i]))
+            # The other resistances give 1 - w without rounding it to 0.
+            exchange = self.exchange.thermionic or self.exchange.richardson_masses
+            rest_n = rn[i] - rn_l[i] if exchange else rn_r[i]
+            rest_p = rp[i] - rp_l[i] if exchange else rp_r[i]
+            fn_face = fn[i] + _face_level(wn, rest_n / rn[i], df[i])
+            fp_face = fp[i] - _face_level(wp, rest_p / rp[i], -dh[i])
             snl, snr, spl, spr, _ = self.capture
             electrons = snl * n[i] * np.exp(a[i] + fn_face - fn[i]) + snr * n[
                 r
